@@ -1,0 +1,28 @@
+{
+  "n": 8,
+  "id": "camera-phone",
+  "about": "Authored extras for the Stage 8 page. Numbers only through {{placeholders}}. STOP boxes sit where steps.json puts them (stop[].afterStep); stopAfter here is only a fallback. Notes sit before or after the first step whose text contains beforeText / afterText (or a step number: before / after).",
+  "uses": [
+    "line:foam-tape",
+    "household:masking tape"
+  ],
+  "stopAfter": {},
+  "notes": [
+    {
+      "beforeText": "Plug the ESP32-CAM onto its MB board",
+      "kind": "tip",
+      "title": "Camera add-on",
+      "text": "You flash the camera off the rover, from your PC, through its MB board. On Pip its lead goes only in bank port {{design.firmware.planC.cameraOutput}}. Picture upside down later? Use the flip switch on the page."
+    },
+    {
+      "beforeText": "Turn Slow on",
+      "kind": "warn",
+      "title": "Test on the floor",
+      "text": "Do the screen-lock and Wi-Fi tests on the floor, never on the desk."
+    }
+  ],
+  "figure": {
+    "kind": "render",
+    "caption": "The camera add-on on the face, its lead to the second bank output."
+  }
+}

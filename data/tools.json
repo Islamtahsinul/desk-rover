@@ -1,0 +1,454 @@
+{
+  "schema": "pip-tools/1",
+  "meta": {
+    "name": "Pip",
+    "rev": "C",
+    "revDate": "2026-11-30",
+    "runDate": "2026-11-29",
+    "generatedBy": "scripts/basket.mjs",
+    "status": "frozen",
+    "owner": "Pip (DR-1) desk rover"
+  },
+  "lines": [
+    {
+      "toolId": "meter",
+      "name": "Multimeter (not included; any basic one, e.g. ANENG XL830L)",
+      "whatItDoes": "Measures volts and resistance (multimeter, electrical tester) at every STOP box.",
+      "keySpec": "not included",
+      "qty": 1,
+      "owned": true,
+      "neededFromStage": 0,
+      "chosen": {
+        "shop": "Not included",
+        "priceGBP": 0,
+        "evidence": "owned",
+        "priceLabel": "Not included"
+      },
+      "ukAlternative": null,
+      "notes": ""
+    },
+    {
+      "toolId": "craft-knife",
+      "name": "Craft knife",
+      "whatItDoes": "Cuts the slots and square pockets in the plywood after you drill them (and trims the paper template).",
+      "keySpec": "not included",
+      "qty": 1,
+      "owned": true,
+      "neededFromStage": 1,
+      "chosen": {
+        "shop": "Not included",
+        "priceGBP": 0,
+        "evidence": "owned",
+        "priceLabel": "Not included"
+      },
+      "ukAlternative": null,
+      "notes": ""
+    },
+    {
+      "toolId": "steel-ruler",
+      "name": "Steel ruler",
+      "whatItDoes": "Straight edge for cutting and for every measured check.",
+      "keySpec": "not included",
+      "qty": 1,
+      "owned": true,
+      "neededFromStage": 0,
+      "chosen": {
+        "shop": "Not included",
+        "priceGBP": 0,
+        "evidence": "owned",
+        "priceLabel": "Not included"
+      },
+      "ukAlternative": null,
+      "notes": ""
+    },
+    {
+      "toolId": "hand-saw",
+      "name": "Small hand saw",
+      "whatItDoes": "Cuts the plywood parts out along the template lines (cut just outside the line, then sand to it).",
+      "keySpec": "not included",
+      "qty": 1,
+      "owned": true,
+      "neededFromStage": 1,
+      "chosen": {
+        "shop": "Not included",
+        "priceGBP": 0,
+        "evidence": "owned",
+        "priceLabel": "Not included"
+      },
+      "ukAlternative": null,
+      "notes": ""
+    },
+    {
+      "toolId": "drill",
+      "name": "Drill (any) with small bits",
+      "whatItDoes": "Drills the screw holes in the sheet.",
+      "keySpec": "bits up to the guide's hole size (design.build.drillMm = 3 mm)",
+      "qty": 1,
+      "owned": true,
+      "neededFromStage": 1,
+      "chosen": {
+        "shop": "Not included",
+        "priceGBP": 0,
+        "evidence": "owned",
+        "priceLabel": "Not included"
+      },
+      "ukAlternative": null,
+      "notes": ""
+    },
+    {
+      "toolId": "screwdriver-small",
+      "name": "Small screwdrivers",
+      "whatItDoes": "Turns the nylon screws and the sensor trimpots (tiny adjusting screws).",
+      "keySpec": "not included",
+      "qty": 1,
+      "owned": true,
+      "neededFromStage": 1,
+      "chosen": {
+        "shop": "Not included",
+        "priceGBP": 0,
+        "evidence": "owned",
+        "priceLabel": "Not included"
+      },
+      "ukAlternative": null,
+      "notes": ""
+    },
+    {
+      "toolId": "home-pc",
+      "name": "A computer with Arduino IDE 2",
+      "whatItDoes": "Flashes the firmware (loads the program) onto the board.",
+      "keySpec": "not included",
+      "qty": 1,
+      "owned": true,
+      "neededFromStage": 0,
+      "chosen": {
+        "shop": "Not included",
+        "priceGBP": 0,
+        "evidence": "owned",
+        "priceLabel": "Not included"
+      },
+      "ukAlternative": null,
+      "notes": ""
+    },
+    {
+      "toolId": "usb-c-cable",
+      "name": "USB-C data cable",
+      "whatItDoes": "Connects the board to your PC for flashing and the serial monitor (text console).",
+      "keySpec": "not included",
+      "qty": 1,
+      "owned": true,
+      "neededFromStage": 0,
+      "chosen": {
+        "shop": "Not included",
+        "priceGBP": 0,
+        "evidence": "owned",
+        "priceLabel": "Not included"
+      },
+      "ukAlternative": null,
+      "notes": ""
+    },
+    {
+      "toolId": "phone",
+      "name": "A phone (Android or iPhone)",
+      "whatItDoes": "Drives Pip and shows the camera through Pip's own Wi-Fi page.",
+      "keySpec": "not included",
+      "qty": 1,
+      "owned": true,
+      "neededFromStage": 4,
+      "chosen": {
+        "shop": "Not included",
+        "priceGBP": 0,
+        "evidence": "owned",
+        "priceLabel": "Not included"
+      },
+      "ukAlternative": null,
+      "notes": ""
+    },
+    {
+      "toolId": "soldering-kit",
+      "name": "Soldering iron starter kit",
+      "whatItDoes": "Melts solder to join wires and header pins (soldering, metal glue for electronics).",
+      "keySpec": "sold by a UK seller (mains tools only from UK sellers); UK mains plug; UKCA or CE marked: if the listing does not state it, check the mark on the iron or its box on arrival and send back an unmarked iron; 25-40 W iron (fixed temperature OK); stand included; temperature control (preferred, not required)",
+      "qty": 1,
+      "owned": false,
+      "neededFromStage": 0,
+      "chosen": {
+        "recordId": "tkr-201",
+        "shop": "Kitronik",
+        "shopDomain": "kitronik.co.uk",
+        "url": "https://kitronik.co.uk/products/26104-soldering-starter-kit",
+        "variant": "only one option",
+        "packQty": 1,
+        "packs": 1,
+        "unitPriceGBP": 14.7,
+        "priceGBP": 14.7,
+        "priceText": "\"price\":\"1225\"",
+        "vatIncluded": true,
+        "shopShowsExVat": true,
+        "shippingGBP": null,
+        "evidence": "V",
+        "priceLabel": "Verified price",
+        "checkedOn": "2026-11-29",
+        "title": "Soldering Iron Starter Kit",
+        "rawPath": "research/raw/kitronik.co.uk/store-cat-tools-pcb.json",
+        "recordFile": "research/records-tkr.json",
+        "specVerdict": "yes",
+        "specCodes": "SSASSP",
+        "vatNote": "shop shows ex VAT: +20% VAT included here",
+        "addedDeliveryGBP": 0
+      },
+      "ukAlternative": {
+        "recordId": "brave-201",
+        "shop": "Toolstation",
+        "url": "https://www.toolstation.com/draper-soldering-iron-stand/p86557",
+        "variant": "only one option",
+        "packQty": 1,
+        "packs": 1,
+        "priceGBP": 14.99,
+        "shippingGBP": 5,
+        "deliveredGBP": 19.99,
+        "evidence": "V",
+        "checkedOn": "2026-11-29",
+        "specVerdict": "partial",
+        "note": "Toolstation Draper Soldering Iron & Stand 40W/230V (card): UK seller, 40 W, stand; UK plug and UKCA/CE not stated on the card; no temperature control stated."
+      },
+      "verifier": {
+        "status": "pass",
+        "shop": "Kitronik",
+        "file": "research/verify-revc-kitronik.json",
+        "severity": null
+      },
+      "hold": null,
+      "holdCleared": {
+        "kind": "decision",
+        "heldRecordId": "tkr-201",
+        "by": "Design Rev C decision of 2026-11-30",
+        "how": "A fixed-temperature 25-40 W iron with a stand from a UK seller is acceptable (temperature control preferred, not required; mains tools only from UK sellers, UKCA/CE marked): the fixed 30 W Kitronik starter kit (tkr-201: UK plug, stand, desoldering pump, lead-free solder) qualifies. Accepted design deviation (waives temperature control); bom-spec.rules.toolsShopRule rewritten for Rev C.",
+        "date": "2026-11-30"
+      },
+      "flags": [
+        "Hold cleared (decision) by Design Rev C decision of 2026-11-30 on 2026-11-30: A fixed-temperature 25-40 W iron with a stand from a UK seller is acceptable (temperature control preferred, not required; mains tools only from UK sellers, UKCA/CE marked): the fixed 30 W Kitronik starter kit (tkr-201: UK plug, stand, desoldering pump, lead-free solder) qualifies. Accepted design deviation (waives temperature control); bom-spec.rules.toolsShopRule rewritten for Rev C.",
+        "Shop check (Kitronik): UKCA/CE (product safety marks): Kitronik's compliance page says \"All electronic/electrical tools and test equipment are CE marked and therefore comply with the standards relating to the product.\" The listing and its photo do not show the mark, so look for CE or UKCA on the iron or its box when it arrives, and send back an unmarked iron.",
+        "Shop check (Kitronik): The kit's lead-free solder amount is not stated (a small tube in the photo); Pip needs about 33 joints, a short length. If it runs out, Kitronik's cheapest lead-free solder in stock today is a 100 g reel at GBP 18.60.",
+        "Shop check (Kitronik): Fixed 30 W iron (no temperature control; accepted in Rev C): it gets very hot when idle. Rest it in the stand, wipe the tip on the damp sponge, and unplug it between sessions.",
+        "Check on arrival: UKCA or CE marked: if the listing does not state it, check the mark on the iron or its box on arrival and send back an unmarked iron.",
+        "Preference not proven: temperature control (preferred, not required).",
+        "Mains tool: sold by a UK seller (Kitronik); plug in only an iron with a UKCA or CE mark and a UK plug."
+      ],
+      "notes": "Kitronik starter kit: \"30W mains powered soldering iron\", \"1 x Safety stand\", desoldering pump, lead-free solder; \"supplied with a UK mains plug ... 230V, 50Hz\". UKCA/CE: not on the listing or its photo, but the seller states \"All electronic/electrical tools and test equipment are CE marked\" (Kitronik WEEE and compliance page, checked 2026-11-30): code stays A, check the mark on the iron or its box on arrival. Fixed power (no temperature control: a preference only, accepted as a design deviation)."
+    },
+    {
+      "toolId": "side-cutters",
+      "name": "Side cutters",
+      "whatItDoes": "Snips wire and trims component legs flush (flush cut, level with the board).",
+      "keySpec": "flush cut",
+      "qty": 1,
+      "owned": false,
+      "neededFromStage": 0,
+      "chosen": {
+        "recordId": "tkr-203",
+        "shop": "Kitronik",
+        "shopDomain": "kitronik.co.uk",
+        "url": "https://kitronik.co.uk/products/2634-side-cutters",
+        "variant": "only one option",
+        "packQty": 1,
+        "packs": 1,
+        "unitPriceGBP": 4.5,
+        "priceGBP": 4.5,
+        "priceText": "\"price\":\"375\"",
+        "vatIncluded": true,
+        "shopShowsExVat": true,
+        "shippingGBP": null,
+        "evidence": "V",
+        "priceLabel": "Verified price",
+        "checkedOn": "2026-11-29",
+        "title": "Side Cutters",
+        "rawPath": "research/raw/kitronik.co.uk/store-cat-tools-pcb.json",
+        "recordFile": "research/records-tkr.json",
+        "specVerdict": "yes",
+        "specCodes": "S",
+        "vatNote": "shop shows ex VAT: +20% VAT included here",
+        "addedDeliveryGBP": 0
+      },
+      "ukAlternative": {
+        "recordId": "tkr-102",
+        "shop": "Rapid Online",
+        "url": "https://www.rapidonline.com/quadrios-23t057-precision-engineering-side-cutter-flush-cutting-123-mm-06-3540",
+        "variant": "only one option",
+        "packQty": 1,
+        "packs": 1,
+        "priceGBP": 5.09,
+        "shippingGBP": 6,
+        "deliveredGBP": 11.09,
+        "evidence": "V",
+        "checkedOn": "2026-11-29",
+        "specVerdict": "yes",
+        "note": "Flush-cutting precision side cutter."
+      },
+      "verifier": {
+        "status": "pass",
+        "shop": "Kitronik",
+        "file": "research/verify-kitronik.json",
+        "severity": null
+      },
+      "hold": null,
+      "holdCleared": null,
+      "flags": [],
+      "notes": "Flush-cutting edge, 0.2-1.2 mm wire."
+    },
+    {
+      "toolId": "wire-strippers",
+      "name": "Wire strippers",
+      "whatItDoes": "Takes the plastic off wire ends without nicking the copper.",
+      "keySpec": "covers 22-26 AWG",
+      "qty": 1,
+      "owned": false,
+      "neededFromStage": 0,
+      "chosen": {
+        "recordId": "tkr-204",
+        "shop": "Kitronik",
+        "shopDomain": "kitronik.co.uk",
+        "url": "https://kitronik.co.uk/products/2632-wire-strippers",
+        "variant": "only one option",
+        "packQty": 1,
+        "packs": 1,
+        "unitPriceGBP": 5.76,
+        "priceGBP": 5.76,
+        "priceText": "\"price\":\"480\"",
+        "vatIncluded": true,
+        "shopShowsExVat": true,
+        "shippingGBP": null,
+        "evidence": "V",
+        "priceLabel": "Verified price",
+        "checkedOn": "2026-11-29",
+        "title": "Wire Strippers",
+        "rawPath": "research/raw/kitronik.co.uk/store-cat-tools-pcb.json",
+        "recordFile": "research/records-tkr.json",
+        "specVerdict": "yes",
+        "specCodes": "S",
+        "vatNote": "shop shows ex VAT: +20% VAT included here",
+        "addedDeliveryGBP": 0
+      },
+      "ukAlternative": {
+        "recordId": "pihut-059",
+        "shop": "The Pi Hut",
+        "url": "https://thepihut.com/products/wire-strippers",
+        "variant": "only one option",
+        "packQty": 1,
+        "packs": 1,
+        "priceGBP": 6,
+        "shippingGBP": 3.9,
+        "deliveredGBP": 9.9,
+        "evidence": "V",
+        "checkedOn": "2026-11-29",
+        "specVerdict": "yes",
+        "note": "20-30 AWG."
+      },
+      "verifier": {
+        "status": "pass",
+        "shop": "Kitronik",
+        "file": "research/verify-kitronik.json",
+        "severity": null
+      },
+      "hold": null,
+      "holdCleared": null,
+      "flags": [
+        "Shop check (Kitronik): Light-duty cutter/stripper (not an automatic stripper): practise on an offcut before the real cores."
+      ],
+      "notes": "Strips 30 to 10 AWG."
+    },
+    {
+      "toolId": "safety-glasses",
+      "name": "Safety glasses",
+      "whatItDoes": "Protects your eyes from clipped wire ends and solder spits.",
+      "keySpec": "EN166 or similar",
+      "qty": 1,
+      "owned": false,
+      "neededFromStage": 0,
+      "chosen": {
+        "recordId": "tkr-206",
+        "shop": "Kitronik",
+        "shopDomain": "kitronik.co.uk",
+        "url": "https://kitronik.co.uk/products/2627-safety-glasses",
+        "variant": "only one option",
+        "packQty": 1,
+        "packs": 1,
+        "unitPriceGBP": 3.84,
+        "priceGBP": 3.84,
+        "priceText": "\"price\":\"320\"",
+        "vatIncluded": true,
+        "shopShowsExVat": true,
+        "shippingGBP": null,
+        "evidence": "V",
+        "priceLabel": "Verified price",
+        "checkedOn": "2026-11-29",
+        "title": "Safety Glasses",
+        "rawPath": "research/raw/kitronik.co.uk/store-cat-tools-pcb.json",
+        "recordFile": "research/records-tkr.json",
+        "specVerdict": "yes",
+        "specCodes": "S",
+        "vatNote": "shop shows ex VAT: +20% VAT included here",
+        "addedDeliveryGBP": 0
+      },
+      "ukAlternative": {
+        "recordId": "pihut-061",
+        "shop": "The Pi Hut",
+        "url": "https://thepihut.com/products/ifixit-safety-glasses-basic",
+        "variant": "only one option",
+        "packQty": 1,
+        "packs": 1,
+        "priceGBP": 4,
+        "shippingGBP": 3.9,
+        "deliveredGBP": 7.9,
+        "evidence": "V",
+        "checkedOn": "2026-11-29",
+        "specVerdict": "yes",
+        "note": "ANSI Z87+ / EN166."
+      },
+      "verifier": {
+        "status": "pass",
+        "shop": "Kitronik",
+        "file": "research/verify-kitronik.json",
+        "severity": null
+      },
+      "hold": null,
+      "holdCleared": null,
+      "flags": [],
+      "notes": "EN166-1995."
+    }
+  ],
+  "totals": {
+    "shop": "Kitronik",
+    "linesGBP": 28.8,
+    "deliveryGBP": 5.64,
+    "totalGBP": 34.44,
+    "insideCap": false,
+    "byShop": [
+      {
+        "shop": "Kitronik",
+        "tools": [
+          "soldering-kit",
+          "side-cutters",
+          "wire-strippers",
+          "safety-glasses"
+        ],
+        "linesGBP": 28.8,
+        "deliveryGBP": 5.64,
+        "deliveryBasis": "The tools order (the kitronik-with-tools parts ride on it). GBP 4.70 + VAT = GBP 5.64 under GBP 50 ex VAT; any order with sheet material GBP 7.80 + VAT = GBP 9.36 flat. The parts ride on the tools order, so this delivery is a tools cost (bom-spec.rules.kitronikRule, toolsShopRule); a sheet uplift is a parts cost. Order goods GBP 40.62 (tools GBP 28.80 + parts GBP 11.82)."
+      }
+    ],
+    "toolsOnKitronikOrder": [
+      "soldering-kit",
+      "side-cutters",
+      "wire-strippers",
+      "safety-glasses"
+    ],
+    "partsOnThisOrderGBP": 11.82,
+    "orderGoodsGBP": 40.62,
+    "freeDeliveryAtGBP": 60,
+    "sheetOnOrder": true,
+    "orderDeliveryGBP": 9.36,
+    "orderDeliveryNote": "The whole Kitronik order pays GBP 9.36 delivery: GBP 5.64 here (tools) + GBP 3.72 sheet-material uplift in data/parts.json (parts).",
+    "deliveryBasis": "GBP 4.70 + VAT = GBP 5.64 under GBP 50 ex VAT; any order with sheet material GBP 7.80 + VAT = GBP 9.36 flat. The parts ride on the tools order, so this delivery is a tools cost (bom-spec.rules.kitronikRule, toolsShopRule); a sheet uplift is a parts cost. Order goods GBP 40.62 (tools GBP 28.80 + parts GBP 11.82).",
+    "shopRule": "Rev C: the soldering kit may be any fixed-temperature 25-40 W iron with a stand (temperature control preferred, not required) from a UK seller; mains tools only from UK sellers, UKCA/CE marked. Kitronik's 30 W starter kit (tkr-201) qualifies. At least one tool (for example the side cutters) stays on the Kitronik order with the kitronik-with-tools parts, so they ride on a tools order; with no tool there, its GBP 5.64 delivery lands on the parts (core GBP 63.06, over the cap)."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "n": 0,
+  "id": "solder-bank-bench",
+  "about": "Authored extras for the Stage 0 page. Numbers only through {{placeholders}}. STOP boxes sit where steps.json puts them (stop[].afterStep); stopAfter here is only a fallback. Notes sit before or after the first step whose text contains beforeText / afterText (or a step number: before / after).",
+  "uses": [
+    "line:bank",
+    "line:devkitc",
+    "line:bench-kit",
+    "line:power-lead",
+    "line:driver",
+    "line:tof",
+    "line:oled",
+    "line:jumpers",
+    "line:heatshrink",
+    "household:kitchen scale"
+  ],
+  "stopAfter": {},
+  "notes": [],
+  "figure": {
+    "kind": "bank-box",
+    "caption": "Your bank must fit this box. Measure it before you order."
+  },
+  "sheet": "bench"
+}

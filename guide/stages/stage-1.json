@@ -1,0 +1,36 @@
+{
+  "n": 1,
+  "id": "cut-chassis",
+  "about": "Authored extras for the Stage 1 page. Numbers only through {{placeholders}}. STOP boxes sit where steps.json puts them (stop[].afterStep); stopAfter here is only a fallback. Notes sit before or after the first step whose text contains beforeText / afterText (or a step number: before / after).",
+  "uses": [
+    "line:foam-tape",
+    "household:sandpaper",
+    "household:pencil",
+    "household:masking tape"
+  ],
+  "stopAfter": {},
+  "notes": [
+    {
+      "beforeText": "Saw each outline",
+      "kind": "warn",
+      "title": "Small parts: drill first",
+      "text": "Drill the pillar foot's holes while it is still part of the sheet, then saw it out. Never hold a small part in your fingers under the drill. Glasses on to saw, drill and sand."
+    },
+    {
+      "beforeText": "Saw each outline",
+      "kind": "tip",
+      "title": "Sawing plywood",
+      "text": "Clamp or hold the sheet at the table edge, the line just past it. Long, light strokes. Hold the offcut so it cannot snap off. Sand towards the face so the edge does not splinter."
+    },
+    {
+      "beforeText": "Drill every hole marked M3",
+      "kind": "tip",
+      "title": "Slots and pockets",
+      "text": "Drill a row of holes just inside the line, join them with the knife, then file to the line. Try the tab or the screw head in it before you move on."
+    }
+  ],
+  "figure": {
+    "kind": "render",
+    "caption": "The plywood body with the bank in its drawer."
+  }
+}

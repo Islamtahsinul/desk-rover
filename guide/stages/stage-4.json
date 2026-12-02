@@ -1,0 +1,33 @@
+{
+  "n": 4,
+  "id": "flash-body",
+  "about": "Authored extras for the Stage 4 page. Numbers only through {{placeholders}}. STOP boxes sit where steps.json puts them (stop[].afterStep); stopAfter here is only a fallback. Notes sit before or after the first step whose text contains beforeText / afterText (or a step number: before / after).",
+  "uses": [
+    "household:masking tape"
+  ],
+  "stopAfter": {},
+  "notes": [
+    {
+      "beforeText": "Switch OFF and unplug the power lead",
+      "kind": "warn",
+      "title": "One power source at a time",
+      "text": "Switch OFF, LINK off and the power lead out of the bank before the PC cable goes in. The PC and the bank must never feed the brain together."
+    },
+    {
+      "beforeText": "Tag every jumper",
+      "kind": "tip",
+      "title": "Tags and settings",
+      "text": "A tag is a fold of masking tape with the number written on it. Every menu setting is on the IDE settings page ([page {{page.ide}}](#ide))."
+    },
+    {
+      "afterText": "Android: if it says",
+      "kind": "tip",
+      "title": "Phone",
+      "text": "More phone tips for Android and iPhone: [page {{page.explore}}](#phone)."
+    }
+  ],
+  "figure": {
+    "kind": "render",
+    "caption": "Motor and rail-monitor jumpers, the pat button and the red LINK."
+  }
+}

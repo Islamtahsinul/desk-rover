@@ -1,0 +1,16 @@
+{
+  "n": 3,
+  "id": "power-first-motor",
+  "about": "Authored extras for the Stage 3 page. Numbers only through {{placeholders}}. STOP boxes sit where steps.json puts them (stop[].afterStep); stopAfter here is only a fallback. Notes sit before or after the first step whose text contains beforeText / afterText (or a step number: before / after).",
+  "uses": [
+    "line:heatshrink",
+    "line:foam-tape",
+    "household:mug"
+  ],
+  "stopAfter": {},
+  "notes": [],
+  "figure": {
+    "kind": "render",
+    "caption": "Power: lead, switch, star splices, breadboard and the brain on its pillar."
+  }
+}

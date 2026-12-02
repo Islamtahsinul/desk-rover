@@ -1,0 +1,913 @@
+{
+  "schema": "pip-bomspec/1",
+  "meta": {
+    "name": "Pip",
+    "rev": "C",
+    "runDate": "2026-11-29",
+    "revDate": "2026-11-30",
+    "generatedBy": "maintained by hand (Design Rev C)"
+  },
+  "rules": {
+    "capGBP": 60,
+    "targetGBP": 46,
+    "capDecision": "Designed to a GBP 60 parts budget (cap) incl. delivery for the core rover, with the Verified 3-shop basket (AliExpress + The Pi Hut + Kitronik). That basket misses the earlier GBP 46 design target (Rev C, 2026-11-30).",
+    "deliveryRule": "AliExpress: one Choice parcel, GBP 3.90 allowance per order (Unverified) + GBP 1 per seller-shipped line without a free-shipping tag. The Pi Hut: GBP 3.90 per order. Kitronik: parts ride on the tools order, whose GBP 5.64 delivery is a tools cost outside the cap; any order with sheet material pays GBP 9.36, so the GBP 3.72 uplift is a parts cost. At least one tool stays on the Kitronik order (bom-spec.rules.toolsShopRule). Camera add-on delivery: only what its own lines add.",
+    "cameraAddOnRule": "The camera add-on lines (camera, cam-lead) join the core list only if core + camera <= GBP 60; otherwise they are a separate add-on list and the core rover (your DevKitC-1 brain) must be <= GBP 60.",
+    "orderDayRule": "Most Verified prices are Black Friday sale prices: re-price every line on order day; the core basket must be <= GBP 60 (Stage 0 STOP box s0-basket); the camera add-on is priced on its own list.",
+    "ceilingRule": "Never pay more than ceilingGBP for a line; above it, buy the named alternative (Rev C: no core line is Unverified, so no ceiling is set).",
+    "bankRule": "Before ordering: the bank needs a USB-A output for the power lead (tkr-swap-01, Kitronik 4179: USB-A plug) and a second output for the camera add-on lead (USB-A for cam-lead); a USB-C-only bank swaps the power lead to ali-092 + ali-063 and needs a USB-C to micro-USB camera lead (design.fallbacks f4).",
+    "kitronikRule": "kitronik-with-tools lines go in the same Kitronik order as the tools, so they add no delivery (only the sheet-material uplift, a parts cost).",
+    "toolsShopRule": "Rev C: the soldering kit may be any fixed-temperature 25-40 W iron with a stand (temperature control preferred, not required) from a UK seller; mains tools only from UK sellers, UKCA/CE marked. Kitronik's 30 W starter kit (tkr-201) qualifies. At least one tool (for example the side cutters) stays on the Kitronik order with the kitronik-with-tools parts, so they ride on a tools order; with no tool there, its GBP 5.64 delivery lands on the parts (core GBP 63.06, over the cap)."
+  },
+  "lines": [
+    {
+      "owned": false,
+      "cameraAddOn": false,
+      "critical": true,
+      "alternativeRecordIds": [
+        "ali-018",
+        "ali-021"
+      ],
+      "ukAlternativeRecordIds": [
+        "pcs-001",
+        "pihut-005"
+      ],
+      "ceilingGBP": null,
+      "spares": 0,
+      "variantToChoose": "N20 6V 200RPM metal gearbox (single option)",
+      "notes": "3 mm D-shaft not stated on ali-020: check on arrival (AliExpress shop check: pass with checks). Verified price is the ceiling for any from-price alternative (order-day check P4 in the basket).",
+      "lineId": "motors",
+      "partIds": [
+        "motor-l",
+        "motor-r"
+      ],
+      "key": "n20-motor",
+      "qty": 2,
+      "mustMatch": [
+        "rated 6 V",
+        "100-300 RPM at rated voltage (prefer 150-200)",
+        "metal gearbox",
+        "3 mm D-shaft"
+      ],
+      "acceptableKeys": [
+        "n20-motor",
+        "n20-motor-wheel-kit"
+      ],
+      "preferredRecordIds": [
+        "ali-020"
+      ],
+      "shopPlan": "aliexpress-choice"
+    },
+    {
+      "owned": false,
+      "cameraAddOn": false,
+      "critical": true,
+      "alternativeRecordIds": [],
+      "ukAlternativeRecordIds": [
+        "tkr-003",
+        "pcs-003"
+      ],
+      "ceilingGBP": null,
+      "spares": 3,
+      "variantToChoose": "5 pcs N20 micro motor mount kit (either colour: pick the cheaper)",
+      "notes": "Each kit option shows 2 screws + 2 nuts (they look about M2): Pip uses M3 nylon screws from the M3 kit (drill the ears to 3 mm).",
+      "lineId": "brackets",
+      "partIds": [
+        "bracket-l",
+        "bracket-r"
+      ],
+      "key": "n20-bracket",
+      "qty": 2,
+      "mustMatch": [
+        "fits N20 (12 x 10 mm body)",
+        "screws included or stated"
+      ],
+      "acceptableKeys": [
+        "n20-bracket"
+      ],
+      "preferredRecordIds": [
+        "alisw-003"
+      ],
+      "shopPlan": "aliexpress-choice"
+    },
+    {
+      "owned": false,
+      "cameraAddOn": false,
+      "critical": true,
+      "alternativeRecordIds": [
+        "ali-028"
+      ],
+      "ukAlternativeRecordIds": [
+        "tkr-005"
+      ],
+      "ceilingGBP": null,
+      "spares": 0,
+      "variantToChoose": "43 mm D-axis rubber wheel (per wheel)",
+      "notes": "Wheel only (the title mentions a motor: none is included).",
+      "lineId": "wheels",
+      "partIds": [
+        "wheel-l",
+        "wheel-r"
+      ],
+      "key": "wheel-n20",
+      "qty": 2,
+      "mustMatch": [
+        "3 mm D-shaft hub",
+        "30-45 mm diameter",
+        "rubber or silicone tyre"
+      ],
+      "acceptableKeys": [
+        "wheel-n20",
+        "n20-motor-wheel-kit"
+      ],
+      "preferredRecordIds": [
+        "ali-029"
+      ],
+      "shopPlan": "aliexpress-choice"
+    },
+    {
+      "owned": false,
+      "cameraAddOn": false,
+      "critical": true,
+      "alternativeRecordIds": [
+        "alisw-002"
+      ],
+      "ukAlternativeRecordIds": [
+        "pihut-013",
+        "tkr-007"
+      ],
+      "ceilingGBP": null,
+      "spares": 0,
+      "variantToChoose": "16mm Height Metal Caster Bearing Wheel (12 mm ball)",
+      "notes": "Rev C: pihut-013 (The Pi Hut parcel). Listing: ball 12 mm, height 16 mm, 8 g, no screws. White plastic body, steel ball; it fixes through two open end slots about 16 mm apart (photo Estimate, The Pi Hut shop check): mark them from the caster on the template caster mark. Two M3 screws + 12 mm of M3 spacers from the kit. Plan B if it is sold out: pihut-012 (fallback f6-caster).",
+      "lineId": "caster",
+      "partIds": [
+        "caster"
+      ],
+      "key": "ball-caster",
+      "qty": 1,
+      "mustMatch": [
+        "metal ball 3/8 to 5/8 inch (10-16 mm)",
+        "total height 10-25 mm stated or derivable",
+        "fits under a 28 mm deck with spacers (total height <= 28 mm)"
+      ],
+      "acceptableKeys": [
+        "ball-caster"
+      ],
+      "preferredRecordIds": [
+        "pihut-013"
+      ],
+      "shopPlan": "uk-other"
+    },
+    {
+      "owned": false,
+      "cameraAddOn": false,
+      "critical": true,
+      "alternativeRecordIds": [],
+      "ukAlternativeRecordIds": [
+        "pihut-015",
+        "tkr-220"
+      ],
+      "ceilingGBP": null,
+      "spares": 1,
+      "variantToChoose": "HW-627 DRV8833 board with two loose 6-pin headers (single option; buy 2)",
+      "notes": "Rev C: the design pins follow this board's printed layout (rows EEP OUT1 OUT2 OUT3 OUT4 ULT / N4 N3 GND VCC N2 N1; seller photo). Spare = solder practice + a dead-driver backup in the same parcel. The UK alternatives print other pin names (AIN/BIN, nSLEEP): if you buy one, re-make the driver map for its pins first.",
+      "lineId": "driver",
+      "partIds": [
+        "driver",
+        "driver-spare"
+      ],
+      "key": "motor-driver-drv8833",
+      "qty": 1,
+      "mustMatch": [
+        "2 channels",
+        "VM 2.7-10.8 V",
+        ">= 1 A per channel",
+        "3.3 V logic"
+      ],
+      "acceptableKeys": [
+        "motor-driver-drv8833"
+      ],
+      "preferredRecordIds": [
+        "alisw-001"
+      ],
+      "shopPlan": "aliexpress-choice"
+    },
+    {
+      "owned": false,
+      "cameraAddOn": false,
+      "critical": true,
+      "alternativeRecordIds": [
+        "ali-044"
+      ],
+      "ukAlternativeRecordIds": [],
+      "ceilingGBP": null,
+      "spares": 1,
+      "variantToChoose": "4 pcs TCRT5000 line-track module",
+      "notes": "Header printed VCC GND D0 A0 (shop-check photo); the A0 pin is not used (Pip reads D0).",
+      "lineId": "edge-sensors",
+      "partIds": [
+        "cliff-fl",
+        "cliff-fr",
+        "cliff-r",
+        "cliff-spare"
+      ],
+      "key": "ir-tcrt5000",
+      "qty": 3,
+      "mustMatch": [
+        "TCRT5000 module with comparator output D0 and trimpot",
+        "works at 3.3 V",
+        "D0 LOW over a white/light surface (LED on)"
+      ],
+      "acceptableKeys": [
+        "ir-tcrt5000"
+      ],
+      "preferredRecordIds": [
+        "ali-043"
+      ],
+      "shopPlan": "aliexpress-choice"
+    },
+    {
+      "owned": false,
+      "cameraAddOn": false,
+      "critical": true,
+      "alternativeRecordIds": [
+        "ali-048"
+      ],
+      "ukAlternativeRecordIds": [],
+      "ceilingGBP": null,
+      "spares": 0,
+      "variantToChoose": "1 pc GY-VL53L0XV2",
+      "notes": "XSHUT not wired (one sensor). 6-pin header supplied loose (6 joints). The board prints its first pin VCC (the design pin VIN).",
+      "lineId": "tof",
+      "partIds": [
+        "tof"
+      ],
+      "key": "tof-vl53l0x",
+      "qty": 1,
+      "mustMatch": [
+        "I2C",
+        "3.3 V compatible (onboard regulator/level shifting or 3.3 V part)",
+        "default address 0x29"
+      ],
+      "acceptableKeys": [
+        "tof-vl53l0x"
+      ],
+      "preferredRecordIds": [
+        "ali-046"
+      ],
+      "shopPlan": "aliexpress-choice"
+    },
+    {
+      "owned": false,
+      "cameraAddOn": false,
+      "critical": true,
+      "alternativeRecordIds": [],
+      "ukAlternativeRecordIds": [
+        "pihut-022"
+      ],
+      "ceilingGBP": null,
+      "spares": 0,
+      "variantToChoose": "0.96\" OLED Display Module (128x64), white",
+      "notes": "Rev C: pihut-022 prints VCC GND SCL SDA (the design order) and comes with the pins soldered. Fitted upside down, its pins read VCC GND SCL SDA left to right from behind (Rev C fix: 3D pins follow the bought module). GND-first boards (for example ali-055) need the map re-issued first: Stage 0 STOP box s0-pins reads the print.",
+      "lineId": "oled",
+      "partIds": [
+        "oled"
+      ],
+      "key": "oled-ssd1306-096",
+      "qty": 1,
+      "mustMatch": [
+        "I2C 4-pin (VCC GND SCL SDA - check pin order, some swap VCC/GND)",
+        "3.3 V OK",
+        "128 x 64",
+        "white"
+      ],
+      "acceptableKeys": [
+        "oled-ssd1306-096"
+      ],
+      "preferredRecordIds": [
+        "pihut-022"
+      ],
+      "shopPlan": "uk-other"
+    },
+    {
+      "owned": false,
+      "cameraAddOn": false,
+      "critical": false,
+      "alternativeRecordIds": [
+        "tkr-210"
+      ],
+      "ukAlternativeRecordIds": [
+        "pihut-024",
+        "tkr-210"
+      ],
+      "ceilingGBP": null,
+      "spares": 0,
+      "variantToChoose": "Piezo Buzzer (PS1240)",
+      "notes": "Rev C: the PS1240 (11.9 mm, 6.53 mm tall, Listing) in the The Pi Hut parcel; its legs are 5 mm apart (Datasheet: TDK PS1240P02BT, linked from The Pi Hut listing), so the map plugs it 2 holes apart. It has no polarity (either leg in the BUZZ row). It arrives taped to paper with long legs: cut it off the tape and trim the legs (Stage 6). tkr-210 (10 mm pitch) would need the map re-made.",
+      "lineId": "buzzer",
+      "partIds": [
+        "buzzer"
+      ],
+      "key": "buzzer-passive",
+      "qty": 1,
+      "mustMatch": [
+        "passive (tone-capable), not active",
+        "3.3 V drive OK",
+        "bare piezo element: no driver board, so no DC current path",
+        "PCB pins that sit in the breadboard 2 holes apart (5 mm class; check on arrival)"
+      ],
+      "acceptableKeys": [
+        "buzzer-passive"
+      ],
+      "preferredRecordIds": [
+        "pihut-024"
+      ],
+      "shopPlan": "uk-other"
+    },
+    {
+      "owned": false,
+      "cameraAddOn": false,
+      "critical": true,
+      "alternativeRecordIds": [],
+      "ukAlternativeRecordIds": [
+        "tkr-swap-01"
+      ],
+      "ceilingGBP": null,
+      "spares": 0,
+      "variantToChoose": "USB to 2.1mm Jack Cable, 5V, 2A (SKU 4179), 1 m",
+      "notes": "Rev C: Kitronik 4179, rated 2 A, 26 AWG x 2 cores (drawing). Cut the 2.1 mm barrel plug off the far end. About 0.9 m of usable cable (worst case): plug-end piece 280 mm, spare cores about 616 mm for the motor leads and branch (slit the outer black jacket to free the red and black cores). Rides on the Kitronik tools order (no extra delivery).",
+      "lineId": "power-lead",
+      "partIds": [
+        "lead"
+      ],
+      "key": "usb-power-breakout",
+      "qty": 1,
+      "mustMatch": [
+        "USB-A plug lead with separate red (VBUS) and black (GND) cores",
+        ">= 1 m so the spare cores make the motor leads"
+      ],
+      "acceptableKeys": [
+        "usb-power-breakout",
+        "usb-cable-switch"
+      ],
+      "preferredRecordIds": [
+        "tkr-swap-01"
+      ],
+      "shopPlan": "kitronik-with-tools"
+    },
+    {
+      "owned": false,
+      "cameraAddOn": false,
+      "critical": true,
+      "alternativeRecordIds": [
+        "ali-067"
+      ],
+      "ukAlternativeRecordIds": [
+        "tkr-211"
+      ],
+      "ceilingGBP": null,
+      "spares": 0,
+      "variantToChoose": "Miniature PCB SPDT high-current slide switch",
+      "notes": "Rated 6 A (stated). Kitronik standard slide switches are 0.5 A: pick this one.",
+      "lineId": "power-switch",
+      "partIds": [
+        "switch"
+      ],
+      "key": "slide-switch",
+      "qty": 1,
+      "mustMatch": [
+        ">= 1 A rating (2 A preferred)",
+        "solderable pins"
+      ],
+      "acceptableKeys": [
+        "slide-switch",
+        "usb-cable-switch"
+      ],
+      "preferredRecordIds": [
+        "tkr-211"
+      ],
+      "shopPlan": "kitronik-with-tools"
+    },
+    {
+      "owned": false,
+      "cameraAddOn": false,
+      "critical": true,
+      "alternativeRecordIds": [
+        "ali-070",
+        "ali-072"
+      ],
+      "ukAlternativeRecordIds": [
+        "tkr-208"
+      ],
+      "ceilingGBP": null,
+      "spares": 1,
+      "variantToChoose": "1000 uF 16 V low-impedance (buy 3)",
+      "notes": "Sold singly. 13 x 26 mm: both lie down on the lid. Fallback f5-inrush uses a 470 uF (ali-072) only if the bank cuts out at switch-on.",
+      "lineId": "cap-bulk",
+      "partIds": [
+        "cap-drv",
+        "cap-5v",
+        "cap-spare"
+      ],
+      "key": "cap-electrolytic-470-1000",
+      "qty": 2,
+      "mustMatch": [
+        "470-1000 uF",
+        ">= 10 V"
+      ],
+      "acceptableKeys": [
+        "cap-electrolytic-470-1000",
+        "cap-assortment"
+      ],
+      "preferredRecordIds": [
+        "tkr-208"
+      ],
+      "shopPlan": "kitronik-with-tools"
+    },
+    {
+      "owned": false,
+      "cameraAddOn": false,
+      "critical": true,
+      "alternativeRecordIds": [
+        "ali-074",
+        "tkr-209"
+      ],
+      "ukAlternativeRecordIds": [
+        "pihut-032",
+        "tkr-209"
+      ],
+      "ceilingGBP": null,
+      "spares": 0,
+      "variantToChoose": "0.1uF ceramic capacitors - 10 pack",
+      "notes": "Rev C: pihut-032 (The Pi Hut parcel), 0.1 in lead spacing: bend the legs out to reach the rail holes (5-11 mm). ali-074 is the order-day check P5 in the basket.",
+      "lineId": "cap-100n",
+      "partIds": [
+        "c-mot-l",
+        "c-mot-r",
+        "c-cl-fl",
+        "c-cl-fr",
+        "c-cl-r",
+        "c-rail"
+      ],
+      "key": "cap-ceramic-100nf",
+      "qty": 6,
+      "mustMatch": [
+        "100 nF (104)",
+        ">= 16 V"
+      ],
+      "acceptableKeys": [
+        "cap-ceramic-100nf",
+        "cap-assortment"
+      ],
+      "preferredRecordIds": [
+        "pihut-032"
+      ],
+      "shopPlan": "uk-other"
+    },
+    {
+      "owned": false,
+      "cameraAddOn": false,
+      "critical": true,
+      "alternativeRecordIds": [
+        "tkr-214"
+      ],
+      "ukAlternativeRecordIds": [
+        "pihut-038",
+        "tkr-214"
+      ],
+      "ceilingGBP": null,
+      "spares": 0,
+      "variantToChoose": "Half-Size Breadboard - White (SKU 100058)",
+      "notes": "Rev C data fix (a), done: wiring.json rails follow the print of the Kitronik PBU301 (tkr-214) and The Pi Hut half-size board (SKU 100058): right pair + inner (3V3) / - outer (GND). Stage 0 STOP box s0-pins checks the print.",
+      "lineId": "breadboard",
+      "partIds": [
+        "bb"
+      ],
+      "key": "breadboard-400",
+      "qty": 1,
+      "mustMatch": [
+        "400 tie points",
+        "adhesive back preferred",
+        "continuous power rails (Stage 3 checks)"
+      ],
+      "acceptableKeys": [
+        "breadboard-400"
+      ],
+      "preferredRecordIds": [
+        "pihut-038"
+      ],
+      "shopPlan": "uk-other"
+    },
+    {
+      "owned": false,
+      "cameraAddOn": false,
+      "critical": true,
+      "alternativeRecordIds": [
+        "ali-080",
+        "ali-081"
+      ],
+      "ukAlternativeRecordIds": [
+        "tkr-213"
+      ],
+      "ceilingGBP": null,
+      "spares": 2,
+      "variantToChoose": "Jumper Wires 20cm M/F, pack of 40",
+      "notes": "Rides on the tools order (Verified price). 20 cm needed: the front edge runs are about 160-180 mm. Kitronik premium jumpers kept: they carry the edge-sensor signals.",
+      "lineId": "jumpers",
+      "partIds": [],
+      "key": "jumpers-mf",
+      "qty": 38,
+      "mustMatch": [
+        "male-female",
+        "20 cm",
+        "40 pieces, 10 colours x 4"
+      ],
+      "acceptableKeys": [
+        "jumpers-mf"
+      ],
+      "preferredRecordIds": [
+        "tkr-213"
+      ],
+      "shopPlan": "kitronik-with-tools"
+    },
+    {
+      "owned": false,
+      "cameraAddOn": false,
+      "critical": true,
+      "alternativeRecordIds": [
+        "ali-088"
+      ],
+      "ukAlternativeRecordIds": [
+        "pihut-041"
+      ],
+      "ceilingGBP": null,
+      "spares": 0,
+      "variantToChoose": "127 pcs black/red 2:1 kit (single option)",
+      "notes": "Rev C: the IR shroud is the 13 mm black tube (4 pieces of 85 mm in ve-001): a 10 mm tube is about 31 mm round and cannot pass a TCRT5000 head. ali-088 (12 mm black) is the same-parcel fallback. Also star splices, switch pins, bumper leads.",
+      "lineId": "heatshrink",
+      "partIds": [],
+      "key": "heatshrink-assortment",
+      "qty": 1,
+      "mustMatch": [
+        "2:1",
+        "includes BLACK tube about 12-13 mm (IR shrouds: a TCRT5000 head is about 32 mm round)",
+        "sizes about 1.5-10 mm"
+      ],
+      "acceptableKeys": [
+        "heatshrink-assortment"
+      ],
+      "preferredRecordIds": [
+        "ve-001"
+      ],
+      "shopPlan": "aliexpress-choice"
+    },
+    {
+      "owned": false,
+      "cameraAddOn": false,
+      "critical": true,
+      "alternativeRecordIds": [
+        "tkr-221"
+      ],
+      "ukAlternativeRecordIds": [
+        "tkr-222",
+        "tkr-221"
+      ],
+      "ceilingGBP": null,
+      "spares": 1,
+      "variantToChoose": "3mm Panguaneta Poplar Laser Plywood, 300mm x 200mm sheet (buy 3: one is a spare for a re-cut)",
+      "notes": "Rev C: plywood (the bought part). Cut with your hand saw; slots and pockets drilled then cut with the knife. Kitronik charges sheet-material delivery: GBP 3.72 on top of the tools order, a parts cost, once per order. The third sheet is a spare, because a spoiled base plate, lid or head cannot be re-cut from the offcuts (a re-order would pay the plywood delivery again).",
+      "lineId": "sheet",
+      "partIds": [
+        "base",
+        "lid",
+        "head",
+        "gusset-l",
+        "gusset-r",
+        "bed-l",
+        "bed-r",
+        "pillar-foot",
+        "pillar-pad",
+        "bumper",
+        "sheet-spare"
+      ],
+      "key": "ply-3mm",
+      "qty": 2,
+      "mustMatch": [
+        "3 mm thick",
+        "two sheets 300 x 200 mm (base + lid on sheet 1; head, gussets, bed rails, pillar foot and pad, bumper on sheet 2) + one spare sheet for a re-cut"
+      ],
+      "acceptableKeys": [
+        "ply-3mm"
+      ],
+      "preferredRecordIds": [
+        "tkr-222"
+      ],
+      "shopPlan": "kitronik-with-tools"
+    },
+    {
+      "owned": false,
+      "cameraAddOn": false,
+      "critical": true,
+      "alternativeRecordIds": [],
+      "ukAlternativeRecordIds": [
+        "tkr-226"
+      ],
+      "ceilingGBP": null,
+      "spares": 0,
+      "variantToChoose": "250 pcs M3 white nylon kit",
+      "notes": "Also: 2 head-lock screws + nuts, the bumper guide screws and 12 mm of caster spacers. Contents chart (from the listing photo, read 2026-11-30): male-female standoffs M3 x 6/8/10/12 (+6 thread; 20/15/15/10 pcs), female-female M3 x 6/8/10/12 (20/15/15/10), 65 M3 x 6 screws, 65 nuts. That covers the drawer columns, pillars, rear stops, caster spacers and bumper standoffs. The only screws are M3 x 6: about 3 mm of thread is left in a standoff after 3 mm of plywood.",
+      "lineId": "m3-kit",
+      "partIds": [
+        "col-fl",
+        "col-fr",
+        "col-rl",
+        "col-rr",
+        "pillar",
+        "rear-stops",
+        "bump-guide-l",
+        "bump-guide-r"
+      ],
+      "key": "standoff-kit-m3",
+      "qty": 1,
+      "mustMatch": [
+        "M3",
+        "multiple lengths"
+      ],
+      "acceptableKeys": [
+        "standoff-kit-m3"
+      ],
+      "preferredRecordIds": [
+        "ali-098"
+      ],
+      "shopPlan": "aliexpress-choice"
+    },
+    {
+      "owned": false,
+      "cameraAddOn": false,
+      "critical": true,
+      "alternativeRecordIds": [],
+      "ukAlternativeRecordIds": [
+        "pihut-050"
+      ],
+      "ceilingGBP": null,
+      "spares": 0,
+      "variantToChoose": "300 cm heavy-duty foam tape",
+      "notes": "Thickness not stated: measure one layer on arrival (the ToF tilt needs about 1.5 mm extra under the ToF's bottom edge: 1 layer if a layer is 1 mm or more, else 2; bank pad). With the camera add-on, 2 layers hold the camera stack on the head.",
+      "lineId": "foam-tape",
+      "partIds": [],
+      "key": "foam-tape",
+      "qty": 1,
+      "mustMatch": [
+        "foam",
+        "double-sided"
+      ],
+      "acceptableKeys": [
+        "foam-tape"
+      ],
+      "preferredRecordIds": [
+        "ali-105"
+      ],
+      "shopPlan": "aliexpress-choice"
+    },
+    {
+      "owned": false,
+      "cameraAddOn": true,
+      "critical": false,
+      "alternativeRecordIds": [
+        "ali-002",
+        "ali-001",
+        "ali-003"
+      ],
+      "ukAlternativeRecordIds": [],
+      "ceilingGBP": null,
+      "spares": 0,
+      "variantToChoose": "ESP32-CAM + ESP32-CAM-MB + OV2640 set, micro-USB (single option)",
+      "notes": "Camera add-on: video only, on bank output 2, joins Pip's Wi-Fi at the fixed IP (firmware.camera). ali-004 is the only Verified single-option set; it is seller-shipped (delivery allowance, Unverified). Never wired to the rover.",
+      "lineId": "camera",
+      "partIds": [
+        "cam-board",
+        "cam-mb"
+      ],
+      "key": "esp32-cam-mb-bundle",
+      "qty": 1,
+      "mustMatch": [
+        "AI-Thinker ESP32-CAM with the OV2640 camera (NOT OV3660/OV5640: the camera sketch is set up for the OV2640)",
+        "ESP32-CAM-MB USB board in the same set (CH340, micro-USB socket)",
+        "4 MB PSRAM (QVGA frame buffers)"
+      ],
+      "acceptableKeys": [
+        "esp32-cam-mb-bundle"
+      ],
+      "preferredRecordIds": [
+        "ali-004"
+      ],
+      "shopPlan": "aliexpress-seller"
+    },
+    {
+      "owned": false,
+      "cameraAddOn": true,
+      "critical": false,
+      "alternativeRecordIds": [],
+      "ukAlternativeRecordIds": [
+        "revc-001"
+      ],
+      "ceilingGBP": null,
+      "spares": 0,
+      "variantToChoose": "USB-A to Micro-USB Cable, Length: 50cm (variant 37979679260867)",
+      "notes": "Camera add-on. Rides in the The Pi Hut parcel of the core order. revc-001 is the 50 cm option (Verified 2026-11-30); pihut-043, on the same product page, holds the 15 cm option price. 15 and 30 cm are too short.",
+      "lineId": "cam-lead",
+      "partIds": [
+        "cam-lead"
+      ],
+      "key": "usb-cable-short",
+      "qty": 1,
+      "mustMatch": [
+        "USB-A plug to micro-USB plug",
+        "50 cm (the run from bank output 2 to the camera is about 380 mm with the plugs)",
+        "data lines too (it also flashes the camera from your PC)"
+      ],
+      "acceptableKeys": [
+        "usb-cable-short"
+      ],
+      "preferredRecordIds": [
+        "revc-001"
+      ],
+      "shopPlan": "uk-other"
+    },
+    {
+      "owned": true,
+      "cameraAddOn": false,
+      "critical": true,
+      "alternativeRecordIds": [],
+      "ukAlternativeRecordIds": [],
+      "ceilingGBP": null,
+      "spares": 0,
+      "variantToChoose": "",
+      "notes": "Stage 0 measures it before ordering.",
+      "lineId": "bank",
+      "partIds": [
+        "bank"
+      ],
+      "key": null,
+      "qty": 1,
+      "mustMatch": [
+        "2 outputs, >= 2 A",
+        "at least one USB-A output (the power lead)",
+        "a second output for the camera add-on lead (USB-A; a USB-C-only second output needs a USB-C to micro-USB lead instead)",
+        "fits 145 x 72 x 26 mm"
+      ],
+      "acceptableKeys": [],
+      "preferredRecordIds": [],
+      "shopPlan": "owned"
+    },
+    {
+      "owned": true,
+      "cameraAddOn": false,
+      "critical": true,
+      "alternativeRecordIds": [],
+      "ukAlternativeRecordIds": [],
+      "ceilingGBP": null,
+      "spares": 0,
+      "variantToChoose": "",
+      "notes": "Rev C: Pip's brain in every stage (bench board at Stage 0, on the rover from Stage 3).",
+      "lineId": "devkitc",
+      "partIds": [
+        "brain"
+      ],
+      "key": null,
+      "qty": 1,
+      "mustMatch": [
+        "ESP32-S3-DevKitC-1 N16R8 (not included)",
+        "Espressif DevKitC-1 header layout (Stage 0 checks the silkscreen)"
+      ],
+      "acceptableKeys": [],
+      "preferredRecordIds": [],
+      "shopPlan": "owned"
+    },
+    {
+      "owned": true,
+      "cameraAddOn": false,
+      "critical": false,
+      "alternativeRecordIds": [],
+      "ukAlternativeRecordIds": [],
+      "ceilingGBP": null,
+      "spares": 0,
+      "variantToChoose": "",
+      "notes": "",
+      "lineId": "bench-kit",
+      "partIds": [
+        "mb102"
+      ],
+      "key": null,
+      "qty": 1,
+      "mustMatch": [
+        "MB-102 830-point breadboard"
+      ],
+      "acceptableKeys": [],
+      "preferredRecordIds": [],
+      "shopPlan": "owned"
+    },
+    {
+      "owned": true,
+      "cameraAddOn": false,
+      "critical": true,
+      "alternativeRecordIds": [],
+      "ukAlternativeRecordIds": [],
+      "ceilingGBP": null,
+      "spares": 0,
+      "variantToChoose": "",
+      "notes": "",
+      "lineId": "jumpers-owned",
+      "partIds": [
+        "jumper-stock"
+      ],
+      "key": null,
+      "qty": 1,
+      "mustMatch": [
+        "65 breadboard jumpers (7 used as links and the ARM wire)",
+        "40 male-male Duponts (1 cut in half = 2 star pigtails; 2 with one pin cut off = the bumper leads)"
+      ],
+      "acceptableKeys": [],
+      "preferredRecordIds": [],
+      "shopPlan": "owned"
+    },
+    {
+      "owned": true,
+      "cameraAddOn": false,
+      "critical": true,
+      "alternativeRecordIds": [],
+      "ukAlternativeRecordIds": [],
+      "ceilingGBP": null,
+      "spares": 0,
+      "variantToChoose": "",
+      "notes": "Count them before ordering.",
+      "lineId": "resistors-1k",
+      "partIds": [
+        "r-pu-fl",
+        "r-pu-fr",
+        "r-pu-r"
+      ],
+      "key": null,
+      "qty": 3,
+      "mustMatch": [
+        "1k"
+      ],
+      "acceptableKeys": [],
+      "preferredRecordIds": [],
+      "shopPlan": "owned"
+    },
+    {
+      "owned": true,
+      "cameraAddOn": false,
+      "critical": true,
+      "alternativeRecordIds": [],
+      "ukAlternativeRecordIds": [],
+      "ceilingGBP": null,
+      "spares": 0,
+      "variantToChoose": "",
+      "notes": "Count them before ordering.",
+      "lineId": "resistors-10k",
+      "partIds": [
+        "r-pd-ain1",
+        "r-pd-ain2",
+        "r-pd-bin1",
+        "r-pd-bin2",
+        "r-div-top",
+        "r-div-bot"
+      ],
+      "key": null,
+      "qty": 6,
+      "mustMatch": [
+        "10k"
+      ],
+      "acceptableKeys": [],
+      "preferredRecordIds": [],
+      "shopPlan": "owned"
+    },
+    {
+      "owned": true,
+      "cameraAddOn": false,
+      "critical": false,
+      "alternativeRecordIds": [],
+      "ukAlternativeRecordIds": [],
+      "ceilingGBP": null,
+      "spares": 0,
+      "variantToChoose": "",
+      "notes": "",
+      "lineId": "buttons",
+      "partIds": [
+        "btn",
+        "bump-btn"
+      ],
+      "key": null,
+      "qty": 2,
+      "mustMatch": [
+        "6 x 6 mm tactile button, 4 legs (one pat button, one bump button)"
+      ],
+      "acceptableKeys": [],
+      "preferredRecordIds": [],
+      "shopPlan": "owned"
+    }
+  ]
+}

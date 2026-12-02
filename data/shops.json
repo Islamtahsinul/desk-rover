@@ -1,0 +1,180 @@
+{
+  "schema": "pip-basket-shops/1",
+  "meta": {
+    "name": "Pip",
+    "rev": "C",
+    "runDate": "2026-11-29",
+    "owner": "Pip project",
+    "generatedBy": "Copied by hand from each shop's own delivery and VAT pages on 2026-11-29; read by guide/build-guide.mjs for the delivery times",
+    "units": "GBP including VAT; thresholds compare the shop order's goods total including VAT",
+    "revDate": "2026-11-30",
+    "revNote": "Rev C: no shop data changed. The £60 design budget lives in data/bom-spec.json rules.capGBP."
+  },
+  "shops": {
+    "AliExpress": {
+      "domain": "aliexpress.com",
+      "uk": false,
+      "use": "basket",
+      "deliveryGBP": 3.9,
+      "deliveryEvidence": "B",
+      "freeOverGBP": null,
+      "sellerLineGBP": 1,
+      "deliveryBasis": "Choice parcel: GBP 3.90 allowance per order (the Choice free-delivery minimum was not shown on the shop's pages) + GBP 1.00 allowance per seller-shipped line without a free-shipping tag (bom-spec.rules.deliveryRule).",
+      "vat": "included: the cards carry taxRate 0.20 (VAT collected at checkout for UK orders up to GBP 135 - Unverified)",
+      "minOrderGBP": 0,
+      "days": "4-7 days on Choice cards; seller-shipped often slower",
+      "source": "the shop's own pages, checked 2026-11-29"
+    },
+    "Kitronik": {
+      "domain": "kitronik.co.uk",
+      "uk": true,
+      "use": "basket",
+      "toolsOrder": true,
+      "deliveryGBP": 5.64,
+      "deliveryEvidence": "V",
+      "freeOverGBP": 60,
+      "freeBasis": "GBP 50 ex VAT (GBP 60 inc VAT), UK mainland, not with large materials",
+      "sheetOrderGBP": 9.36,
+      "sheetKeys": [
+        "ply-3mm",
+        "foam-pvc-3mm"
+      ],
+      "deliveryBasis": "GBP 4.70 + VAT = GBP 5.64 under GBP 50 ex VAT; any order with sheet material GBP 7.80 + VAT = GBP 9.36 flat. The parts ride on the tools order, so this delivery is a tools cost (bom-spec.rules.kitronikRule, toolsShopRule); a sheet uplift is a parts cost.",
+      "vat": "prices ex VAT on the site (T&C 1.2): priceIncVatGBP = x 1.20",
+      "minOrderGBP": 0,
+      "days": "1-3 (same-day dispatch before 3pm)",
+      "source": "the shop's own pages, checked 2026-11-29"
+    },
+    "The Pi Hut": {
+      "domain": "thepihut.com",
+      "uk": true,
+      "use": "basket",
+      "deliveryGBP": 3.9,
+      "deliveryEvidence": "V",
+      "freeOverGBP": null,
+      "deliveryBasis": "Royal Mail 1st Class tracked, GBP 3.90 flat per order; no free-delivery threshold found.",
+      "vat": "included",
+      "minOrderGBP": 0,
+      "days": "1-2 after dispatch",
+      "source": "the shop's own pages, checked 2026-11-29"
+    },
+    "Pimoroni": {
+      "domain": "shop.pimoroni.com",
+      "uk": true,
+      "use": "basket",
+      "deliveryGBP": 3.9,
+      "deliveryEvidence": "V",
+      "freeOverGBP": null,
+      "deliveryBasis": "Royal Mail Next Day Tracked GBP 3.25 ex VAT = GBP 3.90; no free threshold in the shipping data.",
+      "vat": "prices ex VAT in the data: priceIncVatGBP = x 1.20",
+      "minOrderGBP": 0,
+      "days": "1-2",
+      "source": "the shop's own pages, checked 2026-11-29"
+    },
+    "4tronix": {
+      "domain": "shop.4tronix.co.uk",
+      "uk": true,
+      "use": "basket",
+      "deliveryGBP": 3.6,
+      "deliveryEvidence": "V",
+      "freeOverGBP": 60,
+      "freeBasis": "GBP 50 ex VAT (the same page also says free over GBP 40: the higher figure is used)",
+      "deliveryBasis": "First Class GBP 3.00 + VAT = GBP 3.60 flat below GBP 50 ex VAT.",
+      "vat": "prices ex VAT in the catalogue: priceIncVatGBP = x 1.20",
+      "minOrderGBP": 0,
+      "days": "1-3",
+      "source": "the shop's own pages, checked 2026-11-29"
+    },
+    "Rapid Online": {
+      "domain": "www.rapidonline.com",
+      "uk": true,
+      "use": "basket",
+      "deliveryGBP": 6,
+      "deliveryEvidence": "V",
+      "freeOverGBP": 36,
+      "freeBasis": "over GBP 30 ex VAT (GBP 36 inc VAT)",
+      "deliveryBasis": "GBP 5 + VAT = GBP 6.00 on UK orders under GBP 30 ex VAT.",
+      "vat": "prices ex VAT: priceIncVatGBP = x 1.20",
+      "minOrderGBP": 0,
+      "days": "1-3 (same-day lines) or 2-6",
+      "source": "the shop's own pages, checked 2026-11-29"
+    },
+    "SB Components": {
+      "domain": "shop.sb-components.co.uk",
+      "uk": true,
+      "use": "basket",
+      "deliveryGBP": 3.85,
+      "deliveryEvidence": "V",
+      "freeOverGBP": 150,
+      "deliveryBasis": "Standard tracked GBP 3.85; free UK shipping over GBP 150.",
+      "vat": "included",
+      "minOrderGBP": 0,
+      "days": "1-2 after dispatch",
+      "source": "the shop's own pages, checked 2026-11-29"
+    },
+    "Toolstation": {
+      "domain": "www.toolstation.com",
+      "uk": true,
+      "use": "tools-reference",
+      "deliveryGBP": 5,
+      "deliveryEvidence": "V",
+      "freeOverGBP": 40,
+      "deliveryBasis": "Next business day GBP 5 under GBP 40, free over GBP 40.",
+      "vat": "included",
+      "minOrderGBP": 0,
+      "days": "next business day",
+      "source": "the shop's own pages, checked 2026-11-29"
+    },
+    "Hobby Components": {
+      "domain": "hobbycomponents.com",
+      "uk": true,
+      "use": "excluded",
+      "deliveryGBP": null,
+      "freeOverGBP": 50,
+      "excludedWhy": "Postage is shown at checkout only (no price list saved), so a basket with it cannot be costed. Prices ex VAT.",
+      "source": "the shop's own pages, checked 2026-11-29"
+    },
+    "Cool Components": {
+      "domain": "coolcomponents.co.uk",
+      "uk": true,
+      "use": "excluded",
+      "excludedWhy": "Closing down (clearance ends 30 Nov); delivery not published; VAT basis unknown.",
+      "source": "the shop's own pages, checked 2026-11-29"
+    },
+    "Amazon UK": {
+      "domain": "amazon.co.uk",
+      "uk": true,
+      "use": "blocked",
+      "excludedWhy": "Blocked shop: search-result snippets only (B, check manually); never a buy source.",
+      "source": "the shop's own pages, checked 2026-11-29"
+    },
+    "eBay UK": {
+      "domain": "ebay.co.uk",
+      "uk": true,
+      "use": "blocked",
+      "excludedWhy": "Blocked shop: no data.",
+      "source": "the shop's own pages, checked 2026-11-29"
+    },
+    "Screwfix": {
+      "domain": "www.screwfix.com",
+      "uk": true,
+      "use": "blocked",
+      "excludedWhy": "Refused the request (403).",
+      "source": "the shop's own pages, checked 2026-11-29"
+    },
+    "Argos": {
+      "domain": "www.argos.co.uk",
+      "uk": true,
+      "use": "blocked",
+      "excludedWhy": "Refused the request (403).",
+      "source": "the shop's own pages, checked 2026-11-29"
+    },
+    "Maplin": {
+      "domain": "www.maplin.co.uk",
+      "uk": true,
+      "use": "excluded",
+      "excludedWhy": "No usable records.",
+      "source": "the shop's own pages, checked 2026-11-29"
+    }
+  }
+}

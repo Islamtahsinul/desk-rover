@@ -1,0 +1,188 @@
+{
+  "about": "Authored text for the front pages of the Build Guide (overview, shopping list, goods-in, tools and safety). Plain UK English, 'you'. Every price, pin, dimension and time goes through a {{placeholder}}; the checker rejects typed numbers. **bold**, `code` and [text](#anchor) are the only markup.",
+  "overview": {
+    "kicker": "Build guide",
+    "subtitle": "{{guide.code}} desk rover",
+    "tagline": "A desk rover with a face. It drives from your phone, explores on its own and never drives off the desk.",
+    "does": [
+      "**Phone control.** A web page on Pip's own Wi-Fi, {{design.firmware.ap.ssidDefault}}. No app, no internet.",
+      "**Explores on its own.** Quick reflexes plus random wandering at {{design.safety.speedCapsMps.explore}} m/s. It does not make a map.",
+      "**A desk-pet face.** OLED eyes (a self-lit screen) that blink, look around and react, plus beeps.",
+      "**Live video** on your phone with the camera add-on.",
+      "**Never drives off the desk.** {{guide.edgeWord}} edge sensors stop it at every edge. It only backs up along the path it has just driven, and it stops before things in front of its nose.",
+      "**Stops by itself** when you lock your phone, close the page or lose Wi-Fi."
+    ],
+    "use": [
+      "One page per stage. Do the stages in order and tick each box.",
+      "**Red STOP box:** take the reading. Outside GO? Stop and do what the box says.",
+      "**Red CAREFUL box:** a safety point: read it first. **Amber TIP:** a technique tip. **Orange WAIT:** wait as the box says.",
+      "Each wiring map follows its stage. Backup pages are at the back. Rover-3D.html shows any stage in 3D."
+    ],
+    "coreTileNote": "at today's sale prices",
+    "toolsTile": "Delivery included. Buy them in one order with the Kitronik parts: on their own, the parts pay £{{guide.kitronikAloneExtraGBP}} more delivery.",
+    "orderTitle": "Order day",
+    "saleNote": "{{guide.saleLines|Word}} of the core prices are AliExpress sale prices (Black Friday). If the sale ends before you order, the core is about **£{{guide.saleEndsCoreGBP}}**, over the £{{parts.totals.capGBP}} design budget: do not pay yet. Re-check the prices or swap the part (docs/Release-Note.md).",
+    "kitronikNote": "Buy your tools and the Kitronik parts in **one Kitronik order**. On their own, the parts pay £{{guide.kitronikAloneExtraGBP}} more delivery (core £{{guide.coreWithoutToolsOrderGBP}}, over the cap).",
+    "footContact": "Stuck? See what to do",
+    "contactTitle": "Stuck?",
+    "contact": "Take the last STOP box reading again, then look up the symptom in [Troubleshooting](#trouble) (page {{page.trouble}}). Still stuck? Ask on the project's GitHub page: give the stage number, the STOP box name, your reading and a photo.",
+    "size": "About {{design.envelope.footprintMm.z}} x {{design.envelope.footprintMm.x}} mm and {{design.envelope.heightMm}} mm tall. About {{design.mass.coreOnlyG}} g with the design bank, {{design.mass.totalG}} g with the camera add-on (Estimates).",
+    "time": "About {{design.build.hoursEstimate}} hours of work over {{guide.stageCount}} stages. Stage 0 starts before you order.",
+    "heroCaption": "Front view, drawn from the design data (sizes are Estimates).",
+    "ownedTitle": "Not included (you'll also need)",
+    "heroRenderCaption": "Pip finished, with the camera add-on: the 3D model (sizes are Estimates)."
+  },
+  "shop": {
+    "title": "Shopping list",
+    "draft": "**Draft list.** Lines and prices can still change. Re-check every line before you pay.",
+    "intro": "Buy exactly the option in **Pick this**. Tick each line in your basket. **£ total** is the price of the whole line, every unit you buy. V = Verified (price seen on the shop's own page on the check date), B = Unverified (check it in your basket).",
+    "orderDaySale": "Order while the sale lasts. {{guide.saleLines|Word}} core prices are AliExpress sale prices: if the sale ends first, the core is about £{{guide.saleEndsCoreGBP}}.",
+    "orderDay": "Re-price every line on the day. The core basket must be at most £{{design.checks.basket-core.max}} with delivery (Stage 0 STOP box). Over it: do not pay yet. Re-check the prices or swap the part (see docs/Release-Note.md).",
+    "shopNotes": {
+      "AliExpress": "One order, so the Choice items come in one parcel. The delivery here is an allowance: check it in your basket. On paper, each link is aliexpress.com/item/ + its item number + .html.",
+      "The Pi Hut": "One order. Delivery is per order.",
+      "Kitronik": "Put these parts in the same order as your tools. Their delivery counts with the tools; sheet material adds the amount shown. Keep at least one tool on this order."
+    },
+    "exVatNote": "This shop shows two prices: use the one with VAT (inc VAT). This list uses it.",
+    "lineNotes": {
+      "driver": "The spare is your solder practice board at Stage 0.",
+      "m3-kit": "**Before you pay:** open the contents chart on the item page. It must list male-female standoffs as well as screws and nuts."
+    },
+    "daysTitle": "When it comes",
+    "daysIntro": "The shops' own delivery times (Unverified):",
+    "daysPlan": "Order everything on the same day. Stage 0 part B starts when the iron comes, part C when the parts come.",
+    "cameraIntro": "A separate list: buy it only if you want video. Pip works the same without it.",
+    "cameraRiskTitle": "Camera set: sale price and seller",
+    "cameraSaleWas": "The set's £{{guide.camSetGBP}} is a sale price (£{{guide.camSetWasGBP}} before the sale).",
+    "cameraSaleEnds": "If the sale ends first, the camera add-on is about £{{guide.saleEndsCameraGBP}}.",
+    "cameraReprice": "Re-price it on order day.",
+    "toolsIntro": "Tools are outside the £{{parts.totals.capGBP}} cap. Soldering kit: {{design.deviationsFromBaseline[id=dev-iron].revA}}. Mains tools only from UK sellers, UKCA or CE marked.",
+    "ownedTitle": "Not included (you'll also need)",
+    "owned": "Not included in the price: you may already have them. Typical UK prices: see README.",
+    "householdTitle": "You also need, from home",
+    "householdIntro": "Not on any list: things most homes have. Find them before Stage 0.",
+    "householdExtra": [
+      "A heat-proof mat or an old ceramic tile (to solder on)",
+      "A {{design.build.drillMm}} mm drill bit for your drill (wood or metal)",
+      "A clamp, if you have one (holds the sheet while you saw and drill)",
+      "A dust mask, if you sand indoors"
+    ]
+  },
+  "goodsIn": {
+    "title": "Goods-in check",
+    "intro": "When each parcel comes, tick every line that matches. Anything different: do not wire it yet. Compare it with the listing and swap the part if it does not match. The printed pin names get their own check at Stage 0 (STOP box s0-pins).",
+    "rows": {
+      "motors": "Label or listing: {{parts.lines[lineId=motors].chosen.variant}}. Push a wheel on each shaft: the shaft needs its flat side (D-shaft) to grip.",
+      "brackets": "Their own screws look smaller than M3: Pip uses M3 nylon screws (drill the ears to {{design.build.drillMm}} mm if needed).",
+      "wheels": "Wheel only, no motor inside. D-shaped hole that pushes onto the motor shaft.",
+      "caster": "Plastic body, steel ball. It fixes through two open end slots: mark the base plate from the caster itself before you drill.",
+      "driver": "{{parts.lines[lineId=driver].chosen.unitsBought}} boards (one spare). Printed rows: {{guide.pins.driverA}} and {{guide.pins.driverB}}. Loose header strips in the bag.",
+      "edge-sensors": "Pack of {{parts.lines[lineId=edge-sensors].chosen.packQty}}: Pip uses {{parts.lines[lineId=edge-sensors].qty}}, one is spare. Printed pins {{guide.pins.edge}}; a trimpot (tiny adjuster) and an LED on each. Pip uses D0 (the digital output), not A0 (the analog pin).",
+      "tof": "Printed pins {{guide.pins.tof}}. The header comes loose: you solder it at Stage 0.",
+      "oled": "Printed pins, left to right: {{guide.pins.oled}}, already soldered. GND printed first? Stop: do not wire it to this map (the map is drawn for the order above).",
+      "buzzer": "A small disc with two pins underneath, about two breadboard holes apart. Farther apart: stop, because the map is drawn for two holes apart.",
+      "power-lead": "USB-A plug, about {{design.build.leadTotalMm}} mm of red and black cores, a round barrel plug on the far end (you cut it off).",
+      "power-switch": "The high-current slide switch with three pins (the standard one is too weak).",
+      "cap-bulk": "{{parts.lines[lineId=cap-bulk].chosen.unitsBought}} electrolytic capacitors (one spare). The stripe on the side marks minus.",
+      "cap-100n": "A strip of {{parts.lines[lineId=cap-100n].chosen.packQty}} small capacitors: {{bomSpec.lines[lineId=cap-100n].mustMatch[0]}}.",
+      "breadboard": "Adhesive back. As printed, the right-hand plus rail must be the inner one (next to column j).",
+      "jumpers": "{{parts.lines[lineId=jumpers].chosen.packQty}} male-female jumpers (a pin one end, a socket the other): {{bomSpec.lines[lineId=jumpers].mustMatch[1]}}, {{bomSpec.lines[lineId=jumpers].mustMatch[2]}}.",
+      "heatshrink": "It must include black tube about {{design.build.shroudMm}} mm across (the edge-sensor shrouds).",
+      "sheet": "{{parts.lines[lineId=sheet].chosen.packs}} sheets of {{design.chassis.thicknessMm}} mm plywood, {{design.chassis.sheetMm|x}} mm. Flat, no splits.",
+      "m3-kit": "Check the bag against the contents chart you read before you paid: male-female standoffs as well as screws and nuts.",
+      "foam-tape": "Measure one layer and write it down: ______ mm (for the ToF tilt and the bank pad).",
+      "camera": "AI-Thinker ESP32-CAM with the OV2640 camera (the listing or the ribbon says OV2640) and an ESP32-CAM-MB board with a micro-USB socket.",
+      "cam-lead": "USB-A to micro-USB, {{design.build.camLeadMm}} mm long. Shorter ones do not reach.",
+      "soldering-kit": "Iron, stand, lead-free solder, desoldering pump. A UKCA or CE mark on the iron or its box. No mark: send it back.",
+      "side-cutters": "Flush-cut jaws (they cut level with the board).",
+      "wire-strippers": "Practise on an offcut before the real lead cores.",
+      "safety-glasses": "Marked {{tools.lines[toolId=safety-glasses].keySpec}}."
+    },
+    "ownedRow": "Count the parts that are not included and tick them:"
+  },
+  "safety": {
+    "title": "Tools and safety",
+    "intro": "Read this page once before Stage 0. These rules hold on every page.",
+    "sections": [
+      {
+        "title": "Soldering",
+        "kind": "red",
+        "rules": [
+          "Safety glasses on whenever the iron is hot or you clip wires.",
+          "The iron always goes back in its stand. Never lay it on the desk.",
+          "Work on a heat-proof mat or an old ceramic tile. Keep the cable where you cannot catch it.",
+          "Open a window and keep your face out of the smoke.",
+          "Hold the grip only: the metal shaft is hot too.",
+          "Never solder anything that is plugged into the bank.",
+          "Switch off and unplug when you finish. Let it cool in its stand.",
+          "Wash your hands after soldering and before you eat.",
+          "**Burn:** cool it under cold running water for twenty minutes. A big, deep or blistered burn: get medical help."
+        ]
+      },
+      {
+        "title": "How to make a good joint",
+        "kind": "black",
+        "rules": [
+          "Heat the pin and the pad together, then feed solder into the joint, not onto the iron.",
+          "Take the solder away first, then the iron. Shiny and smooth is good; dull or a ball: heat it again.",
+          "On a header: solder one pin, check the header stands square, then do the rest.",
+          "Wires and tabs: tin both first (a thin coat of solder); then one short touch joins them.",
+          "Heat-shrink: slide it on before you solder, well away from the heat. Shrink it with the side of the barrel, never the tip."
+        ]
+      },
+      {
+        "title": "Knife, saw and drill",
+        "kind": "red",
+        "rules": [
+          "Safety glasses on to saw, drill or sand.",
+          "Cut away from your hand, the steel ruler between the blade and your fingers.",
+          "Many light passes beat one hard one. Fresh blade when it drags.",
+          "Clamp or hold the sheet flat at the table edge to saw. To drill, clamp it, or press the big sheet flat with your hand well away from the bit.",
+          "**Small parts:** drill their holes while they are still part of the sheet, then cut them out. Never hold a small part in your fingers under the drill: the bit can grab and spin it.",
+          "Drill into scrap wood under the sheet. Sand off every splinter.",
+          "Sand outside, or wear a dust mask. Wipe the dust up with a damp cloth."
+        ]
+      },
+      {
+        "title": "Power bank and leads",
+        "kind": "red",
+        "rules": [
+          "Bare red and black ends never touch while the lead is plugged in.",
+          "Unplug the bank before you solder, strip or cut anything on Pip.",
+          "**Before any PC cable:** switch OFF, pull the red LINK (the brain's power jumper) off the brain 5V pin and unplug the power lead from the bank (Stage 4 STOP box). The PC and the bank must never feed the brain together.",
+          "Never crush, pierce or heat the bank.",
+          "**Charging it in Pip's drawer:** Pip switched OFF and the ARM wire on SAFE, on a hard surface that cannot burn (not a bed, sofa or carpet), and only while you are nearby. Never overnight.",
+          "Bank more than warm, swollen or smelly: unplug it, slide it out of the drawer and stop using it."
+        ]
+      },
+      {
+        "title": "Multimeter (any basic one, e.g. ANENG XL830L)",
+        "kind": "black",
+        "rules": [
+          "Black probe in COM. Red probe in the V and ohm socket. **Never the 10A socket.**",
+          "Set the dial before the probes touch anything. Each STOP box names the range: {{design.checks.rail-no-load.meter}} for volts, {{design.checks.motor-ohms.meter}} for resistance.",
+          "Resistance only with the power lead out of the bank. The slide switch may be ON when a STOP box says so.",
+          "This guide never measures current: no amps ranges."
+        ]
+      },
+      {
+        "title": "Wi-Fi and your password",
+        "kind": "black",
+        "rules": [
+          "Pip makes its own Wi-Fi, {{design.firmware.ap.ssidDefault}}. It never joins your home Wi-Fi or the internet.",
+          "Your Pip password lives only in secrets.h on your computer. Never share, upload or email it. Do not reuse your home Wi-Fi password.",
+          "The camera add-on joins only Pip's Wi-Fi."
+        ]
+      },
+      {
+        "title": "First runs",
+        "kind": "black",
+        "rules": [
+          "First edge tests: {{design.safety.firstEdgeTests|lower}}",
+          "Keep your hand near Pip on its first desk runs. The pat button stops it.",
+          "ARM wire (the driver's on/off wire) back on SAFE whenever you stop work."
+        ]
+      }
+    ]
+  }
+}

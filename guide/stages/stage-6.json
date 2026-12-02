@@ -1,0 +1,29 @@
+{
+  "n": 6,
+  "id": "face-buzzer",
+  "about": "Authored extras for the Stage 6 page. Numbers only through {{placeholders}}. STOP boxes sit where steps.json puts them (stop[].afterStep); stopAfter here is only a fallback. Notes sit before or after the first step whose text contains beforeText / afterText (or a step number: before / after).",
+  "uses": [
+    "line:foam-tape",
+    "line:heatshrink",
+    "household:large hardback book"
+  ],
+  "stopAfter": {},
+  "notes": [
+    {
+      "afterText": "Mount the OLED on the head UPSIDE DOWN",
+      "kind": "tip",
+      "title": "Upside down is right",
+      "text": "The firmware turns the picture round. Pushing the jumpers on before you stick the screen down lets you read the pin names."
+    },
+    {
+      "afterText": "Unplug the ToF SDA jumper",
+      "kind": "tip",
+      "title": "Faces and beeps",
+      "text": "The worried face here is the sad fault face, with its beep code. Beep codes: [page {{page.trouble}}](#trouble)."
+    }
+  ],
+  "figure": {
+    "kind": "render",
+    "caption": "The face: OLED eyes, ToF nose and the bumper flap."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "desk-rover-model",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Pip (DR-1) desk rover: an offline, single-file 3D model of the rover, built from data/*.json at build time.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test \"test/**/*.test.js\"",
+    "smoke": "node test/browser/smoke.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "puppeteer-core": "25.19.0",
+    "three": "0.187.0"
+  }
+}

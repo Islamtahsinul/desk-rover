@@ -1,0 +1,23 @@
+{
+  "n": 9,
+  "id": "final-checks",
+  "about": "Authored extras for the Stage 9 page. Numbers only through {{placeholders}}. STOP boxes sit where steps.json puts them (stop[].afterStep); stopAfter here is only a fallback. Notes sit before or after the first step whose text contains beforeText / afterText (or a step number: before / after).",
+  "uses": [
+    "text:Pip, complete",
+    "household:pencil",
+    "household:masking tape"
+  ],
+  "stopAfter": {},
+  "notes": [
+    {
+      "afterText": "Bundle the jumpers with masking tape",
+      "kind": "tip",
+      "title": "Bundles",
+      "text": "Masking tape, not cable ties: easy to undo when you change something."
+    }
+  ],
+  "figure": {
+    "kind": "render",
+    "caption": "Ready for the desk."
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "about": "Authored text for the backup pages of the Build Guide. Same rules as front.json: numbers only through {{placeholders}}.",
+  "bench": {
+    "title": "Stage 0 bench sheet",
+    "intro": "Stage 0, part C. There is no beeper on the bench: pip-bench names every result in words on the serial monitor.",
+    "layout": [
+      "**DevKitC-1 beside the MB-102, not in it:** each jumper's socket end pushes onto a DevKitC-1 pin; its pin end goes into the MB-102.",
+      "**SDA and SCL rows:** two free rows on the left half, one empty row between them (holes a to e of a row are joined). Tape-flag them SDA and SCL: the OLED and the ToF share both.",
+      "**Rails:** use the pair on the left edge. Rails split in the middle (a gap in the red and blue lines)? Keep everything on one half."
+    ],
+    "benchNote": "Temporary: {{guide.benchLinks}} of the new M-F jumpers. They all come off before Stage 3.",
+    "wiringTitle": "Bench wiring on your MB-102",
+    "pinsTitle": "Pin chart: the printed names (STOP box s0-pins)",
+    "pinsIntro": "Zoom in with your phone camera. Tick each name that matches the board, in this order. One wrong or missing: stop, and do not wire that board to this map.",
+    "headerTitle": "Your DevKitC-1: the pins Pip uses",
+    "headerIntro": "Count each pin from the USB end. The printed label must match.",
+    "ideTitle": "Board menu for pip-bench"
+  },
+  "backup": {
+    "title": "Backup pages",
+    "intro": "If a STOP box sends you to a backup page, it is here. Do only the line that matches. Codes that start with ali- are AliExpress price-record ids from the price check; the shop links are in Shopping-List.csv and Rover-3D.html.",
+    "checklistTitle": "Safety checklist",
+    "checklistIntro": "Run it at Stage 9, and again after any wiring change. Every line must pass.",
+    "fallbackTitle": "If a STOP box sends you here",
+    "stopWorkTitle": "Every time you stop work",
+    "stopWork": [
+      "ARM wire on SAFE (minus rail).",
+      "Switch OFF.",
+      "Unplug the power lead if you leave Pip for the day."
+    ]
+  },
+  "wiring": {
+    "title": "Wiring diagram",
+    "note": "The whole rover on one page. Each stage has its own map after its page."
+  },
+  "pins": {
+    "title": "Pin map",
+    "intro": "Every brain pin Pip uses, counted from the USB end of your DevKitC-1. Each brain jumper carries a paper tag with the name in the Tag column, at both ends.",
+    "signals": {
+      "CLIFF_FL": "Edge sensor, front-left",
+      "CLIFF_FR": "Edge sensor, front-right",
+      "CLIFF_R": "Edge sensor, rear",
+      "RAILMON": "Rail monitor, pat button and bumper",
+      "BUZZER": "Beeper",
+      "I2C_SDA": "Data line for the OLED and the ToF",
+      "I2C_SCL": "Clock line for the OLED and the ToF",
+      "MOTOR_AIN1": "Left motor",
+      "MOTOR_AIN2": "Left motor",
+      "MOTOR_BIN1": "Right motor",
+      "MOTOR_BIN2": "Right motor"
+    },
+    "power": {
+      "5V": "Power in, through the red LINK",
+      "GND_J1": "Ground",
+      "GND_J3B": "Second ground",
+      "3V3_1": "3V3 feed for the front pull-ups",
+      "3V3_2": "3V3 feed for the sensor rails"
+    },
+    "railsTitle": "Breadboard rails, as printed",
+    "keepTitle": "Keep these holes empty",
+    "neverTitle": "Never wire these GPIOs",
+    "neverNote": "The board itself uses them (start-up, USB, serial, memory, the RGB LED).",
+    "spareTitle": "Spare GPIOs",
+    "cameraTitle": "Camera add-on",
+    "cameraNote": "Its pins belong to its own board. Pip never wires them: only its USB lead connects it, to bank port {{design.firmware.planC.cameraOutput}}."
+  },
+  "power": {
+    "title": "Power budget",
+    "intro": "Where the current goes. All currents are Estimates: Stage 3 measures the real voltages (STOP box s3-stall).",
+    "outputsTitle": "Bank ports (outputs)",
+    "loadsTitle": "Loads",
+    "regTitle": "The brain's 3V3 regulator",
+    "reg": "It must be rated at least {{design.powerBudget.regulator3v3.ratingA}} A (STOP box s0-reg). Pip's 3V3 load: {{design.powerBudget.regulator3v3.loadAvgA}} A average, {{design.powerBudget.regulator3v3.loadPeakA}} A peak.",
+    "runtimeTitle": "How long a charge lasts",
+    "runtime": "About {{design.powerBudget.runtimeCoreH}} h without the camera add-on, {{design.powerBudget.runtimeH}} h with it, on a full design bank (Estimate).",
+    "rulesTitle": "Rules the design keeps",
+    "faultsTitle": "Fault cases (why the rules exist)"
+  },
+  "ide": {
+    "title": "IDE settings",
+    "copyTitle": "First: copy the firmware folder to your computer",
+    "copy": "Copy the **firmware** folder from this pack to your computer, if it is not there already. Open each sketch from there in Arduino IDE 2. You do not need a **tools** folder: that is only the compile kit the pack's own checks use.",
+    "source": "The same settings are in docs/IDE-Settings.md, if you want them on screen."
+  },
+  "trouble": {
+    "title": "Troubleshooting",
+    "intro": "Find the symptom. Do the check, then the fix. Still stuck: stop, and see what to do on page {{page.overview}}. Codes that start with ali- are AliExpress price-record ids from the price check; the shop links are in Shopping-List.csv and Rover-3D.html.",
+    "rows": [
+      {
+        "s": "No COM port for the board",
+        "c": "Many USB cables only charge. Try the other USB-C socket.",
+        "f": "Another data cable. USB driver: IDE settings, last part."
+      },
+      {
+        "s": "Compile stops: secrets.h is missing",
+        "c": "Is there a secrets.h tab in that sketch?",
+        "f": "Make it (IDE settings): your Pip password, {{design.firmware.secrets.minLength}} to {{design.firmware.secrets.maxLength}} characters."
+      },
+      {
+        "s": "Upload will not connect",
+        "c": "Right board in the menu? Right port?",
+        "f": "DevKitC-1: hold BOOT, tap RST, let go, upload again. Camera: hold IO0 on the MB board, tap RST."
+      },
+      {
+        "s": "Phone cannot see {{design.firmware.ap.ssidDefault}}",
+        "c": "Switch ON? LINK fitted? Brain LED on?",
+        "f": "Wait a few seconds after switch-on. Pip takes {{design.firmware.ap.maxStations}} devices: your phone and the camera add-on."
+      },
+      {
+        "s": "The page will not open",
+        "c": "Address typed in full: http://{{design.firmware.ap.ip}}/ (not https).",
+        "f": "Android: Stay connected, mobile data off. iPhone: Safari. Phone tips: [page {{page.explore}}](#phone)."
+      },
+      {
+        "s": "Wheels will not turn",
+        "c": "Page says MOTORS LOCKED? ARM wire on plus?",
+        "f": "Pip unlocks after: {{design.safety.motorsOffUntil|join}}."
+      },
+      {
+        "s": "A wheel turns the wrong way",
+        "c": "Page forward = desk forward?",
+        "f": "Fix it on the service page (flip left, flip right or swap). Do not re-solder."
+      },
+      {
+        "s": "Stops for no reason, or sees edges that are not there",
+        "c": "Which edge shows CLIFF on the page? Dark, shiny or glass patch? Shroud in place?",
+        "f": "Re-do that trimpot (Stage 5). Use Pip on a light, matt desk."
+      },
+      {
+        "s": "Bank switches off when you switch Pip on",
+        "c": "Does it come back with its own button?",
+        "f": "{{design.fallbacks[id=f5-inrush].what}}"
+      },
+      {
+        "s": "Bank switches off while Pip waits",
+        "c": "Did it stay on in the Stage 0 test?",
+        "f": "Try the other port, or the bank's always-on mode (its manual)."
+      },
+      {
+        "s": "Brain resets when the motors start",
+        "c": "Rail reading drops on the page? Star joints shiny?",
+        "f": "{{design.fallbacks[id=f3-lead].what}}"
+      },
+      {
+        "s": "Distance reading wrong",
+        "c": "Foam layers under the ToF top edge? Nothing in the slot?",
+        "f": "STOP box s6-tof (Stage 6)."
+      },
+      {
+        "s": "Bumper always pressed, or never",
+        "c": "The two guide screws.",
+        "f": "Always pressed: back them out a little. Never: turn them in a little."
+      },
+      {
+        "s": "Rail reading wrong on the page",
+        "c": "Both divider resistors 10k?",
+        "f": "Redo the rail calibration on the service page (Stage 4)."
+      },
+      {
+        "s": "Video: the page says no camera",
+        "c": "Lead in bank port {{design.firmware.planC.cameraOutput}}? Camera flashed with pip-cam-planc and the same password?",
+        "f": "Service page, Video: it lists the camera at {{design.firmware.camera.ip}}. Move closer; flash the camera again."
+      },
+      {
+        "s": "Picture upside down",
+        "c": "-",
+        "f": "Use the flip switch on the page."
+      },
+      {
+        "s": "Pip keeps going after you lock the phone",
+        "c": "STOP. Do not drive on the desk.",
+        "f": "It is a firmware fault: do not drive Pip until it is fixed. Report it on the project's GitHub page."
+      }
+    ],
+    "beepsTitle": "Beep codes",
+    "beepFix": [
+      {
+        "match": "boot OK",
+        "fix": "Nothing: Pip is ready."
+      },
+      {
+        "match": "ToF",
+        "fix": "Check the ToF's four jumpers and its SDA and SCL rows."
+      },
+      {
+        "match": "OLED",
+        "fix": "Check the OLED's four jumpers and its printed VCC and GND order."
+      },
+      {
+        "match": "rail outside",
+        "fix": "Charge the bank. Check the LINK, the star joints and the rail calibration."
+      },
+      {
+        "match": "edge sensor reads cliff",
+        "fix": "Start Pip on the desk with floor under every sensor. Check the trimpots."
+      },
+      {
+        "match": "button or bumper held",
+        "fix": "Let go. Back the bumper screws out a little."
+      },
+      {
+        "match": "lifted",
+        "fix": "Put Pip down: it unlocks when every edge sees floor."
+      }
+    ],
+    "facesTitle": "What the face means"
+  },
+  "phone": {
+    "title": "Phone tips",
+    "both": [
+      "Join Wi-Fi {{design.firmware.ap.ssidDefault}} with your Pip password, then open http://{{design.firmware.ap.ip}}/ (type it in full).",
+      "Pip's Wi-Fi has no internet on purpose: it keeps Pip private.",
+      "Pip stops when your screen locks or you switch apps. That is a safety rule: set a longer screen timeout while you drive.",
+      "Only one phone drives at a time.",
+      "Reverse only takes Pip back along the straight line it just drove, at most {{design.safety.reverseRetrace.maxMm}} mm. Just after a turn the page says drive forward first."
+    ],
+    "android": [
+      "Turn off the setting that swaps to mobile data when Wi-Fi has no internet. Names vary: Switch to mobile data, Adaptive connectivity, Intelligent Wi-Fi.",
+      "Chrome may say Not secure for http: that is expected on Pip's own Wi-Fi only."
+    ],
+    "iphone": [
+      "Turn off Wi-Fi Assist while you drive: Settings > Mobile Data (or Mobile Service), at the bottom.",
+      "Page will not load: check the address starts with http:// and no VPN is on."
+    ]
+  },
+  "explore": {
+    "title": "What explore mode can and cannot do",
+    "can": [
+      "Wander at {{design.firmware.explore.cruiseMps}} m/s, turning every {{design.firmware.explore.wanderTurnEveryS|range}} seconds by {{design.firmware.explore.wanderTurnDeg|range}} degrees. It never goes straight for more than {{design.firmware.explore.maxStraightS}} seconds.",
+      "Stop at every edge: coast to a stop, back up straight (up to {{design.safety.escape.reverseMaxMm}} mm, only if the rear sensor sees floor), then turn up to {{design.safety.escape.turnMaxDeg}} degrees away. After {{design.safety.escape.tries}} tries it stops with a sad face. An edge seen while backing up stops it at once (STUCK): lift it back.",
+      "Slow down below {{design.safety.obstacle.slowMm}} mm and stop below {{design.safety.obstacle.stopMm}} mm from things in front of its nose, then turn {{design.firmware.explore.obstacleTurnDeg|range}} degrees away.",
+      "Feel a bump on its nose, back off and turn away. Notice when it is stuck, and back off.",
+      "Stop when you lift it, and keep its motors locked until it sees floor again.",
+      "Go at half speed when the bank runs low (rail below {{design.safety.rail.halveSpeedBelowV}} V) and stop below {{design.safety.rail.stopBelowV}} V."
+    ],
+    "cannot": [
+      "Make a map. It does not remember where it has been, plan a route or find its way back.",
+      "See everything in front of it. Low or off-centre things it may touch first: the bumper then stops it (details below).",
+      "Steer by the camera: the video is only for you.",
+      "Sense its rear plugs when it spins: keep {{design.safety.spinSweep.plugRadiusMm}} mm clear around the axle.",
+      "Tell a dark, shiny or glass patch from an edge: it stops or turns away. Use it on a light, matt desk.",
+      "Reverse fast or turn while reversing: reverse is straight, at most {{design.safety.speedCapsMps.reverse}} m/s, with the rear edge sensor watching."
+    ],
+    "limitsTitle": "What its nose and bumper can see",
+    "limits": "{{design.safety.obstacle.limitNote}}",
+    "runtime": "A full charge lasts about {{design.powerBudget.runtimeCoreH}} h without the camera add-on, {{design.powerBudget.runtimeH}} h with it (Estimate)."
+  },
+  "why": {
+    "title": "Why these parts",
+    "intro": "In plain words. The engineering detail is in the docs folder.",
+    "built": [
+      "**The DevKitC-1 does everything except the video.** The camera add-on is a separate board on its own bank port: if it resets, only the video drops.",
+      "**Two bank ports.** Port {{design.powerBudget.bankOutputs[0].output}} feeds the rover; port {{design.powerBudget.bankOutputs[1].output}} feeds only the camera add-on.",
+      "**A soldered star.** Motor current meets the brain's current only at two soldered splices, never on the breadboard.",
+      "**The safety loop always wins.** It runs {{design.safety.loopHz}} times a second and overrides the phone.",
+      "**Fail-safe edges.** A broken sensor wire reads cliff, so Pip stops.",
+      "**A bank drawer.** The ports face the rear: charge Pip without taking it apart, with Pip switched OFF and only while you are nearby (rules: [page {{page.safety}}](#safety)).",
+      "**No 3D printer.** The body is plywood, cut by hand from a printed 1:1 template."
+    ],
+    "lines": {
+      "motors": "Small and cheap, with metal gears. The firmware caps top speed at {{design.safety.speedCapsMps.manual}} m/s.",
+      "brackets": "Hold each motor flat under the base plate.",
+      "wheels": "Rubber grip; they push straight onto the motor shaft.",
+      "caster": "The third contact: a steel ball that rolls any way.",
+      "driver": "Lets the brain's small signals switch the motor current. If one of its jumpers works loose, that wheel can only coast. The spare rides in the same parcel.",
+      "edge-sensors": "Cheap infrared sensors that work on a light desk. With the pull-ups, a broken wire reads cliff.",
+      "tof": "Measures distance with invisible light: slow below {{design.safety.obstacle.slowMm}} mm, stop below {{design.safety.obstacle.stopMm}} mm.",
+      "oled": "Self-lit eyes on a simple four-wire bus.",
+      "buzzer": "A bare piezo: no driver board, and no current when it is quiet.",
+      "power-lead": "Takes power from bank port {{design.powerBudget.bankOutputs[0].output}}. Its spare cores become the motor leads, so there is no wire to buy.",
+      "power-switch": "Rated well above Pip's peak current.",
+      "cap-bulk": "Small energy stores that smooth the motor kicks, so the brain never resets.",
+      "cap-100n": "Tiny capacitors that soak up motor and sensor noise.",
+      "breadboard": "All the signal wiring with no soldering: change or fix anything in seconds.",
+      "jumpers": "One pack covers every signal wire, in colours.",
+      "heatshrink": "Insulates the joints and shields the edge sensors from stray light.",
+      "sheet": "Light and stiff, and you cut it with your hand saw.",
+      "m3-kit": "Nylon screws and standoffs set every height: the drawer, the brain pillar and the caster.",
+      "foam-tape": "Holds the modules and soaks up vibration. Easy to re-stick.",
+      "camera": "The camera set with a Verified price. Video only, on its own board.",
+      "cam-lead": "Feeds the camera on Pip, and flashes it from your PC.",
+      "bank": "A power bank (not included in the price). The drawer fits a bank up to {{design.checks.bank-length.max}} x {{design.checks.bank-width.max}} x {{design.checks.bank-thickness.max}} mm.",
+      "devkitc": "Not included in the price. It has Wi-Fi, memory and {{design.pinBudget.spare}} spare pins.",
+      "bench-kit": "A big breadboard for the bench test at Stage 0.",
+      "jumpers-owned": "The breadboard links, the ARM wire and the pigtails.",
+      "resistors-1k": "The pull-ups that make a broken edge wire read cliff.",
+      "resistors-10k": "Hold the motors still while the brain starts, and halve the rail for the rail monitor.",
+      "buttons": "The pat button and the bump button."
+    },
+    "devTitle": "Changes from the first plan",
+    "devIntro": "Each of these relaxes a target in the first plan. Pip still meets its main limits: the bank fits the drawer, the core stays within the £{{parts.totals.capGBP}} design budget, and it cannot drive off the desk."
+  },
+  "uk": {
+    "title": "UK-only alternatives",
+    "intro": "If an AliExpress part does not come, or you want it sooner. Each price includes that shop's own delivery if you buy it alone.",
+    "warn": "A UK alternative may print other pin names or need a different map (for example the drivers print AIN and BIN). Before you buy one, compare its printed pin names with the pin chart (STOP box s0-pins): if they differ, the wiring maps do not apply as drawn."
+  }
+}

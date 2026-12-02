@@ -1,0 +1,12 @@
+# Arduino toolchain (node scripts/install-toolchain.mjs installs it here)
+tools/
+# Your Wi-Fi password: copy firmware/secrets.example.h to secrets.h; never commit it
+secrets.h
+**/secrets.h
+# Build output and dependencies
+node_modules/
+app/dist/
+qa/
+*.log
+.env*
+*.bak

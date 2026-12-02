@@ -1,0 +1,4381 @@
+{
+  "schema": "pip-diagrams/1",
+  "meta": {
+    "name": "Pip",
+    "rev": "C",
+    "runDate": "2026-11-29",
+    "revDate": "2026-11-30",
+    "generatedBy": "scripts/gen-wiring-svg.mjs",
+    "source": [
+      "data/wiring.json",
+      "data/design.json",
+      "data/steps.json"
+    ]
+  },
+  "page": {
+    "widthMm": 210,
+    "heightMm": 297
+  },
+  "gridMm": 0.5,
+  "files": [
+    {
+      "stage": "all",
+      "file": "diagrams/wiring.svg",
+      "wireCount": 99,
+      "wires": [
+        "w-lead-vbus",
+        "w-sw-star",
+        "w-lead-gnd",
+        "w-branch-vm",
+        "w-branch-gnd",
+        "w-capdrv-p",
+        "w-capdrv-n",
+        "w-pig-5v",
+        "w-pig-gnd",
+        "w-cap5v-p",
+        "w-cap5v-n",
+        "w-ml-1",
+        "w-ml-2",
+        "w-mr-1",
+        "w-mr-2",
+        "w-cmot-l-1",
+        "w-cmot-l-2",
+        "w-cmot-r-1",
+        "w-cmot-r-2",
+        "w-link-3v3",
+        "w-link-gnd",
+        "w-link-5v",
+        "w-brain-gnd",
+        "w-brain-gnd2",
+        "w-brain-3v3s",
+        "w-brain-3v3p",
+        "w-drv-in1",
+        "w-brain-gpio14",
+        "w-drv-in2",
+        "w-brain-gpio21",
+        "w-drv-in3",
+        "w-brain-gpio47",
+        "w-drv-in4",
+        "w-brain-gpio42",
+        "w-r-pd-ain1-1",
+        "w-r-pd-ain1-2",
+        "w-r-pd-ain2-1",
+        "w-r-pd-ain2-2",
+        "w-r-pd-bin1-1",
+        "w-r-pd-bin1-2",
+        "w-r-pd-bin2-1",
+        "w-r-pd-bin2-2",
+        "w-drv-eep",
+        "w-arm",
+        "w-brain-gpio1",
+        "w-r-div-bot-1",
+        "w-r-div-bot-2",
+        "w-r-div-top-1",
+        "w-r-div-top-2",
+        "w-c-rail-1",
+        "w-c-rail-2",
+        "w-railmon-link",
+        "w-btn-1",
+        "w-btn-2",
+        "w-btn-3",
+        "w-btn-4",
+        "w-btn-gnd",
+        "w-cliff-fl-vcc",
+        "w-cliff-fl-gnd",
+        "w-cliff-fl-d0",
+        "w-brain-gpio39",
+        "w-cliff-fr-vcc",
+        "w-cliff-fr-gnd",
+        "w-cliff-fr-d0",
+        "w-brain-gpio40",
+        "w-cliff-r-vcc",
+        "w-cliff-r-gnd",
+        "w-cliff-r-d0",
+        "w-brain-gpio41",
+        "w-r-pu-fl-1",
+        "w-r-pu-fl-2",
+        "w-r-pu-fr-1",
+        "w-r-pu-fr-2",
+        "w-r-pu-r-1",
+        "w-r-pu-r-2",
+        "w-c-cl-fl-1",
+        "w-c-cl-fl-2",
+        "w-c-cl-fr-1",
+        "w-c-cl-fr-2",
+        "w-c-cl-r-1",
+        "w-c-cl-r-2",
+        "w-r3v3-link",
+        "w-oled-vcc",
+        "w-oled-gnd",
+        "w-oled-sda",
+        "w-oled-scl",
+        "w-tof-vcc",
+        "w-tof-gnd",
+        "w-tof-sda",
+        "w-tof-scl",
+        "w-brain-gpio4",
+        "w-brain-gpio5",
+        "w-buzzer-1",
+        "w-buzzer-2",
+        "w-buz-gnd",
+        "w-brain-gpio2",
+        "w-bump-sig",
+        "w-bump-gnd",
+        "w-cam-usb"
+      ]
+    },
+    {
+      "stage": 0,
+      "file": "diagrams/stage-0.svg",
+      "wireCount": 0,
+      "wires": []
+    },
+    {
+      "stage": 1,
+      "file": "diagrams/stage-1.svg",
+      "wireCount": 0,
+      "wires": []
+    },
+    {
+      "stage": 2,
+      "file": "diagrams/stage-2.svg",
+      "wireCount": 8,
+      "wires": [
+        "w-ml-1",
+        "w-ml-2",
+        "w-mr-1",
+        "w-mr-2",
+        "w-cmot-l-1",
+        "w-cmot-l-2",
+        "w-cmot-r-1",
+        "w-cmot-r-2"
+      ]
+    },
+    {
+      "stage": 3,
+      "file": "diagrams/stage-3.svg",
+      "wireCount": 39,
+      "wires": [
+        "w-lead-vbus",
+        "w-sw-star",
+        "w-lead-gnd",
+        "w-branch-vm",
+        "w-branch-gnd",
+        "w-capdrv-p",
+        "w-capdrv-n",
+        "w-pig-5v",
+        "w-pig-gnd",
+        "w-cap5v-p",
+        "w-cap5v-n",
+        "w-ml-1",
+        "w-ml-2",
+        "w-mr-1",
+        "w-mr-2",
+        "w-cmot-l-1",
+        "w-cmot-l-2",
+        "w-cmot-r-1",
+        "w-cmot-r-2",
+        "w-link-3v3",
+        "w-link-gnd",
+        "w-link-5v",
+        "w-brain-gnd",
+        "w-brain-gnd2",
+        "w-brain-3v3s",
+        "w-drv-in1",
+        "w-drv-in2",
+        "w-drv-in3",
+        "w-drv-in4",
+        "w-r-pd-ain1-1",
+        "w-r-pd-ain1-2",
+        "w-r-pd-ain2-1",
+        "w-r-pd-ain2-2",
+        "w-r-pd-bin1-1",
+        "w-r-pd-bin1-2",
+        "w-r-pd-bin2-1",
+        "w-r-pd-bin2-2",
+        "w-drv-eep",
+        "w-arm"
+      ]
+    },
+    {
+      "stage": 4,
+      "file": "diagrams/stage-4.svg",
+      "wireCount": 56,
+      "wires": [
+        "w-lead-vbus",
+        "w-sw-star",
+        "w-lead-gnd",
+        "w-branch-vm",
+        "w-branch-gnd",
+        "w-capdrv-p",
+        "w-capdrv-n",
+        "w-pig-5v",
+        "w-pig-gnd",
+        "w-cap5v-p",
+        "w-cap5v-n",
+        "w-ml-1",
+        "w-ml-2",
+        "w-mr-1",
+        "w-mr-2",
+        "w-cmot-l-1",
+        "w-cmot-l-2",
+        "w-cmot-r-1",
+        "w-cmot-r-2",
+        "w-link-3v3",
+        "w-link-gnd",
+        "w-link-5v",
+        "w-brain-gnd",
+        "w-brain-gnd2",
+        "w-brain-3v3s",
+        "w-drv-in1",
+        "w-brain-gpio14",
+        "w-drv-in2",
+        "w-brain-gpio21",
+        "w-drv-in3",
+        "w-brain-gpio47",
+        "w-drv-in4",
+        "w-brain-gpio42",
+        "w-r-pd-ain1-1",
+        "w-r-pd-ain1-2",
+        "w-r-pd-ain2-1",
+        "w-r-pd-ain2-2",
+        "w-r-pd-bin1-1",
+        "w-r-pd-bin1-2",
+        "w-r-pd-bin2-1",
+        "w-r-pd-bin2-2",
+        "w-drv-eep",
+        "w-arm",
+        "w-brain-gpio1",
+        "w-r-div-bot-1",
+        "w-r-div-bot-2",
+        "w-r-div-top-1",
+        "w-r-div-top-2",
+        "w-c-rail-1",
+        "w-c-rail-2",
+        "w-railmon-link",
+        "w-btn-1",
+        "w-btn-2",
+        "w-btn-3",
+        "w-btn-4",
+        "w-btn-gnd"
+      ]
+    },
+    {
+      "stage": 5,
+      "file": "diagrams/stage-5.svg",
+      "wireCount": 82,
+      "wires": [
+        "w-lead-vbus",
+        "w-sw-star",
+        "w-lead-gnd",
+        "w-branch-vm",
+        "w-branch-gnd",
+        "w-capdrv-p",
+        "w-capdrv-n",
+        "w-pig-5v",
+        "w-pig-gnd",
+        "w-cap5v-p",
+        "w-cap5v-n",
+        "w-ml-1",
+        "w-ml-2",
+        "w-mr-1",
+        "w-mr-2",
+        "w-cmot-l-1",
+        "w-cmot-l-2",
+        "w-cmot-r-1",
+        "w-cmot-r-2",
+        "w-link-3v3",
+        "w-link-gnd",
+        "w-link-5v",
+        "w-brain-gnd",
+        "w-brain-gnd2",
+        "w-brain-3v3s",
+        "w-brain-3v3p",
+        "w-drv-in1",
+        "w-brain-gpio14",
+        "w-drv-in2",
+        "w-brain-gpio21",
+        "w-drv-in3",
+        "w-brain-gpio47",
+        "w-drv-in4",
+        "w-brain-gpio42",
+        "w-r-pd-ain1-1",
+        "w-r-pd-ain1-2",
+        "w-r-pd-ain2-1",
+        "w-r-pd-ain2-2",
+        "w-r-pd-bin1-1",
+        "w-r-pd-bin1-2",
+        "w-r-pd-bin2-1",
+        "w-r-pd-bin2-2",
+        "w-drv-eep",
+        "w-arm",
+        "w-brain-gpio1",
+        "w-r-div-bot-1",
+        "w-r-div-bot-2",
+        "w-r-div-top-1",
+        "w-r-div-top-2",
+        "w-c-rail-1",
+        "w-c-rail-2",
+        "w-railmon-link",
+        "w-btn-1",
+        "w-btn-2",
+        "w-btn-3",
+        "w-btn-4",
+        "w-btn-gnd",
+        "w-cliff-fl-vcc",
+        "w-cliff-fl-gnd",
+        "w-cliff-fl-d0",
+        "w-brain-gpio39",
+        "w-cliff-fr-vcc",
+        "w-cliff-fr-gnd",
+        "w-cliff-fr-d0",
+        "w-brain-gpio40",
+        "w-cliff-r-vcc",
+        "w-cliff-r-gnd",
+        "w-cliff-r-d0",
+        "w-brain-gpio41",
+        "w-r-pu-fl-1",
+        "w-r-pu-fl-2",
+        "w-r-pu-fr-1",
+        "w-r-pu-fr-2",
+        "w-r-pu-r-1",
+        "w-r-pu-r-2",
+        "w-c-cl-fl-1",
+        "w-c-cl-fl-2",
+        "w-c-cl-fr-1",
+        "w-c-cl-fr-2",
+        "w-c-cl-r-1",
+        "w-c-cl-r-2",
+        "w-r3v3-link"
+      ]
+    },
+    {
+      "stage": 6,
+      "file": "diagrams/stage-6.svg",
+      "wireCount": 98,
+      "wires": [
+        "w-lead-vbus",
+        "w-sw-star",
+        "w-lead-gnd",
+        "w-branch-vm",
+        "w-branch-gnd",
+        "w-capdrv-p",
+        "w-capdrv-n",
+        "w-pig-5v",
+        "w-pig-gnd",
+        "w-cap5v-p",
+        "w-cap5v-n",
+        "w-ml-1",
+        "w-ml-2",
+        "w-mr-1",
+        "w-mr-2",
+        "w-cmot-l-1",
+        "w-cmot-l-2",
+        "w-cmot-r-1",
+        "w-cmot-r-2",
+        "w-link-3v3",
+        "w-link-gnd",
+        "w-link-5v",
+        "w-brain-gnd",
+        "w-brain-gnd2",
+        "w-brain-3v3s",
+        "w-brain-3v3p",
+        "w-drv-in1",
+        "w-brain-gpio14",
+        "w-drv-in2",
+        "w-brain-gpio21",
+        "w-drv-in3",
+        "w-brain-gpio47",
+        "w-drv-in4",
+        "w-brain-gpio42",
+        "w-r-pd-ain1-1",
+        "w-r-pd-ain1-2",
+        "w-r-pd-ain2-1",
+        "w-r-pd-ain2-2",
+        "w-r-pd-bin1-1",
+        "w-r-pd-bin1-2",
+        "w-r-pd-bin2-1",
+        "w-r-pd-bin2-2",
+        "w-drv-eep",
+        "w-arm",
+        "w-brain-gpio1",
+        "w-r-div-bot-1",
+        "w-r-div-bot-2",
+        "w-r-div-top-1",
+        "w-r-div-top-2",
+        "w-c-rail-1",
+        "w-c-rail-2",
+        "w-railmon-link",
+        "w-btn-1",
+        "w-btn-2",
+        "w-btn-3",
+        "w-btn-4",
+        "w-btn-gnd",
+        "w-cliff-fl-vcc",
+        "w-cliff-fl-gnd",
+        "w-cliff-fl-d0",
+        "w-brain-gpio39",
+        "w-cliff-fr-vcc",
+        "w-cliff-fr-gnd",
+        "w-cliff-fr-d0",
+        "w-brain-gpio40",
+        "w-cliff-r-vcc",
+        "w-cliff-r-gnd",
+        "w-cliff-r-d0",
+        "w-brain-gpio41",
+        "w-r-pu-fl-1",
+        "w-r-pu-fl-2",
+        "w-r-pu-fr-1",
+        "w-r-pu-fr-2",
+        "w-r-pu-r-1",
+        "w-r-pu-r-2",
+        "w-c-cl-fl-1",
+        "w-c-cl-fl-2",
+        "w-c-cl-fr-1",
+        "w-c-cl-fr-2",
+        "w-c-cl-r-1",
+        "w-c-cl-r-2",
+        "w-r3v3-link",
+        "w-oled-vcc",
+        "w-oled-gnd",
+        "w-oled-sda",
+        "w-oled-scl",
+        "w-tof-vcc",
+        "w-tof-gnd",
+        "w-tof-sda",
+        "w-tof-scl",
+        "w-brain-gpio4",
+        "w-brain-gpio5",
+        "w-buzzer-1",
+        "w-buzzer-2",
+        "w-buz-gnd",
+        "w-brain-gpio2",
+        "w-bump-sig",
+        "w-bump-gnd"
+      ]
+    },
+    {
+      "stage": 7,
+      "file": "diagrams/stage-7.svg",
+      "wireCount": 98,
+      "wires": [
+        "w-lead-vbus",
+        "w-sw-star",
+        "w-lead-gnd",
+        "w-branch-vm",
+        "w-branch-gnd",
+        "w-capdrv-p",
+        "w-capdrv-n",
+        "w-pig-5v",
+        "w-pig-gnd",
+        "w-cap5v-p",
+        "w-cap5v-n",
+        "w-ml-1",
+        "w-ml-2",
+        "w-mr-1",
+        "w-mr-2",
+        "w-cmot-l-1",
+        "w-cmot-l-2",
+        "w-cmot-r-1",
+        "w-cmot-r-2",
+        "w-link-3v3",
+        "w-link-gnd",
+        "w-link-5v",
+        "w-brain-gnd",
+        "w-brain-gnd2",
+        "w-brain-3v3s",
+        "w-brain-3v3p",
+        "w-drv-in1",
+        "w-brain-gpio14",
+        "w-drv-in2",
+        "w-brain-gpio21",
+        "w-drv-in3",
+        "w-brain-gpio47",
+        "w-drv-in4",
+        "w-brain-gpio42",
+        "w-r-pd-ain1-1",
+        "w-r-pd-ain1-2",
+        "w-r-pd-ain2-1",
+        "w-r-pd-ain2-2",
+        "w-r-pd-bin1-1",
+        "w-r-pd-bin1-2",
+        "w-r-pd-bin2-1",
+        "w-r-pd-bin2-2",
+        "w-drv-eep",
+        "w-arm",
+        "w-brain-gpio1",
+        "w-r-div-bot-1",
+        "w-r-div-bot-2",
+        "w-r-div-top-1",
+        "w-r-div-top-2",
+        "w-c-rail-1",
+        "w-c-rail-2",
+        "w-railmon-link",
+        "w-btn-1",
+        "w-btn-2",
+        "w-btn-3",
+        "w-btn-4",
+        "w-btn-gnd",
+        "w-cliff-fl-vcc",
+        "w-cliff-fl-gnd",
+        "w-cliff-fl-d0",
+        "w-brain-gpio39",
+        "w-cliff-fr-vcc",
+        "w-cliff-fr-gnd",
+        "w-cliff-fr-d0",
+        "w-brain-gpio40",
+        "w-cliff-r-vcc",
+        "w-cliff-r-gnd",
+        "w-cliff-r-d0",
+        "w-brain-gpio41",
+        "w-r-pu-fl-1",
+        "w-r-pu-fl-2",
+        "w-r-pu-fr-1",
+        "w-r-pu-fr-2",
+        "w-r-pu-r-1",
+        "w-r-pu-r-2",
+        "w-c-cl-fl-1",
+        "w-c-cl-fl-2",
+        "w-c-cl-fr-1",
+        "w-c-cl-fr-2",
+        "w-c-cl-r-1",
+        "w-c-cl-r-2",
+        "w-r3v3-link",
+        "w-oled-vcc",
+        "w-oled-gnd",
+        "w-oled-sda",
+        "w-oled-scl",
+        "w-tof-vcc",
+        "w-tof-gnd",
+        "w-tof-sda",
+        "w-tof-scl",
+        "w-brain-gpio4",
+        "w-brain-gpio5",
+        "w-buzzer-1",
+        "w-buzzer-2",
+        "w-buz-gnd",
+        "w-brain-gpio2",
+        "w-bump-sig",
+        "w-bump-gnd"
+      ]
+    },
+    {
+      "stage": 8,
+      "file": "diagrams/stage-8.svg",
+      "wireCount": 99,
+      "wires": [
+        "w-lead-vbus",
+        "w-sw-star",
+        "w-lead-gnd",
+        "w-branch-vm",
+        "w-branch-gnd",
+        "w-capdrv-p",
+        "w-capdrv-n",
+        "w-pig-5v",
+        "w-pig-gnd",
+        "w-cap5v-p",
+        "w-cap5v-n",
+        "w-ml-1",
+        "w-ml-2",
+        "w-mr-1",
+        "w-mr-2",
+        "w-cmot-l-1",
+        "w-cmot-l-2",
+        "w-cmot-r-1",
+        "w-cmot-r-2",
+        "w-link-3v3",
+        "w-link-gnd",
+        "w-link-5v",
+        "w-brain-gnd",
+        "w-brain-gnd2",
+        "w-brain-3v3s",
+        "w-brain-3v3p",
+        "w-drv-in1",
+        "w-brain-gpio14",
+        "w-drv-in2",
+        "w-brain-gpio21",
+        "w-drv-in3",
+        "w-brain-gpio47",
+        "w-drv-in4",
+        "w-brain-gpio42",
+        "w-r-pd-ain1-1",
+        "w-r-pd-ain1-2",
+        "w-r-pd-ain2-1",
+        "w-r-pd-ain2-2",
+        "w-r-pd-bin1-1",
+        "w-r-pd-bin1-2",
+        "w-r-pd-bin2-1",
+        "w-r-pd-bin2-2",
+        "w-drv-eep",
+        "w-arm",
+        "w-brain-gpio1",
+        "w-r-div-bot-1",
+        "w-r-div-bot-2",
+        "w-r-div-top-1",
+        "w-r-div-top-2",
+        "w-c-rail-1",
+        "w-c-rail-2",
+        "w-railmon-link",
+        "w-btn-1",
+        "w-btn-2",
+        "w-btn-3",
+        "w-btn-4",
+        "w-btn-gnd",
+        "w-cliff-fl-vcc",
+        "w-cliff-fl-gnd",
+        "w-cliff-fl-d0",
+        "w-brain-gpio39",
+        "w-cliff-fr-vcc",
+        "w-cliff-fr-gnd",
+        "w-cliff-fr-d0",
+        "w-brain-gpio40",
+        "w-cliff-r-vcc",
+        "w-cliff-r-gnd",
+        "w-cliff-r-d0",
+        "w-brain-gpio41",
+        "w-r-pu-fl-1",
+        "w-r-pu-fl-2",
+        "w-r-pu-fr-1",
+        "w-r-pu-fr-2",
+        "w-r-pu-r-1",
+        "w-r-pu-r-2",
+        "w-c-cl-fl-1",
+        "w-c-cl-fl-2",
+        "w-c-cl-fr-1",
+        "w-c-cl-fr-2",
+        "w-c-cl-r-1",
+        "w-c-cl-r-2",
+        "w-r3v3-link",
+        "w-oled-vcc",
+        "w-oled-gnd",
+        "w-oled-sda",
+        "w-oled-scl",
+        "w-tof-vcc",
+        "w-tof-gnd",
+        "w-tof-sda",
+        "w-tof-scl",
+        "w-brain-gpio4",
+        "w-brain-gpio5",
+        "w-buzzer-1",
+        "w-buzzer-2",
+        "w-buz-gnd",
+        "w-brain-gpio2",
+        "w-bump-sig",
+        "w-bump-gnd",
+        "w-cam-usb"
+      ]
+    },
+    {
+      "stage": 9,
+      "file": "diagrams/stage-9.svg",
+      "wireCount": 99,
+      "wires": [
+        "w-lead-vbus",
+        "w-sw-star",
+        "w-lead-gnd",
+        "w-branch-vm",
+        "w-branch-gnd",
+        "w-capdrv-p",
+        "w-capdrv-n",
+        "w-pig-5v",
+        "w-pig-gnd",
+        "w-cap5v-p",
+        "w-cap5v-n",
+        "w-ml-1",
+        "w-ml-2",
+        "w-mr-1",
+        "w-mr-2",
+        "w-cmot-l-1",
+        "w-cmot-l-2",
+        "w-cmot-r-1",
+        "w-cmot-r-2",
+        "w-link-3v3",
+        "w-link-gnd",
+        "w-link-5v",
+        "w-brain-gnd",
+        "w-brain-gnd2",
+        "w-brain-3v3s",
+        "w-brain-3v3p",
+        "w-drv-in1",
+        "w-brain-gpio14",
+        "w-drv-in2",
+        "w-brain-gpio21",
+        "w-drv-in3",
+        "w-brain-gpio47",
+        "w-drv-in4",
+        "w-brain-gpio42",
+        "w-r-pd-ain1-1",
+        "w-r-pd-ain1-2",
+        "w-r-pd-ain2-1",
+        "w-r-pd-ain2-2",
+        "w-r-pd-bin1-1",
+        "w-r-pd-bin1-2",
+        "w-r-pd-bin2-1",
+        "w-r-pd-bin2-2",
+        "w-drv-eep",
+        "w-arm",
+        "w-brain-gpio1",
+        "w-r-div-bot-1",
+        "w-r-div-bot-2",
+        "w-r-div-top-1",
+        "w-r-div-top-2",
+        "w-c-rail-1",
+        "w-c-rail-2",
+        "w-railmon-link",
+        "w-btn-1",
+        "w-btn-2",
+        "w-btn-3",
+        "w-btn-4",
+        "w-btn-gnd",
+        "w-cliff-fl-vcc",
+        "w-cliff-fl-gnd",
+        "w-cliff-fl-d0",
+        "w-brain-gpio39",
+        "w-cliff-fr-vcc",
+        "w-cliff-fr-gnd",
+        "w-cliff-fr-d0",
+        "w-brain-gpio40",
+        "w-cliff-r-vcc",
+        "w-cliff-r-gnd",
+        "w-cliff-r-d0",
+        "w-brain-gpio41",
+        "w-r-pu-fl-1",
+        "w-r-pu-fl-2",
+        "w-r-pu-fr-1",
+        "w-r-pu-fr-2",
+        "w-r-pu-r-1",
+        "w-r-pu-r-2",
+        "w-c-cl-fl-1",
+        "w-c-cl-fl-2",
+        "w-c-cl-fr-1",
+        "w-c-cl-fr-2",
+        "w-c-cl-r-1",
+        "w-c-cl-r-2",
+        "w-r3v3-link",
+        "w-oled-vcc",
+        "w-oled-gnd",
+        "w-oled-sda",
+        "w-oled-scl",
+        "w-tof-vcc",
+        "w-tof-gnd",
+        "w-tof-sda",
+        "w-tof-scl",
+        "w-brain-gpio4",
+        "w-brain-gpio5",
+        "w-buzzer-1",
+        "w-buzzer-2",
+        "w-buz-gnd",
+        "w-brain-gpio2",
+        "w-bump-sig",
+        "w-bump-gnd",
+        "w-cam-usb"
+      ]
+    }
+  ],
+  "board": {
+    "leftMm": 76.5,
+    "rightMm": 148,
+    "topMm": 118.75,
+    "bottomMm": 247.75
+  },
+  "rails": {
+    "order": [
+      "Lp",
+      "Ln",
+      "Rp",
+      "Rn"
+    ],
+    "left": {
+      "outer": "Lp",
+      "inner": "Ln"
+    },
+    "right": {
+      "outer": "Rn",
+      "inner": "Rp"
+    },
+    "xMm": {
+      "Lp": 80.25,
+      "Ln": 83.75,
+      "Rp": 140.75,
+      "Rn": 144.25
+    },
+    "keepEmpty": [
+      "c2",
+      "d25",
+      "d26",
+      "d27",
+      "f10",
+      "f12",
+      "f14",
+      "g10",
+      "g11",
+      "g12",
+      "g13",
+      "g14",
+      "h10",
+      "h11",
+      "h12",
+      "h13",
+      "h14",
+      "j21",
+      "Rp1",
+      "Rp18",
+      "Rp10"
+    ]
+  },
+  "pins": [
+    {
+      "ref": "lead.VBUS",
+      "shown": "VBUS",
+      "x": 65.25,
+      "y": 270,
+      "edge": "top",
+      "row": null
+    },
+    {
+      "ref": "lead.GND",
+      "shown": "GND",
+      "x": 70.25,
+      "y": 270,
+      "edge": "top",
+      "row": null
+    },
+    {
+      "ref": "switch.ON",
+      "shown": "ON",
+      "x": 47.25,
+      "y": 270,
+      "edge": "top",
+      "row": null
+    },
+    {
+      "ref": "switch.COM",
+      "shown": "COM",
+      "x": 50.25,
+      "y": 270,
+      "edge": "top",
+      "row": null
+    },
+    {
+      "ref": "switch.OFF",
+      "shown": "OFF",
+      "x": 53.25,
+      "y": 270,
+      "edge": "top",
+      "row": null
+    },
+    {
+      "ref": "star-pos.p1",
+      "shown": "",
+      "x": 52.25,
+      "y": 264,
+      "edge": "bottom"
+    },
+    {
+      "ref": "star-pos.p2",
+      "shown": "",
+      "x": 57,
+      "y": 259.75,
+      "edge": "right"
+    },
+    {
+      "ref": "star-pos.p3",
+      "shown": "",
+      "x": 52.25,
+      "y": 255,
+      "edge": "top"
+    },
+    {
+      "ref": "star-neg.p1",
+      "shown": "",
+      "x": 66.25,
+      "y": 264,
+      "edge": "bottom"
+    },
+    {
+      "ref": "star-neg.p2",
+      "shown": "",
+      "x": 71,
+      "y": 259.75,
+      "edge": "right"
+    },
+    {
+      "ref": "star-neg.p3",
+      "shown": "",
+      "x": 66.25,
+      "y": 255,
+      "edge": "top"
+    },
+    {
+      "ref": "driver.EEP",
+      "shown": "EEP",
+      "x": 36,
+      "y": 161.25,
+      "edge": "left",
+      "row": "A"
+    },
+    {
+      "ref": "driver.OUT1",
+      "shown": "OUT1",
+      "x": 36,
+      "y": 169.25,
+      "edge": "left",
+      "row": "A"
+    },
+    {
+      "ref": "driver.OUT2",
+      "shown": "OUT2",
+      "x": 36,
+      "y": 177.25,
+      "edge": "left",
+      "row": "A"
+    },
+    {
+      "ref": "driver.OUT3",
+      "shown": "OUT3",
+      "x": 36,
+      "y": 185.25,
+      "edge": "left",
+      "row": "A"
+    },
+    {
+      "ref": "driver.OUT4",
+      "shown": "OUT4",
+      "x": 36,
+      "y": 193.25,
+      "edge": "left",
+      "row": "A"
+    },
+    {
+      "ref": "driver.ULT",
+      "shown": "ULT",
+      "x": 36,
+      "y": 201.25,
+      "edge": "left",
+      "row": "A"
+    },
+    {
+      "ref": "driver.IN4",
+      "shown": "N4",
+      "x": 54,
+      "y": 161.25,
+      "edge": "right",
+      "row": "B"
+    },
+    {
+      "ref": "driver.IN3",
+      "shown": "N3",
+      "x": 54,
+      "y": 169.25,
+      "edge": "right",
+      "row": "B"
+    },
+    {
+      "ref": "driver.GND",
+      "shown": "GND",
+      "x": 54,
+      "y": 177.25,
+      "edge": "right",
+      "row": "B"
+    },
+    {
+      "ref": "driver.VCC",
+      "shown": "VCC",
+      "x": 54,
+      "y": 185.25,
+      "edge": "right",
+      "row": "B"
+    },
+    {
+      "ref": "driver.IN2",
+      "shown": "N2",
+      "x": 54,
+      "y": 193.25,
+      "edge": "right",
+      "row": "B"
+    },
+    {
+      "ref": "driver.IN1",
+      "shown": "N1",
+      "x": 54,
+      "y": 201.25,
+      "edge": "right",
+      "row": "B"
+    },
+    {
+      "ref": "cap-drv.MINUS",
+      "shown": "−",
+      "x": 56,
+      "y": 177.25,
+      "edge": "left",
+      "row": null
+    },
+    {
+      "ref": "cap-drv.PLUS",
+      "shown": "+",
+      "x": 56,
+      "y": 185.25,
+      "edge": "left",
+      "row": null
+    },
+    {
+      "ref": "cap-5v.MINUS",
+      "shown": "−",
+      "x": 76,
+      "y": 228.25,
+      "edge": "right",
+      "row": null
+    },
+    {
+      "ref": "cap-5v.PLUS",
+      "shown": "+",
+      "x": 76,
+      "y": 231.25,
+      "edge": "right",
+      "row": null
+    },
+    {
+      "ref": "motor-l.T1",
+      "shown": "tab 1",
+      "x": 27,
+      "y": 169.25,
+      "edge": "right",
+      "row": null
+    },
+    {
+      "ref": "motor-l.T2",
+      "shown": "tab 2",
+      "x": 27,
+      "y": 177.25,
+      "edge": "right",
+      "row": null
+    },
+    {
+      "ref": "motor-r.T1",
+      "shown": "tab 1",
+      "x": 27,
+      "y": 185.25,
+      "edge": "right",
+      "row": null
+    },
+    {
+      "ref": "motor-r.T2",
+      "shown": "tab 2",
+      "x": 27,
+      "y": 193.25,
+      "edge": "right",
+      "row": null
+    },
+    {
+      "ref": "c-mot-l.1",
+      "shown": "",
+      "x": 29.5,
+      "y": 172.75,
+      "edge": "left",
+      "row": null
+    },
+    {
+      "ref": "c-mot-l.2",
+      "shown": "",
+      "x": 29.5,
+      "y": 174.25,
+      "edge": "left",
+      "row": null
+    },
+    {
+      "ref": "c-mot-r.1",
+      "shown": "",
+      "x": 29.5,
+      "y": 188.75,
+      "edge": "left",
+      "row": null
+    },
+    {
+      "ref": "c-mot-r.2",
+      "shown": "",
+      "x": 29.5,
+      "y": 190.25,
+      "edge": "left",
+      "row": null
+    },
+    {
+      "ref": "brain.GND_J1",
+      "shown": "GND",
+      "x": 77.5,
+      "y": 112.25,
+      "edge": "left"
+    },
+    {
+      "ref": "brain.5V",
+      "shown": "5V",
+      "x": 77.5,
+      "y": 109.75,
+      "edge": "left"
+    },
+    {
+      "ref": "brain.GPIO14",
+      "shown": "14",
+      "x": 77.5,
+      "y": 107.25,
+      "edge": "left"
+    },
+    {
+      "ref": "brain.GPIO5",
+      "shown": "5",
+      "x": 77.5,
+      "y": 69.75,
+      "edge": "left"
+    },
+    {
+      "ref": "brain.GPIO4",
+      "shown": "4",
+      "x": 77.5,
+      "y": 67.25,
+      "edge": "left"
+    },
+    {
+      "ref": "brain.3V3_2",
+      "shown": "3V3",
+      "x": 77.5,
+      "y": 62.25,
+      "edge": "left"
+    },
+    {
+      "ref": "brain.3V3_1",
+      "shown": "3V3",
+      "x": 77.5,
+      "y": 59.75,
+      "edge": "left"
+    },
+    {
+      "ref": "brain.GND_J3B",
+      "shown": "GND",
+      "x": 105.5,
+      "y": 109.75,
+      "edge": "right"
+    },
+    {
+      "ref": "brain.GPIO21",
+      "shown": "21",
+      "x": 105.5,
+      "y": 102.25,
+      "edge": "right"
+    },
+    {
+      "ref": "brain.GPIO47",
+      "shown": "47",
+      "x": 105.5,
+      "y": 99.75,
+      "edge": "right"
+    },
+    {
+      "ref": "brain.GPIO39",
+      "shown": "39",
+      "x": 105.5,
+      "y": 79.75,
+      "edge": "right"
+    },
+    {
+      "ref": "brain.GPIO40",
+      "shown": "40",
+      "x": 105.5,
+      "y": 77.25,
+      "edge": "right"
+    },
+    {
+      "ref": "brain.GPIO41",
+      "shown": "41",
+      "x": 105.5,
+      "y": 74.75,
+      "edge": "right"
+    },
+    {
+      "ref": "brain.GPIO42",
+      "shown": "42",
+      "x": 105.5,
+      "y": 72.25,
+      "edge": "right"
+    },
+    {
+      "ref": "brain.GPIO2",
+      "shown": "2",
+      "x": 105.5,
+      "y": 69.75,
+      "edge": "right"
+    },
+    {
+      "ref": "brain.GPIO1",
+      "shown": "1",
+      "x": 105.5,
+      "y": 67.25,
+      "edge": "right"
+    },
+    {
+      "ref": "cliff-fl.VCC",
+      "shown": "VCC",
+      "x": 32,
+      "y": 30.25,
+      "edge": "right",
+      "row": null
+    },
+    {
+      "ref": "cliff-fl.GND",
+      "shown": "GND",
+      "x": 32,
+      "y": 33.75,
+      "edge": "right",
+      "row": null
+    },
+    {
+      "ref": "cliff-fl.D0",
+      "shown": "D0",
+      "x": 32,
+      "y": 37.25,
+      "edge": "right",
+      "row": null
+    },
+    {
+      "ref": "cliff-fl.A0",
+      "shown": "A0",
+      "x": 32,
+      "y": 40.75,
+      "edge": "right",
+      "row": null
+    },
+    {
+      "ref": "cliff-fr.VCC",
+      "shown": "VCC",
+      "x": 178,
+      "y": 30.25,
+      "edge": "left",
+      "row": null
+    },
+    {
+      "ref": "cliff-fr.GND",
+      "shown": "GND",
+      "x": 178,
+      "y": 33.75,
+      "edge": "left",
+      "row": null
+    },
+    {
+      "ref": "cliff-fr.D0",
+      "shown": "D0",
+      "x": 178,
+      "y": 37.25,
+      "edge": "left",
+      "row": null
+    },
+    {
+      "ref": "cliff-fr.A0",
+      "shown": "A0",
+      "x": 178,
+      "y": 40.75,
+      "edge": "left",
+      "row": null
+    },
+    {
+      "ref": "cliff-r.VCC",
+      "shown": "VCC",
+      "x": 178,
+      "y": 222.25,
+      "edge": "left",
+      "row": null
+    },
+    {
+      "ref": "cliff-r.GND",
+      "shown": "GND",
+      "x": 178,
+      "y": 225.75,
+      "edge": "left",
+      "row": null
+    },
+    {
+      "ref": "cliff-r.D0",
+      "shown": "D0",
+      "x": 178,
+      "y": 229.25,
+      "edge": "left",
+      "row": null
+    },
+    {
+      "ref": "cliff-r.A0",
+      "shown": "A0",
+      "x": 178,
+      "y": 232.75,
+      "edge": "left",
+      "row": null
+    },
+    {
+      "ref": "oled.SDA",
+      "shown": "SDA",
+      "x": 40.75,
+      "y": 39,
+      "edge": "bottom",
+      "row": null
+    },
+    {
+      "ref": "oled.SCL",
+      "shown": "SCL",
+      "x": 44.75,
+      "y": 39,
+      "edge": "bottom",
+      "row": null
+    },
+    {
+      "ref": "oled.GND",
+      "shown": "GND",
+      "x": 48.25,
+      "y": 39,
+      "edge": "bottom",
+      "row": null
+    },
+    {
+      "ref": "oled.VCC",
+      "shown": "VCC",
+      "x": 52.25,
+      "y": 39,
+      "edge": "bottom",
+      "row": null
+    },
+    {
+      "ref": "tof.VIN",
+      "shown": "VCC",
+      "x": 60.75,
+      "y": 39,
+      "edge": "bottom",
+      "row": null
+    },
+    {
+      "ref": "tof.GND",
+      "shown": "GND",
+      "x": 63.25,
+      "y": 39,
+      "edge": "bottom",
+      "row": null
+    },
+    {
+      "ref": "tof.SCL",
+      "shown": "SCL",
+      "x": 66.25,
+      "y": 39,
+      "edge": "bottom",
+      "row": null
+    },
+    {
+      "ref": "tof.SDA",
+      "shown": "SDA",
+      "x": 68.75,
+      "y": 39,
+      "edge": "bottom",
+      "row": null
+    },
+    {
+      "ref": "tof.GPIO1",
+      "shown": "GPIO1",
+      "x": 71.75,
+      "y": 39,
+      "edge": "bottom",
+      "row": null
+    },
+    {
+      "ref": "tof.XSHUT",
+      "shown": "XSHUT",
+      "x": 74.25,
+      "y": 39,
+      "edge": "bottom",
+      "row": null
+    },
+    {
+      "ref": "bump-btn.L1",
+      "shown": "L1",
+      "x": 21.25,
+      "y": 95,
+      "edge": "bottom",
+      "row": null
+    },
+    {
+      "ref": "bump-btn.L3",
+      "shown": "L3",
+      "x": 26.75,
+      "y": 95,
+      "edge": "bottom",
+      "row": null
+    },
+    {
+      "ref": "cam-mb.USB",
+      "shown": "USB",
+      "x": 18.25,
+      "y": 75,
+      "edge": "bottom",
+      "row": null
+    },
+    {
+      "ref": "cam-lead.P",
+      "shown": "",
+      "x": 15.75,
+      "y": 270,
+      "edge": "top",
+      "row": null
+    }
+  ],
+  "ports": {
+    "motor-l.T1|w-cmot-l-1": 1,
+    "motor-l.T2|w-cmot-l-2": -1,
+    "motor-r.T1|w-cmot-r-1": 1,
+    "motor-r.T2|w-cmot-r-2": -1,
+    "driver.VCC|w-branch-vm": 1.5,
+    "driver.GND|w-branch-gnd": -1.5
+  },
+  "cableTags": {
+    "w-cam-usb": {
+      "text": "Camera lead (USB-A to micro-USB, 50 cm)",
+      "xMm": 11.75,
+      "yMm": 173.84,
+      "vertical": true
+    }
+  },
+  "routes": {
+    "w-ml-1": [
+      [
+        36,
+        169.25
+      ],
+      [
+        27,
+        169.25
+      ]
+    ],
+    "w-ml-2": [
+      [
+        36,
+        177.25
+      ],
+      [
+        27,
+        177.25
+      ]
+    ],
+    "w-mr-1": [
+      [
+        36,
+        185.25
+      ],
+      [
+        27,
+        185.25
+      ]
+    ],
+    "w-mr-2": [
+      [
+        36,
+        193.25
+      ],
+      [
+        27,
+        193.25
+      ]
+    ],
+    "w-lead-gnd": [
+      [
+        70.25,
+        270
+      ],
+      [
+        70.25,
+        265.25
+      ],
+      [
+        66.25,
+        265.25
+      ],
+      [
+        66.25,
+        264
+      ]
+    ],
+    "w-sw-star": [
+      [
+        47.25,
+        270
+      ],
+      [
+        47.25,
+        265.25
+      ],
+      [
+        52.25,
+        265.25
+      ],
+      [
+        52.25,
+        264
+      ]
+    ],
+    "w-lead-vbus": [
+      [
+        65.25,
+        270
+      ],
+      [
+        65.25,
+        269.25
+      ],
+      [
+        50.25,
+        269.25
+      ],
+      [
+        50.25,
+        270
+      ]
+    ],
+    "w-branch-vm": [
+      [
+        52.25,
+        255
+      ],
+      [
+        52.25,
+        205.75
+      ],
+      [
+        55.75,
+        205.75
+      ],
+      [
+        55.75,
+        186.75
+      ],
+      [
+        54,
+        186.75
+      ]
+    ],
+    "w-branch-gnd": [
+      [
+        66.25,
+        255
+      ],
+      [
+        66.25,
+        186.75
+      ],
+      [
+        67.75,
+        186.75
+      ],
+      [
+        67.75,
+        175.75
+      ],
+      [
+        54,
+        175.75
+      ]
+    ],
+    "w-capdrv-n": [
+      [
+        56,
+        177.25
+      ],
+      [
+        54,
+        177.25
+      ]
+    ],
+    "w-capdrv-p": [
+      [
+        56,
+        185.25
+      ],
+      [
+        54,
+        185.25
+      ]
+    ],
+    "w-cmot-l-2": [
+      [
+        29.5,
+        174.25
+      ],
+      [
+        28.25,
+        174.25
+      ],
+      [
+        28.25,
+        176.25
+      ],
+      [
+        27,
+        176.25
+      ]
+    ],
+    "w-cmot-r-2": [
+      [
+        29.5,
+        190.25
+      ],
+      [
+        28.25,
+        190.25
+      ],
+      [
+        28.25,
+        192.25
+      ],
+      [
+        27,
+        192.25
+      ]
+    ],
+    "w-cmot-l-1": [
+      [
+        29.5,
+        172.75
+      ],
+      [
+        28.25,
+        172.75
+      ],
+      [
+        28.25,
+        170.25
+      ],
+      [
+        27,
+        170.25
+      ]
+    ],
+    "w-cmot-r-1": [
+      [
+        29.5,
+        188.75
+      ],
+      [
+        28.25,
+        188.75
+      ],
+      [
+        28.25,
+        186.25
+      ],
+      [
+        27,
+        186.25
+      ]
+    ],
+    "w-cap5v-n": [
+      [
+        76,
+        228.25
+      ],
+      [
+        83.75,
+        228.25
+      ],
+      [
+        83.75,
+        229.25
+      ]
+    ],
+    "w-cap5v-p": [
+      [
+        76,
+        231.25
+      ],
+      [
+        90.75,
+        231.25
+      ],
+      [
+        90.75,
+        233.25
+      ]
+    ],
+    "w-r3v3-link": [
+      [
+        133.75,
+        201.25
+      ],
+      [
+        133.75,
+        202.75
+      ],
+      [
+        140.75,
+        202.75
+      ],
+      [
+        140.75,
+        201.25
+      ]
+    ],
+    "w-buz-gnd": [
+      [
+        133.75,
+        165.25
+      ],
+      [
+        133.75,
+        166.75
+      ],
+      [
+        144.25,
+        166.75
+      ],
+      [
+        144.25,
+        165.25
+      ]
+    ],
+    "w-arm": [
+      [
+        90.75,
+        193.25
+      ],
+      [
+        90.75,
+        195.75
+      ],
+      [
+        83.75,
+        195.75
+      ],
+      [
+        83.75,
+        197.25
+      ]
+    ],
+    "w-btn-gnd": [
+      [
+        90.75,
+        149.25
+      ],
+      [
+        90.75,
+        151.75
+      ],
+      [
+        83.75,
+        151.75
+      ],
+      [
+        83.75,
+        153.25
+      ]
+    ],
+    "w-link-3v3": [
+      [
+        80.25,
+        237.25
+      ],
+      [
+        80.25,
+        235.75
+      ],
+      [
+        140.75,
+        235.75
+      ],
+      [
+        140.75,
+        237.25
+      ]
+    ],
+    "w-link-gnd": [
+      [
+        83.75,
+        233.25
+      ],
+      [
+        83.75,
+        234.75
+      ],
+      [
+        144.25,
+        234.75
+      ],
+      [
+        144.25,
+        237.25
+      ]
+    ],
+    "w-railmon-link": [
+      [
+        97.75,
+        141.25
+      ],
+      [
+        97.75,
+        144.25
+      ],
+      [
+        103.75,
+        144.25
+      ],
+      [
+        103.75,
+        217.25
+      ],
+      [
+        104.75,
+        217.25
+      ]
+    ],
+    "w-pig-gnd": [
+      [
+        71,
+        259.75
+      ],
+      [
+        76.25,
+        259.75
+      ],
+      [
+        76.25,
+        238.25
+      ],
+      [
+        83.75,
+        238.25
+      ],
+      [
+        83.75,
+        237.25
+      ]
+    ],
+    "w-brain-gpio39": [
+      [
+        105.5,
+        79.75
+      ],
+      [
+        107.25,
+        79.75
+      ],
+      [
+        107.25,
+        124.25
+      ],
+      [
+        101.25,
+        124.25
+      ],
+      [
+        101.25,
+        125.25
+      ]
+    ],
+    "w-cliff-r-gnd": [
+      [
+        178,
+        225.75
+      ],
+      [
+        148.25,
+        225.75
+      ],
+      [
+        148.25,
+        209.25
+      ],
+      [
+        144.25,
+        209.25
+      ]
+    ],
+    "w-cliff-r-vcc": [
+      [
+        178,
+        222.25
+      ],
+      [
+        149.25,
+        222.25
+      ],
+      [
+        149.25,
+        208.25
+      ],
+      [
+        140.75,
+        208.25
+      ],
+      [
+        140.75,
+        209.25
+      ]
+    ],
+    "w-drv-in3": [
+      [
+        54,
+        169.25
+      ],
+      [
+        76.25,
+        169.25
+      ],
+      [
+        76.25,
+        175.75
+      ],
+      [
+        97.75,
+        175.75
+      ],
+      [
+        97.75,
+        177.25
+      ]
+    ],
+    "w-brain-gnd2": [
+      [
+        105.5,
+        109.75
+      ],
+      [
+        143.25,
+        109.75
+      ],
+      [
+        143.25,
+        133.25
+      ],
+      [
+        144.25,
+        133.25
+      ]
+    ],
+    "w-pig-5v": [
+      [
+        57,
+        259.75
+      ],
+      [
+        60.25,
+        259.75
+      ],
+      [
+        60.25,
+        239.25
+      ],
+      [
+        93.25,
+        239.25
+      ],
+      [
+        93.25,
+        233.25
+      ],
+      [
+        94.25,
+        233.25
+      ]
+    ],
+    "w-brain-3v3s": [
+      [
+        77.5,
+        62.25
+      ],
+      [
+        76.25,
+        62.25
+      ],
+      [
+        76.25,
+        125.25
+      ],
+      [
+        80.25,
+        125.25
+      ]
+    ],
+    "w-brain-gpio40": [
+      [
+        105.5,
+        77.25
+      ],
+      [
+        122.25,
+        77.25
+      ],
+      [
+        122.25,
+        125.25
+      ],
+      [
+        123.25,
+        125.25
+      ]
+    ],
+    "w-drv-in2": [
+      [
+        54,
+        193.25
+      ],
+      [
+        75.25,
+        193.25
+      ],
+      [
+        75.25,
+        170.75
+      ],
+      [
+        97.75,
+        170.75
+      ],
+      [
+        97.75,
+        169.25
+      ]
+    ],
+    "w-drv-in4": [
+      [
+        54,
+        161.25
+      ],
+      [
+        74.25,
+        161.25
+      ],
+      [
+        74.25,
+        183.75
+      ],
+      [
+        97.75,
+        183.75
+      ],
+      [
+        97.75,
+        185.25
+      ]
+    ],
+    "w-brain-gpio21": [
+      [
+        105.5,
+        102.25
+      ],
+      [
+        108.25,
+        102.25
+      ],
+      [
+        108.25,
+        128.25
+      ],
+      [
+        102.25,
+        128.25
+      ],
+      [
+        102.25,
+        169.25
+      ],
+      [
+        101.25,
+        169.25
+      ]
+    ],
+    "w-cliff-r-d0": [
+      [
+        178,
+        229.25
+      ],
+      [
+        150.25,
+        229.25
+      ],
+      [
+        150.25,
+        206.75
+      ],
+      [
+        126.75,
+        206.75
+      ],
+      [
+        126.75,
+        205.25
+      ]
+    ],
+    "w-brain-gpio14": [
+      [
+        77.5,
+        107.25
+      ],
+      [
+        75.25,
+        107.25
+      ],
+      [
+        75.25,
+        159.75
+      ],
+      [
+        101.25,
+        159.75
+      ],
+      [
+        101.25,
+        161.25
+      ]
+    ],
+    "w-brain-gpio47": [
+      [
+        105.5,
+        99.75
+      ],
+      [
+        109.25,
+        99.75
+      ],
+      [
+        109.25,
+        127.25
+      ],
+      [
+        100.25,
+        127.25
+      ],
+      [
+        100.25,
+        177.25
+      ],
+      [
+        101.25,
+        177.25
+      ]
+    ],
+    "w-drv-in1": [
+      [
+        54,
+        201.25
+      ],
+      [
+        73.25,
+        201.25
+      ],
+      [
+        73.25,
+        162.75
+      ],
+      [
+        97.75,
+        162.75
+      ],
+      [
+        97.75,
+        161.25
+      ]
+    ],
+    "w-brain-3v3p": [
+      [
+        77.5,
+        59.75
+      ],
+      [
+        74.25,
+        59.75
+      ],
+      [
+        74.25,
+        131.75
+      ],
+      [
+        90.75,
+        131.75
+      ],
+      [
+        90.75,
+        133.25
+      ]
+    ],
+    "w-drv-eep": [
+      [
+        36,
+        161.25
+      ],
+      [
+        35.25,
+        161.25
+      ],
+      [
+        35.25,
+        154.25
+      ],
+      [
+        72.25,
+        154.25
+      ],
+      [
+        72.25,
+        191.75
+      ],
+      [
+        97.75,
+        191.75
+      ],
+      [
+        97.75,
+        193.25
+      ]
+    ],
+    "w-brain-gpio4": [
+      [
+        77.5,
+        67.25
+      ],
+      [
+        73.25,
+        67.25
+      ],
+      [
+        73.25,
+        146.75
+      ],
+      [
+        101.25,
+        146.75
+      ],
+      [
+        101.25,
+        145.25
+      ]
+    ],
+    "w-brain-gpio5": [
+      [
+        77.5,
+        69.75
+      ],
+      [
+        72.25,
+        69.75
+      ],
+      [
+        72.25,
+        147.75
+      ],
+      [
+        99.25,
+        147.75
+      ],
+      [
+        99.25,
+        153.25
+      ],
+      [
+        101.25,
+        153.25
+      ]
+    ],
+    "w-brain-gpio42": [
+      [
+        105.5,
+        72.25
+      ],
+      [
+        120.75,
+        72.25
+      ],
+      [
+        120.75,
+        159.25
+      ],
+      [
+        105.75,
+        159.25
+      ],
+      [
+        105.75,
+        184.25
+      ],
+      [
+        101.25,
+        184.25
+      ],
+      [
+        101.25,
+        185.25
+      ]
+    ],
+    "w-brain-gnd": [
+      [
+        77.5,
+        112.25
+      ],
+      [
+        71.25,
+        112.25
+      ],
+      [
+        71.25,
+        224.25
+      ],
+      [
+        83.75,
+        224.25
+      ],
+      [
+        83.75,
+        225.25
+      ]
+    ],
+    "w-bump-sig": [
+      [
+        21.25,
+        95
+      ],
+      [
+        21.25,
+        139.75
+      ],
+      [
+        94.25,
+        139.75
+      ],
+      [
+        94.25,
+        141.25
+      ]
+    ],
+    "w-bump-gnd": [
+      [
+        26.75,
+        95
+      ],
+      [
+        26.75,
+        150.75
+      ],
+      [
+        94.25,
+        150.75
+      ],
+      [
+        94.25,
+        149.25
+      ]
+    ],
+    "w-cliff-fr-gnd": [
+      [
+        178,
+        33.75
+      ],
+      [
+        148.25,
+        33.75
+      ],
+      [
+        148.25,
+        129.25
+      ],
+      [
+        144.25,
+        129.25
+      ]
+    ],
+    "w-brain-gpio2": [
+      [
+        105.5,
+        69.75
+      ],
+      [
+        132.75,
+        69.75
+      ],
+      [
+        132.75,
+        173.25
+      ],
+      [
+        133.75,
+        173.25
+      ]
+    ],
+    "w-tof-sda": [
+      [
+        68.75,
+        39
+      ],
+      [
+        68.75,
+        138.75
+      ],
+      [
+        96.75,
+        138.75
+      ],
+      [
+        96.75,
+        145.25
+      ],
+      [
+        97.75,
+        145.25
+      ]
+    ],
+    "w-cliff-fr-vcc": [
+      [
+        178,
+        30.25
+      ],
+      [
+        145.25,
+        30.25
+      ],
+      [
+        145.25,
+        128.25
+      ],
+      [
+        140.75,
+        128.25
+      ],
+      [
+        140.75,
+        129.25
+      ]
+    ],
+    "w-tof-vcc": [
+      [
+        60.75,
+        39
+      ],
+      [
+        60.75,
+        153.25
+      ],
+      [
+        76.25,
+        153.25
+      ],
+      [
+        76.25,
+        157.25
+      ],
+      [
+        80.25,
+        157.25
+      ]
+    ],
+    "w-oled-vcc": [
+      [
+        52.25,
+        39
+      ],
+      [
+        52.25,
+        149.25
+      ],
+      [
+        80.25,
+        149.25
+      ]
+    ],
+    "w-tof-gnd": [
+      [
+        63.25,
+        39
+      ],
+      [
+        63.25,
+        152.25
+      ],
+      [
+        82.75,
+        152.25
+      ],
+      [
+        82.75,
+        157.25
+      ],
+      [
+        83.75,
+        157.25
+      ]
+    ],
+    "w-cliff-fr-d0": [
+      [
+        178,
+        37.25
+      ],
+      [
+        127.75,
+        37.25
+      ],
+      [
+        127.75,
+        125.25
+      ],
+      [
+        126.75,
+        125.25
+      ]
+    ],
+    "w-link-5v": [
+      [
+        77.5,
+        109.75
+      ],
+      [
+        70.25,
+        109.75
+      ],
+      [
+        70.25,
+        223.25
+      ],
+      [
+        96.75,
+        223.25
+      ],
+      [
+        96.75,
+        233.25
+      ],
+      [
+        97.75,
+        233.25
+      ]
+    ],
+    "w-brain-gpio41": [
+      [
+        105.5,
+        74.75
+      ],
+      [
+        128.75,
+        74.75
+      ],
+      [
+        128.75,
+        200.25
+      ],
+      [
+        120.75,
+        200.25
+      ],
+      [
+        120.75,
+        205.25
+      ],
+      [
+        119.75,
+        205.25
+      ]
+    ],
+    "w-oled-gnd": [
+      [
+        48.25,
+        39
+      ],
+      [
+        48.25,
+        145.75
+      ],
+      [
+        83.75,
+        145.75
+      ],
+      [
+        83.75,
+        149.25
+      ]
+    ],
+    "w-tof-scl": [
+      [
+        66.25,
+        39
+      ],
+      [
+        66.25,
+        143.75
+      ],
+      [
+        95.75,
+        143.75
+      ],
+      [
+        95.75,
+        153.25
+      ],
+      [
+        97.75,
+        153.25
+      ]
+    ],
+    "w-cliff-fl-gnd": [
+      [
+        32,
+        33.75
+      ],
+      [
+        36.25,
+        33.75
+      ],
+      [
+        36.25,
+        128.25
+      ],
+      [
+        83.75,
+        128.25
+      ],
+      [
+        83.75,
+        129.25
+      ]
+    ],
+    "w-cliff-fl-vcc": [
+      [
+        32,
+        30.25
+      ],
+      [
+        35.25,
+        30.25
+      ],
+      [
+        35.25,
+        129.25
+      ],
+      [
+        80.25,
+        129.25
+      ]
+    ],
+    "w-cliff-fl-d0": [
+      [
+        32,
+        37.25
+      ],
+      [
+        34.25,
+        37.25
+      ],
+      [
+        34.25,
+        118.25
+      ],
+      [
+        93.25,
+        118.25
+      ],
+      [
+        93.25,
+        125.25
+      ],
+      [
+        94.25,
+        125.25
+      ]
+    ],
+    "w-brain-gpio1": [
+      [
+        105.5,
+        67.25
+      ],
+      [
+        124.25,
+        67.25
+      ],
+      [
+        124.25,
+        158.25
+      ],
+      [
+        106.75,
+        158.25
+      ],
+      [
+        106.75,
+        218.25
+      ],
+      [
+        97.75,
+        218.25
+      ],
+      [
+        97.75,
+        217.25
+      ]
+    ],
+    "w-oled-sda": [
+      [
+        40.75,
+        39
+      ],
+      [
+        40.75,
+        142.75
+      ],
+      [
+        94.25,
+        142.75
+      ],
+      [
+        94.25,
+        145.25
+      ]
+    ],
+    "w-oled-scl": [
+      [
+        44.75,
+        39
+      ],
+      [
+        44.75,
+        153.25
+      ],
+      [
+        59.75,
+        153.25
+      ],
+      [
+        59.75,
+        155.25
+      ],
+      [
+        94.25,
+        155.25
+      ],
+      [
+        94.25,
+        153.25
+      ]
+    ],
+    "w-cam-usb": [
+      [
+        18.25,
+        75
+      ],
+      [
+        18.25,
+        79.75
+      ],
+      [
+        11.75,
+        79.75
+      ],
+      [
+        11.75,
+        267.75
+      ],
+      [
+        15.75,
+        267.75
+      ],
+      [
+        15.75,
+        270
+      ]
+    ]
+  },
+  "holes": {
+    "a1": [
+      90.75,
+      125.25
+    ],
+    "a2": [
+      90.75,
+      129.25
+    ],
+    "a3": [
+      90.75,
+      133.25
+    ],
+    "a4": [
+      90.75,
+      137.25
+    ],
+    "a5": [
+      90.75,
+      141.25
+    ],
+    "a6": [
+      90.75,
+      145.25
+    ],
+    "a7": [
+      90.75,
+      149.25
+    ],
+    "a8": [
+      90.75,
+      153.25
+    ],
+    "a9": [
+      90.75,
+      157.25
+    ],
+    "a10": [
+      90.75,
+      161.25
+    ],
+    "a11": [
+      90.75,
+      165.25
+    ],
+    "a12": [
+      90.75,
+      169.25
+    ],
+    "a13": [
+      90.75,
+      173.25
+    ],
+    "a14": [
+      90.75,
+      177.25
+    ],
+    "a15": [
+      90.75,
+      181.25
+    ],
+    "a16": [
+      90.75,
+      185.25
+    ],
+    "a17": [
+      90.75,
+      189.25
+    ],
+    "a18": [
+      90.75,
+      193.25
+    ],
+    "a19": [
+      90.75,
+      197.25
+    ],
+    "a20": [
+      90.75,
+      201.25
+    ],
+    "a21": [
+      90.75,
+      205.25
+    ],
+    "a22": [
+      90.75,
+      209.25
+    ],
+    "a23": [
+      90.75,
+      213.25
+    ],
+    "a24": [
+      90.75,
+      217.25
+    ],
+    "a25": [
+      90.75,
+      221.25
+    ],
+    "a26": [
+      90.75,
+      225.25
+    ],
+    "a27": [
+      90.75,
+      229.25
+    ],
+    "a28": [
+      90.75,
+      233.25
+    ],
+    "a29": [
+      90.75,
+      237.25
+    ],
+    "a30": [
+      90.75,
+      241.25
+    ],
+    "b1": [
+      94.25,
+      125.25
+    ],
+    "b2": [
+      94.25,
+      129.25
+    ],
+    "b3": [
+      94.25,
+      133.25
+    ],
+    "b4": [
+      94.25,
+      137.25
+    ],
+    "b5": [
+      94.25,
+      141.25
+    ],
+    "b6": [
+      94.25,
+      145.25
+    ],
+    "b7": [
+      94.25,
+      149.25
+    ],
+    "b8": [
+      94.25,
+      153.25
+    ],
+    "b9": [
+      94.25,
+      157.25
+    ],
+    "b10": [
+      94.25,
+      161.25
+    ],
+    "b11": [
+      94.25,
+      165.25
+    ],
+    "b12": [
+      94.25,
+      169.25
+    ],
+    "b13": [
+      94.25,
+      173.25
+    ],
+    "b14": [
+      94.25,
+      177.25
+    ],
+    "b15": [
+      94.25,
+      181.25
+    ],
+    "b16": [
+      94.25,
+      185.25
+    ],
+    "b17": [
+      94.25,
+      189.25
+    ],
+    "b18": [
+      94.25,
+      193.25
+    ],
+    "b19": [
+      94.25,
+      197.25
+    ],
+    "b20": [
+      94.25,
+      201.25
+    ],
+    "b21": [
+      94.25,
+      205.25
+    ],
+    "b22": [
+      94.25,
+      209.25
+    ],
+    "b23": [
+      94.25,
+      213.25
+    ],
+    "b24": [
+      94.25,
+      217.25
+    ],
+    "b25": [
+      94.25,
+      221.25
+    ],
+    "b26": [
+      94.25,
+      225.25
+    ],
+    "b27": [
+      94.25,
+      229.25
+    ],
+    "b28": [
+      94.25,
+      233.25
+    ],
+    "b29": [
+      94.25,
+      237.25
+    ],
+    "b30": [
+      94.25,
+      241.25
+    ],
+    "c1": [
+      97.75,
+      125.25
+    ],
+    "c2": [
+      97.75,
+      129.25
+    ],
+    "c3": [
+      97.75,
+      133.25
+    ],
+    "c4": [
+      97.75,
+      137.25
+    ],
+    "c5": [
+      97.75,
+      141.25
+    ],
+    "c6": [
+      97.75,
+      145.25
+    ],
+    "c7": [
+      97.75,
+      149.25
+    ],
+    "c8": [
+      97.75,
+      153.25
+    ],
+    "c9": [
+      97.75,
+      157.25
+    ],
+    "c10": [
+      97.75,
+      161.25
+    ],
+    "c11": [
+      97.75,
+      165.25
+    ],
+    "c12": [
+      97.75,
+      169.25
+    ],
+    "c13": [
+      97.75,
+      173.25
+    ],
+    "c14": [
+      97.75,
+      177.25
+    ],
+    "c15": [
+      97.75,
+      181.25
+    ],
+    "c16": [
+      97.75,
+      185.25
+    ],
+    "c17": [
+      97.75,
+      189.25
+    ],
+    "c18": [
+      97.75,
+      193.25
+    ],
+    "c19": [
+      97.75,
+      197.25
+    ],
+    "c20": [
+      97.75,
+      201.25
+    ],
+    "c21": [
+      97.75,
+      205.25
+    ],
+    "c22": [
+      97.75,
+      209.25
+    ],
+    "c23": [
+      97.75,
+      213.25
+    ],
+    "c24": [
+      97.75,
+      217.25
+    ],
+    "c25": [
+      97.75,
+      221.25
+    ],
+    "c26": [
+      97.75,
+      225.25
+    ],
+    "c27": [
+      97.75,
+      229.25
+    ],
+    "c28": [
+      97.75,
+      233.25
+    ],
+    "c29": [
+      97.75,
+      237.25
+    ],
+    "c30": [
+      97.75,
+      241.25
+    ],
+    "d1": [
+      101.25,
+      125.25
+    ],
+    "d2": [
+      101.25,
+      129.25
+    ],
+    "d3": [
+      101.25,
+      133.25
+    ],
+    "d4": [
+      101.25,
+      137.25
+    ],
+    "d5": [
+      101.25,
+      141.25
+    ],
+    "d6": [
+      101.25,
+      145.25
+    ],
+    "d7": [
+      101.25,
+      149.25
+    ],
+    "d8": [
+      101.25,
+      153.25
+    ],
+    "d9": [
+      101.25,
+      157.25
+    ],
+    "d10": [
+      101.25,
+      161.25
+    ],
+    "d11": [
+      101.25,
+      165.25
+    ],
+    "d12": [
+      101.25,
+      169.25
+    ],
+    "d13": [
+      101.25,
+      173.25
+    ],
+    "d14": [
+      101.25,
+      177.25
+    ],
+    "d15": [
+      101.25,
+      181.25
+    ],
+    "d16": [
+      101.25,
+      185.25
+    ],
+    "d17": [
+      101.25,
+      189.25
+    ],
+    "d18": [
+      101.25,
+      193.25
+    ],
+    "d19": [
+      101.25,
+      197.25
+    ],
+    "d20": [
+      101.25,
+      201.25
+    ],
+    "d21": [
+      101.25,
+      205.25
+    ],
+    "d22": [
+      101.25,
+      209.25
+    ],
+    "d23": [
+      101.25,
+      213.25
+    ],
+    "d24": [
+      101.25,
+      217.25
+    ],
+    "d25": [
+      101.25,
+      221.25
+    ],
+    "d26": [
+      101.25,
+      225.25
+    ],
+    "d27": [
+      101.25,
+      229.25
+    ],
+    "d28": [
+      101.25,
+      233.25
+    ],
+    "d29": [
+      101.25,
+      237.25
+    ],
+    "d30": [
+      101.25,
+      241.25
+    ],
+    "e1": [
+      104.75,
+      125.25
+    ],
+    "e2": [
+      104.75,
+      129.25
+    ],
+    "e3": [
+      104.75,
+      133.25
+    ],
+    "e4": [
+      104.75,
+      137.25
+    ],
+    "e5": [
+      104.75,
+      141.25
+    ],
+    "e6": [
+      104.75,
+      145.25
+    ],
+    "e7": [
+      104.75,
+      149.25
+    ],
+    "e8": [
+      104.75,
+      153.25
+    ],
+    "e9": [
+      104.75,
+      157.25
+    ],
+    "e10": [
+      104.75,
+      161.25
+    ],
+    "e11": [
+      104.75,
+      165.25
+    ],
+    "e12": [
+      104.75,
+      169.25
+    ],
+    "e13": [
+      104.75,
+      173.25
+    ],
+    "e14": [
+      104.75,
+      177.25
+    ],
+    "e15": [
+      104.75,
+      181.25
+    ],
+    "e16": [
+      104.75,
+      185.25
+    ],
+    "e17": [
+      104.75,
+      189.25
+    ],
+    "e18": [
+      104.75,
+      193.25
+    ],
+    "e19": [
+      104.75,
+      197.25
+    ],
+    "e20": [
+      104.75,
+      201.25
+    ],
+    "e21": [
+      104.75,
+      205.25
+    ],
+    "e22": [
+      104.75,
+      209.25
+    ],
+    "e23": [
+      104.75,
+      213.25
+    ],
+    "e24": [
+      104.75,
+      217.25
+    ],
+    "e25": [
+      104.75,
+      221.25
+    ],
+    "e26": [
+      104.75,
+      225.25
+    ],
+    "e27": [
+      104.75,
+      229.25
+    ],
+    "e28": [
+      104.75,
+      233.25
+    ],
+    "e29": [
+      104.75,
+      237.25
+    ],
+    "e30": [
+      104.75,
+      241.25
+    ],
+    "f1": [
+      119.75,
+      125.25
+    ],
+    "f2": [
+      119.75,
+      129.25
+    ],
+    "f3": [
+      119.75,
+      133.25
+    ],
+    "f4": [
+      119.75,
+      137.25
+    ],
+    "f5": [
+      119.75,
+      141.25
+    ],
+    "f6": [
+      119.75,
+      145.25
+    ],
+    "f7": [
+      119.75,
+      149.25
+    ],
+    "f8": [
+      119.75,
+      153.25
+    ],
+    "f9": [
+      119.75,
+      157.25
+    ],
+    "f10": [
+      119.75,
+      161.25
+    ],
+    "f11": [
+      119.75,
+      165.25
+    ],
+    "f12": [
+      119.75,
+      169.25
+    ],
+    "f13": [
+      119.75,
+      173.25
+    ],
+    "f14": [
+      119.75,
+      177.25
+    ],
+    "f15": [
+      119.75,
+      181.25
+    ],
+    "f16": [
+      119.75,
+      185.25
+    ],
+    "f17": [
+      119.75,
+      189.25
+    ],
+    "f18": [
+      119.75,
+      193.25
+    ],
+    "f19": [
+      119.75,
+      197.25
+    ],
+    "f20": [
+      119.75,
+      201.25
+    ],
+    "f21": [
+      119.75,
+      205.25
+    ],
+    "f22": [
+      119.75,
+      209.25
+    ],
+    "f23": [
+      119.75,
+      213.25
+    ],
+    "f24": [
+      119.75,
+      217.25
+    ],
+    "f25": [
+      119.75,
+      221.25
+    ],
+    "f26": [
+      119.75,
+      225.25
+    ],
+    "f27": [
+      119.75,
+      229.25
+    ],
+    "f28": [
+      119.75,
+      233.25
+    ],
+    "f29": [
+      119.75,
+      237.25
+    ],
+    "f30": [
+      119.75,
+      241.25
+    ],
+    "g1": [
+      123.25,
+      125.25
+    ],
+    "g2": [
+      123.25,
+      129.25
+    ],
+    "g3": [
+      123.25,
+      133.25
+    ],
+    "g4": [
+      123.25,
+      137.25
+    ],
+    "g5": [
+      123.25,
+      141.25
+    ],
+    "g6": [
+      123.25,
+      145.25
+    ],
+    "g7": [
+      123.25,
+      149.25
+    ],
+    "g8": [
+      123.25,
+      153.25
+    ],
+    "g9": [
+      123.25,
+      157.25
+    ],
+    "g10": [
+      123.25,
+      161.25
+    ],
+    "g11": [
+      123.25,
+      165.25
+    ],
+    "g12": [
+      123.25,
+      169.25
+    ],
+    "g13": [
+      123.25,
+      173.25
+    ],
+    "g14": [
+      123.25,
+      177.25
+    ],
+    "g15": [
+      123.25,
+      181.25
+    ],
+    "g16": [
+      123.25,
+      185.25
+    ],
+    "g17": [
+      123.25,
+      189.25
+    ],
+    "g18": [
+      123.25,
+      193.25
+    ],
+    "g19": [
+      123.25,
+      197.25
+    ],
+    "g20": [
+      123.25,
+      201.25
+    ],
+    "g21": [
+      123.25,
+      205.25
+    ],
+    "g22": [
+      123.25,
+      209.25
+    ],
+    "g23": [
+      123.25,
+      213.25
+    ],
+    "g24": [
+      123.25,
+      217.25
+    ],
+    "g25": [
+      123.25,
+      221.25
+    ],
+    "g26": [
+      123.25,
+      225.25
+    ],
+    "g27": [
+      123.25,
+      229.25
+    ],
+    "g28": [
+      123.25,
+      233.25
+    ],
+    "g29": [
+      123.25,
+      237.25
+    ],
+    "g30": [
+      123.25,
+      241.25
+    ],
+    "h1": [
+      126.75,
+      125.25
+    ],
+    "h2": [
+      126.75,
+      129.25
+    ],
+    "h3": [
+      126.75,
+      133.25
+    ],
+    "h4": [
+      126.75,
+      137.25
+    ],
+    "h5": [
+      126.75,
+      141.25
+    ],
+    "h6": [
+      126.75,
+      145.25
+    ],
+    "h7": [
+      126.75,
+      149.25
+    ],
+    "h8": [
+      126.75,
+      153.25
+    ],
+    "h9": [
+      126.75,
+      157.25
+    ],
+    "h10": [
+      126.75,
+      161.25
+    ],
+    "h11": [
+      126.75,
+      165.25
+    ],
+    "h12": [
+      126.75,
+      169.25
+    ],
+    "h13": [
+      126.75,
+      173.25
+    ],
+    "h14": [
+      126.75,
+      177.25
+    ],
+    "h15": [
+      126.75,
+      181.25
+    ],
+    "h16": [
+      126.75,
+      185.25
+    ],
+    "h17": [
+      126.75,
+      189.25
+    ],
+    "h18": [
+      126.75,
+      193.25
+    ],
+    "h19": [
+      126.75,
+      197.25
+    ],
+    "h20": [
+      126.75,
+      201.25
+    ],
+    "h21": [
+      126.75,
+      205.25
+    ],
+    "h22": [
+      126.75,
+      209.25
+    ],
+    "h23": [
+      126.75,
+      213.25
+    ],
+    "h24": [
+      126.75,
+      217.25
+    ],
+    "h25": [
+      126.75,
+      221.25
+    ],
+    "h26": [
+      126.75,
+      225.25
+    ],
+    "h27": [
+      126.75,
+      229.25
+    ],
+    "h28": [
+      126.75,
+      233.25
+    ],
+    "h29": [
+      126.75,
+      237.25
+    ],
+    "h30": [
+      126.75,
+      241.25
+    ],
+    "i1": [
+      130.25,
+      125.25
+    ],
+    "i2": [
+      130.25,
+      129.25
+    ],
+    "i3": [
+      130.25,
+      133.25
+    ],
+    "i4": [
+      130.25,
+      137.25
+    ],
+    "i5": [
+      130.25,
+      141.25
+    ],
+    "i6": [
+      130.25,
+      145.25
+    ],
+    "i7": [
+      130.25,
+      149.25
+    ],
+    "i8": [
+      130.25,
+      153.25
+    ],
+    "i9": [
+      130.25,
+      157.25
+    ],
+    "i10": [
+      130.25,
+      161.25
+    ],
+    "i11": [
+      130.25,
+      165.25
+    ],
+    "i12": [
+      130.25,
+      169.25
+    ],
+    "i13": [
+      130.25,
+      173.25
+    ],
+    "i14": [
+      130.25,
+      177.25
+    ],
+    "i15": [
+      130.25,
+      181.25
+    ],
+    "i16": [
+      130.25,
+      185.25
+    ],
+    "i17": [
+      130.25,
+      189.25
+    ],
+    "i18": [
+      130.25,
+      193.25
+    ],
+    "i19": [
+      130.25,
+      197.25
+    ],
+    "i20": [
+      130.25,
+      201.25
+    ],
+    "i21": [
+      130.25,
+      205.25
+    ],
+    "i22": [
+      130.25,
+      209.25
+    ],
+    "i23": [
+      130.25,
+      213.25
+    ],
+    "i24": [
+      130.25,
+      217.25
+    ],
+    "i25": [
+      130.25,
+      221.25
+    ],
+    "i26": [
+      130.25,
+      225.25
+    ],
+    "i27": [
+      130.25,
+      229.25
+    ],
+    "i28": [
+      130.25,
+      233.25
+    ],
+    "i29": [
+      130.25,
+      237.25
+    ],
+    "i30": [
+      130.25,
+      241.25
+    ],
+    "j1": [
+      133.75,
+      125.25
+    ],
+    "j2": [
+      133.75,
+      129.25
+    ],
+    "j3": [
+      133.75,
+      133.25
+    ],
+    "j4": [
+      133.75,
+      137.25
+    ],
+    "j5": [
+      133.75,
+      141.25
+    ],
+    "j6": [
+      133.75,
+      145.25
+    ],
+    "j7": [
+      133.75,
+      149.25
+    ],
+    "j8": [
+      133.75,
+      153.25
+    ],
+    "j9": [
+      133.75,
+      157.25
+    ],
+    "j10": [
+      133.75,
+      161.25
+    ],
+    "j11": [
+      133.75,
+      165.25
+    ],
+    "j12": [
+      133.75,
+      169.25
+    ],
+    "j13": [
+      133.75,
+      173.25
+    ],
+    "j14": [
+      133.75,
+      177.25
+    ],
+    "j15": [
+      133.75,
+      181.25
+    ],
+    "j16": [
+      133.75,
+      185.25
+    ],
+    "j17": [
+      133.75,
+      189.25
+    ],
+    "j18": [
+      133.75,
+      193.25
+    ],
+    "j19": [
+      133.75,
+      197.25
+    ],
+    "j20": [
+      133.75,
+      201.25
+    ],
+    "j21": [
+      133.75,
+      205.25
+    ],
+    "j22": [
+      133.75,
+      209.25
+    ],
+    "j23": [
+      133.75,
+      213.25
+    ],
+    "j24": [
+      133.75,
+      217.25
+    ],
+    "j25": [
+      133.75,
+      221.25
+    ],
+    "j26": [
+      133.75,
+      225.25
+    ],
+    "j27": [
+      133.75,
+      229.25
+    ],
+    "j28": [
+      133.75,
+      233.25
+    ],
+    "j29": [
+      133.75,
+      237.25
+    ],
+    "j30": [
+      133.75,
+      241.25
+    ],
+    "Lp1": [
+      80.25,
+      125.25
+    ],
+    "Lp2": [
+      80.25,
+      129.25
+    ],
+    "Lp3": [
+      80.25,
+      133.25
+    ],
+    "Lp4": [
+      80.25,
+      137.25
+    ],
+    "Lp5": [
+      80.25,
+      141.25
+    ],
+    "Lp6": [
+      80.25,
+      149.25
+    ],
+    "Lp7": [
+      80.25,
+      153.25
+    ],
+    "Lp8": [
+      80.25,
+      157.25
+    ],
+    "Lp9": [
+      80.25,
+      161.25
+    ],
+    "Lp10": [
+      80.25,
+      165.25
+    ],
+    "Lp11": [
+      80.25,
+      173.25
+    ],
+    "Lp12": [
+      80.25,
+      177.25
+    ],
+    "Lp13": [
+      80.25,
+      181.25
+    ],
+    "Lp14": [
+      80.25,
+      185.25
+    ],
+    "Lp15": [
+      80.25,
+      189.25
+    ],
+    "Lp16": [
+      80.25,
+      197.25
+    ],
+    "Lp17": [
+      80.25,
+      201.25
+    ],
+    "Lp18": [
+      80.25,
+      205.25
+    ],
+    "Lp19": [
+      80.25,
+      209.25
+    ],
+    "Lp20": [
+      80.25,
+      213.25
+    ],
+    "Lp21": [
+      80.25,
+      221.25
+    ],
+    "Lp22": [
+      80.25,
+      225.25
+    ],
+    "Lp23": [
+      80.25,
+      229.25
+    ],
+    "Lp24": [
+      80.25,
+      233.25
+    ],
+    "Lp25": [
+      80.25,
+      237.25
+    ],
+    "Ln1": [
+      83.75,
+      125.25
+    ],
+    "Ln2": [
+      83.75,
+      129.25
+    ],
+    "Ln3": [
+      83.75,
+      133.25
+    ],
+    "Ln4": [
+      83.75,
+      137.25
+    ],
+    "Ln5": [
+      83.75,
+      141.25
+    ],
+    "Ln6": [
+      83.75,
+      149.25
+    ],
+    "Ln7": [
+      83.75,
+      153.25
+    ],
+    "Ln8": [
+      83.75,
+      157.25
+    ],
+    "Ln9": [
+      83.75,
+      161.25
+    ],
+    "Ln10": [
+      83.75,
+      165.25
+    ],
+    "Ln11": [
+      83.75,
+      173.25
+    ],
+    "Ln12": [
+      83.75,
+      177.25
+    ],
+    "Ln13": [
+      83.75,
+      181.25
+    ],
+    "Ln14": [
+      83.75,
+      185.25
+    ],
+    "Ln15": [
+      83.75,
+      189.25
+    ],
+    "Ln16": [
+      83.75,
+      197.25
+    ],
+    "Ln17": [
+      83.75,
+      201.25
+    ],
+    "Ln18": [
+      83.75,
+      205.25
+    ],
+    "Ln19": [
+      83.75,
+      209.25
+    ],
+    "Ln20": [
+      83.75,
+      213.25
+    ],
+    "Ln21": [
+      83.75,
+      221.25
+    ],
+    "Ln22": [
+      83.75,
+      225.25
+    ],
+    "Ln23": [
+      83.75,
+      229.25
+    ],
+    "Ln24": [
+      83.75,
+      233.25
+    ],
+    "Ln25": [
+      83.75,
+      237.25
+    ],
+    "Rp1": [
+      140.75,
+      125.25
+    ],
+    "Rp2": [
+      140.75,
+      129.25
+    ],
+    "Rp3": [
+      140.75,
+      133.25
+    ],
+    "Rp4": [
+      140.75,
+      137.25
+    ],
+    "Rp5": [
+      140.75,
+      141.25
+    ],
+    "Rp6": [
+      140.75,
+      149.25
+    ],
+    "Rp7": [
+      140.75,
+      153.25
+    ],
+    "Rp8": [
+      140.75,
+      157.25
+    ],
+    "Rp9": [
+      140.75,
+      161.25
+    ],
+    "Rp10": [
+      140.75,
+      165.25
+    ],
+    "Rp11": [
+      140.75,
+      173.25
+    ],
+    "Rp12": [
+      140.75,
+      177.25
+    ],
+    "Rp13": [
+      140.75,
+      181.25
+    ],
+    "Rp14": [
+      140.75,
+      185.25
+    ],
+    "Rp15": [
+      140.75,
+      189.25
+    ],
+    "Rp16": [
+      140.75,
+      197.25
+    ],
+    "Rp17": [
+      140.75,
+      201.25
+    ],
+    "Rp18": [
+      140.75,
+      205.25
+    ],
+    "Rp19": [
+      140.75,
+      209.25
+    ],
+    "Rp20": [
+      140.75,
+      213.25
+    ],
+    "Rp21": [
+      140.75,
+      221.25
+    ],
+    "Rp22": [
+      140.75,
+      225.25
+    ],
+    "Rp23": [
+      140.75,
+      229.25
+    ],
+    "Rp24": [
+      140.75,
+      233.25
+    ],
+    "Rp25": [
+      140.75,
+      237.25
+    ],
+    "Rn1": [
+      144.25,
+      125.25
+    ],
+    "Rn2": [
+      144.25,
+      129.25
+    ],
+    "Rn3": [
+      144.25,
+      133.25
+    ],
+    "Rn4": [
+      144.25,
+      137.25
+    ],
+    "Rn5": [
+      144.25,
+      141.25
+    ],
+    "Rn6": [
+      144.25,
+      149.25
+    ],
+    "Rn7": [
+      144.25,
+      153.25
+    ],
+    "Rn8": [
+      144.25,
+      157.25
+    ],
+    "Rn9": [
+      144.25,
+      161.25
+    ],
+    "Rn10": [
+      144.25,
+      165.25
+    ],
+    "Rn11": [
+      144.25,
+      173.25
+    ],
+    "Rn12": [
+      144.25,
+      177.25
+    ],
+    "Rn13": [
+      144.25,
+      181.25
+    ],
+    "Rn14": [
+      144.25,
+      185.25
+    ],
+    "Rn15": [
+      144.25,
+      189.25
+    ],
+    "Rn16": [
+      144.25,
+      197.25
+    ],
+    "Rn17": [
+      144.25,
+      201.25
+    ],
+    "Rn18": [
+      144.25,
+      205.25
+    ],
+    "Rn19": [
+      144.25,
+      209.25
+    ],
+    "Rn20": [
+      144.25,
+      213.25
+    ],
+    "Rn21": [
+      144.25,
+      221.25
+    ],
+    "Rn22": [
+      144.25,
+      225.25
+    ],
+    "Rn23": [
+      144.25,
+      229.25
+    ],
+    "Rn24": [
+      144.25,
+      233.25
+    ],
+    "Rn25": [
+      144.25,
+      237.25
+    ]
+  },
+  "warnings": []
+}

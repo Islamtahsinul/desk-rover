@@ -1,0 +1,321 @@
+{
+  "schema": "pip-template/1",
+  "meta": {
+    "name": "Pip",
+    "rev": "C",
+    "runDate": "2026-11-29",
+    "revDate": "2026-11-30",
+    "generatedBy": "scripts/gen-template.mjs",
+    "source": "data/design.json"
+  },
+  "page": {
+    "widthMm": 210,
+    "heightMm": 297,
+    "safeMarginMm": 8
+  },
+  "scaleBarMm": 100,
+  "squareMm": 50,
+  "scaleCheck": {
+    "min": 99,
+    "max": 101,
+    "limitRef": "template-scale"
+  },
+  "material": "3 mm poplar plywood (Kitronik laser ply, tkr-222)",
+  "thicknessMm": 3,
+  "drillMm": 3,
+  "alignCrossesMm": {
+    "across": 198,
+    "down": 285
+  },
+  "pages": [
+    {
+      "page": 1,
+      "file": "templates/chassis-template.svg",
+      "sheet": 1,
+      "plates": [
+        {
+          "plateId": "base",
+          "partId": "base",
+          "title": "Base plate",
+          "rotateDeg": 0,
+          "bboxMm": [
+            10,
+            12,
+            132,
+            176
+          ],
+          "outlineSizeMm": [
+            132,
+            176
+          ],
+          "holes": 15,
+          "cutouts": 6
+        },
+        {
+          "plateId": "lid",
+          "partId": "lid",
+          "title": "Lid deck",
+          "rotateDeg": -90,
+          "bboxMm": [
+            10,
+            194,
+            145,
+            89
+          ],
+          "outlineSizeMm": [
+            89,
+            145
+          ],
+          "holes": 4,
+          "cutouts": 3
+        }
+      ],
+      "alignMarksMm": [
+        [
+          6,
+          6
+        ],
+        [
+          204,
+          6
+        ],
+        [
+          6,
+          291
+        ],
+        [
+          204,
+          291
+        ]
+      ],
+      "scaleBar": {
+        "xMm": 197,
+        "yMm": 114,
+        "lengthMm": 100,
+        "orientation": "vertical"
+      },
+      "square": {
+        "xMm": 151,
+        "yMm": 56,
+        "sizeMm": 50
+      },
+      "keyBoxMm": [
+        164.13,
+        222,
+        202,
+        287.1
+      ],
+      "sheetFit": {
+        "sheetMm": [
+          300,
+          200
+        ],
+        "partsExtentMm": [
+          155,
+          283
+        ],
+        "fits": true
+      },
+      "howTo": []
+    },
+    {
+      "page": 2,
+      "file": "templates/chassis-template-2.svg",
+      "sheet": 2,
+      "plates": [
+        {
+          "plateId": "head",
+          "partId": "head",
+          "title": "Head plate",
+          "rotateDeg": 0,
+          "bboxMm": [
+            10,
+            12,
+            84,
+            100
+          ],
+          "outlineSizeMm": [
+            84,
+            100
+          ],
+          "holes": 4,
+          "cutouts": 4
+        },
+        {
+          "plateId": "bumper",
+          "partId": "bumper",
+          "title": "Bumper flap",
+          "rotateDeg": 0,
+          "bboxMm": [
+            100,
+            112,
+            84,
+            33
+          ],
+          "outlineSizeMm": [
+            84,
+            33
+          ],
+          "holes": 2,
+          "cutouts": 0
+        },
+        {
+          "plateId": "bed-l",
+          "partId": "bed-l",
+          "title": "Bed rail, left",
+          "rotateDeg": 0,
+          "bboxMm": [
+            10,
+            118,
+            6.5,
+            144
+          ],
+          "outlineSizeMm": [
+            6.5,
+            144
+          ],
+          "holes": 0,
+          "cutouts": 0
+        },
+        {
+          "plateId": "bed-r",
+          "partId": "bed-r",
+          "title": "Bed rail, right",
+          "rotateDeg": 0,
+          "bboxMm": [
+            30,
+            118,
+            6.5,
+            144
+          ],
+          "outlineSizeMm": [
+            6.5,
+            144
+          ],
+          "holes": 0,
+          "cutouts": 0
+        },
+        {
+          "plateId": "pillar-foot",
+          "partId": "pillar-foot",
+          "title": "Brain pillar foot",
+          "rotateDeg": 0,
+          "bboxMm": [
+            100,
+            12,
+            16,
+            40
+          ],
+          "outlineSizeMm": [
+            16,
+            40
+          ],
+          "holes": 2,
+          "cutouts": 0
+        },
+        {
+          "plateId": "pillar-pad",
+          "partId": "pillar-pad",
+          "title": "Brain pillar pad",
+          "rotateDeg": 0,
+          "bboxMm": [
+            100,
+            58,
+            16,
+            40
+          ],
+          "outlineSizeMm": [
+            16,
+            40
+          ],
+          "holes": 0,
+          "cutouts": 0
+        },
+        {
+          "plateId": "gusset-l",
+          "partId": "gusset-l",
+          "title": "Head gusset, left",
+          "rotateDeg": 0,
+          "bboxMm": [
+            50,
+            118,
+            14,
+            40
+          ],
+          "outlineSizeMm": [
+            14,
+            40
+          ],
+          "holes": 0,
+          "cutouts": 0
+        },
+        {
+          "plateId": "gusset-r",
+          "partId": "gusset-r",
+          "title": "Head gusset, right",
+          "rotateDeg": 0,
+          "bboxMm": [
+            77.5,
+            158.5,
+            14,
+            40
+          ],
+          "outlineSizeMm": [
+            14,
+            40
+          ],
+          "holes": 0,
+          "cutouts": 0
+        }
+      ],
+      "alignMarksMm": [
+        [
+          6,
+          6
+        ],
+        [
+          204,
+          6
+        ],
+        [
+          6,
+          291
+        ],
+        [
+          204,
+          291
+        ]
+      ],
+      "scaleBar": {
+        "xMm": 197,
+        "yMm": 160.5,
+        "lengthMm": 100,
+        "orientation": "vertical"
+      },
+      "square": {
+        "xMm": 151,
+        "yMm": 56,
+        "sizeMm": 50
+      },
+      "keyBoxMm": [
+        123.53,
+        158.5,
+        161.4,
+        223.6
+      ],
+      "sheetFit": {
+        "sheetMm": [
+          300,
+          200
+        ],
+        "partsExtentMm": [
+          184,
+          262
+        ],
+        "fits": true
+      },
+      "howTo": []
+    }
+  ],
+  "warnings": []
+}

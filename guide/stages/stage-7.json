@@ -1,0 +1,30 @@
+{
+  "n": 7,
+  "id": "explore",
+  "about": "Authored extras for the Stage 7 page. Numbers only through {{placeholders}}. STOP boxes sit where steps.json puts them (stop[].afterStep); stopAfter here is only a fallback. Notes sit before or after the first step whose text contains beforeText / afterText (or a step number: before / after).",
+  "uses": [
+    "text:Pip as built to Stage 6 (camera add-on optional)",
+    "household:masking tape",
+    "household:large hardback book",
+    "household:small box"
+  ],
+  "stopAfter": {},
+  "notes": [
+    {
+      "beforeText": "On the floor, mark",
+      "kind": "tip",
+      "title": "Timing",
+      "text": "Explore wanders, so time the straight run from the service page (HOLD straight): once at explore speed, once at top speed."
+    },
+    {
+      "afterText": "Lower or off-centre things",
+      "kind": "tip",
+      "title": "Limits",
+      "text": "What explore can and cannot do: [page {{page.explore}}](#explore)."
+    }
+  ],
+  "figure": {
+    "kind": "render",
+    "caption": "Pip complete: explore runs on the floor first."
+  }
+}

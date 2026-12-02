@@ -1,0 +1,47 @@
+# Publishes the ready-made build pack to GitHub Pages:
+# https://islamtahsinul.github.io/desk-rover/
+# Nothing is built here: the HTML, PDF and CSV files are committed as they are.
+# One-time setup: Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one deployment at a time; a newer push replaces a queued one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Collect the site files
+        run: |
+          mkdir -p _site/templates
+          cp START-HERE.html _site/index.html
+          cp START-HERE.html Build-Guide.html Build-Guide.pdf Rover-3D.html Shopping-List.csv _site/
+          cp templates/chassis-template.pdf _site/templates/
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

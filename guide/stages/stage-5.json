@@ -1,0 +1,30 @@
+{
+  "n": 5,
+  "id": "cliff-sensors",
+  "about": "Authored extras for the Stage 5 page. Numbers only through {{placeholders}}. STOP boxes sit where steps.json puts them (stop[].afterStep); stopAfter here is only a fallback. Notes sit before or after the first step whose text contains beforeText / afterText (or a step number: before / after).",
+  "uses": [
+    "line:heatshrink:the black tube",
+    "line:m3-kit:screws and standoffs",
+    "household:large hardback book",
+    "household:phone torch"
+  ],
+  "stopAfter": {},
+  "notes": [
+    {
+      "beforeText": "Calibrate each trimpot",
+      "kind": "tip",
+      "title": "Trimpot",
+      "text": "Tiny turns with the small screwdriver. The module LED switches at one exact point: find it, then add the quarter-turn."
+    },
+    {
+      "beforeText": "Put Pip on a big hardback book",
+      "kind": "warn",
+      "title": "Edge tests",
+      "text": "{{design.safety.firstEdgeTests}}"
+    }
+  ],
+  "figure": {
+    "kind": "render",
+    "caption": "Two front edge sensors outside the wheels, one at the rear."
+  }
+}

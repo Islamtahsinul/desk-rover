@@ -1,0 +1,59 @@
+﻿Section,Item,Pick this,Qty,Shop,Line total GBP,Price label,Link,Check,Ref
+Read me,Pip (DR-1) shopping list - FROZEN: ready to order,,,,,,,Core rover GBP 57.42 including delivery: within the GBP 60.00 design budget. The camera add-on and the tools are separate lists. Prices include VAT. Verified price = price seen on the shop's own page on the check date (2026-11-29 and 2026-11-30); Unverified price = an estimate: confirm it in your basket. Prices change: re-check every line before you order.,status
+Read me,Not included,,,,,,,The Not included rows are not in the price: you may already have them. Typical UK prices: see README.,not-included
+Read me,On order day,,,,,,,"Check every basket before you pay: the core must be at most GBP 60.00 with delivery (Stage 0 Basket check). These are sale prices: if the sale has ended, the core is about GBP 70.05 (over the cap): do not pay yet; re-check the prices or swap a part (see docs/Release-Note.md). Buy the Kitronik parts in the same order as your tools.",order-day
+Core parts,N20 gear motor,N20 6V 200RPM metal gearbox (single option),2,AliExpress,7.38,Verified price,https://www.aliexpress.com/item/1005012000070945.html,"Pick the 6V 200RPM option. When they come, check the wheels push onto the D-shaft. Cheaper option on order day (Unverified): https://www.aliexpress.com/item/1005010285600111.html - buy it instead only if your basket shows it at GBP 7.38 or less for this line.",motors
+Core parts,N20 motor bracket,5 pcs N20 micro motor mount kit (either colour: pick the cheaper),1,AliExpress,1.45,Verified price,https://www.aliexpress.com/item/1005007512722753.html,Either colour: pick the cheaper one. Pip uses screws from the M3 kit (you drill the ears).,brackets
+Core parts,Rubber wheel for N20,43 mm D-axis rubber wheel (per wheel),2,AliExpress,2.70,Verified price,https://www.aliexpress.com/item/1005007026673751.html,"Wheel only: no motor comes with it, whatever the title says.",wheels
+Core parts,Ball caster,16mm Height Metal Caster Bearing Wheel (12 mm ball),1,The Pi Hut,1.90,Verified price,https://thepihut.com/products/16mm-height-metal-caster-bearing-wheel,"White plastic body, steel ball. It fixes through two end slots: mark the holes from the caster itself (Stage 1).",caster
+Core parts,DRV8833 motor driver board,HW-627 DRV8833 board with two loose 6-pin headers (single option; buy 2),2,AliExpress,2.26,Verified price,https://www.aliexpress.com/item/1005007799835678.html,Buy 2: one is for solder practice and a spare. Its inputs are printed N1-N4.,driver
+Core parts,TCRT5000 edge sensor module,4 pcs TCRT5000 line-track module,1,AliExpress,1.52,Verified price,https://www.aliexpress.com/item/1005008406394301.html,"Pack of 4: Pip uses 3, one is a spare.",edge-sensors
+Core parts,VL53L0X distance sensor,1 pc GY-VL53L0XV2,1,AliExpress,1.14,Verified price,https://www.aliexpress.com/item/1005006860737719.html,Its header comes loose: you solder the pins yourself (Stage 0).,tof
+Core parts,"OLED screen, white","0.96"" OLED Display Module (128x64), white",1,The Pi Hut,4.00,Verified price,https://thepihut.com/products/0-96-oled-display-module-128x64,"White screen, pins already soldered. Check the pins read VCC GND SCL SDA.",oled
+Core parts,Piezo beeper,Piezo Buzzer (PS1240),1,The Pi Hut,1.30,Verified price,https://thepihut.com/products/piezo-buzzer,It comes taped to paper with long legs: cut it off and trim the legs (Stage 6).,buzzer
+Core parts,USB power lead,"USB to 2.1mm Jack Cable, 5V, 2A (SKU 4179), 1 m",1,Kitronik,2.34,Verified price,https://kitronik.co.uk/products/4179-usb-b-to-2-1mm-jack-cable-5v-2a,Put it in the same Kitronik order as your tools (no extra delivery). You cut it up for its wires.,power-lead
+Core parts,High-current slide switch,Miniature PCB SPDT high-current slide switch,1,Kitronik,1.62,Verified price,https://kitronik.co.uk/products/3424-miniature-pcb-spdt-high-current-slide-switch,"Pick this high-current switch, not Kitronik's standard slide switch (too weak).",power-switch
+Core parts,"Bulk capacitor, electrolytic",1000 uF 16 V low-impedance (buy 3),3,Kitronik,0.90,Verified price,https://kitronik.co.uk/products/3102-1000u-capacitor-electrolytic-16v-1000uf,Sold one at a time: buy 3 (one is a spare).,cap-bulk
+Core parts,"Ceramic capacitor, small",0.1uF ceramic capacitors - 10 pack,1,The Pi Hut,1.90,Verified price,https://thepihut.com/products/0-1uf-ceramic-capacitors-10-pack,One pack is enough for all six. Cheaper option on order day (Unverified): https://www.aliexpress.com/item/1005006378388179.html - buy it instead only if your basket shows it at GBP 1.90 or less for this line.,cap-100n
+Core parts,Half-size breadboard,Half-Size Breadboard - White (SKU 100058),1,The Pi Hut,3.00,Verified price,https://thepihut.com/products/raspberry-pi-breadboard-half-size,"Half-size, white. When it comes, check the right-hand + rail is the inner one (Stage 0).",breadboard
+Core parts,"Jumper wires, male-female","Jumper Wires 20cm M/F, pack of 40",1,Kitronik,3.00,Verified price,https://kitronik.co.uk/products/jumper-wires-premium-mf?attribute_pa_pack-size=pack-of-40,"Male-female, 20 cm, a pack of 40 in 10 colours.",jumpers
+Core parts,Heat-shrink tube assortment,127 pcs black/red 2:1 kit (single option),1,AliExpress,1.89,Verified price,https://www.aliexpress.com/item/1005009775648394.html,Few sales on this listing: check the seller's rating before you pay.,heatshrink
+Core parts,"Plywood sheet, 3 mm","3mm Panguaneta Poplar Laser Plywood, 300mm x 200mm sheet (buy 3: one is a spare for a re-cut)",3,Kitronik,3.96,Verified price,https://kitronik.co.uk/products/3272-3mm-poplar-plywood-300mm-x-200mm-sheet,"Buy 3: Pip uses 2, one is a spare for a re-cut. Keep them flat under a heavy book.",sheet
+Core parts,M3 nylon standoff kit,250 pcs M3 white nylon kit,1,AliExpress,2.66,Verified price,https://www.aliexpress.com/item/1005006783174264.html,"Its contents chart shows both kinds of standoff, screws and nuts: nothing to check.",m3-kit
+Core parts,Double-sided foam tape,300 cm heavy-duty foam tape,1,AliExpress,0.98,Verified price,https://www.aliexpress.com/item/1005007010049062.html,"When it comes, measure the thickness of one layer (Stage 6 uses it).",foam-tape
+Core parts,Delivery: AliExpress,,,AliExpress,3.90,Unverified price,,One Choice parcel: a delivery allowance - confirm it at checkout.,delivery
+Core parts,Delivery: The Pi Hut,,,The Pi Hut,3.90,Verified price,,One order with all the Pi Hut parts.,delivery
+Core parts,Delivery: Kitronik,,,Kitronik,3.72,Verified price,,Extra for plywood on the Kitronik tools order (the rest of that delivery is a tools cost).,delivery
+Core parts,"Core parts total, including delivery",,,,57.42,,,The GBP 60.00 design budget applies to this total: within it.,total
+Camera add-on,ESP32-CAM camera set (camera add-on),"ESP32-CAM + ESP32-CAM-MB + OV2640 set, micro-USB (single option)",1,AliExpress,9.26,Verified price,https://www.aliexpress.com/item/1005008267660914.html,Camera add-on. Pick the OV2640 set with the MB board. The seller sends it: its delivery shows at checkout.,camera
+Camera add-on,USB-A to micro-USB lead (camera add-on),"USB-A to Micro-USB Cable, Length: 50cm (variant 37979679260867)",1,The Pi Hut,2.20,Verified price,https://thepihut.com/products/usb-to-micro-usb-cable-0-5m?variant=37979679260867,Camera add-on. Pick exactly the length in Pick this: the shorter ones do not reach.,cam-lead
+Camera add-on,Delivery the camera adds: AliExpress,,,AliExpress,1.00,Unverified price,,The seller sends it on its own: an allowance - confirm at checkout.,delivery
+Camera add-on,Delivery the camera adds: The Pi Hut,,,The Pi Hut,0.00,Verified price,,Goes in the same The Pi Hut order as the core parts: no extra delivery.,delivery
+Camera add-on,"Camera add-on total, with the core order",,,,12.46,,,"A separate list, outside the GBP 60.00 design budget: buy it only if you want video.",total
+Camera add-on,Camera add-on bought later on its own,,,,16.36,,,If you buy it after the core order (its own delivery).,total-later
+Not included,USB power bank (not included),,1,Not included,0.00,Not included,,"Stage 0 checks its size, sockets and current: make sure yours fits before you order.",bank
+Not included,ESP32-S3-DevKitC-1 (not included),,1,Not included,0.00,Not included,,Pip's brain. Must be the N16R8 version with the DevKitC-1 header layout.,devkitc
+Not included,MB-102 breadboard (not included),,1,Not included,0.00,Not included,,Only for the Stage 0 bench test.,bench-kit
+Not included,Jumper wires (not included),,1,Not included,0.00,Not included,,"Breadboard links, the two pigtails and the bumper leads come from these.",jumpers-owned
+Not included,1k resistors (not included),,3,Not included,0.00,Not included,,Count them before you order: you need 3.,resistors-1k
+Not included,10k resistors (not included),,6,Not included,0.00,Not included,,Count them before you order: you need 6.,resistors-10k
+Not included,6 x 6 mm buttons (not included),,2,Not included,0.00,Not included,,You need 2: the pat button and the bump button.,buttons
+Not included,"Multimeter (not included; any basic one, e.g. ANENG XL830L)",,1,Not included,0.00,Not included,,Any basic multimeter: the guide uses its 20 V DC and 200 ohm ranges. First used at Stage 0.,meter
+Not included,Craft knife,,1,Not included,0.00,Not included,,First used at Stage 1.,craft-knife
+Not included,Steel ruler,,1,Not included,0.00,Not included,,First used at Stage 0.,steel-ruler
+Not included,Small hand saw,,1,Not included,0.00,Not included,,First used at Stage 1.,hand-saw
+Not included,Drill (any) with small bits,,1,Not included,0.00,Not included,,You need a bit of 3 mm. First used at Stage 1.,drill
+Not included,Small screwdrivers,,1,Not included,0.00,Not included,,First used at Stage 1.,screwdriver-small
+Not included,A computer with Arduino IDE 2,,1,Not included,0.00,Not included,,For Arduino IDE 2 (flashing Pip). First used at Stage 0.,home-pc
+Not included,USB-C data cable,,1,Not included,0.00,Not included,,Data cable (not charge-only) for flashing the DevKitC-1. First used at Stage 0.,usb-c-cable
+Not included,A phone (Android or iPhone),,1,Not included,0.00,Not included,,First used at Stage 4.,phone
+Tools (outside the £60 cap),Soldering iron starter kit,only one option,1,Kitronik,14.70,Verified price,https://kitronik.co.uk/products/26104-soldering-starter-kit,"UK seller, UK plug, with a stand. Keep it on the Kitronik order with the parts. First used at Stage 0.",soldering-kit
+Tools (outside the £60 cap),Side cutters,only one option,1,Kitronik,4.50,Verified price,https://kitronik.co.uk/products/2634-side-cutters,"Flush-cut type, for jumper and component legs. First used at Stage 0.",side-cutters
+Tools (outside the £60 cap),Wire strippers,only one option,1,Kitronik,5.76,Verified price,https://kitronik.co.uk/products/2632-wire-strippers,For the thin red and black wires of the power lead. First used at Stage 0.,wire-strippers
+Tools (outside the £60 cap),Safety glasses,only one option,1,Kitronik,3.84,Verified price,https://kitronik.co.uk/products/2627-safety-glasses,Wear them whenever the iron is hot or you clip wires. First used at Stage 0.,safety-glasses
+Tools (outside the £60 cap),Delivery: Kitronik,,,Kitronik,5.64,Verified price,,The tools order (the Kitronik parts ride on it).,delivery
+Tools (outside the £60 cap),"Tools total, including delivery",,,,34.44,,,Outside the parts budget.,total
+Totals,"Core parts, including delivery (GBP 60.00 design budget)",,,,57.42,,,Within the cap.,core
+Totals,Camera add-on (separate list),,,,12.46,,,,camera
+Totals,"Core parts + camera add-on, if you buy both",,,,69.88,,,,parts
+Totals,Tools (outside the cap),,,,34.44,,,,tools

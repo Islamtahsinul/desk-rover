@@ -1,0 +1,41 @@
+{
+  "schema": "pip-toolchain/1",
+  "meta": {
+    "name": "Pip",
+    "rev": "C",
+    "runDate": "2026-11-29",
+    "revDate": "2026-11-30",
+    "owner": "Pip (DR-1) desk rover firmware",
+    "note": "Pinned toolchain for the compile check (scripts/install-toolchain.mjs installs it into tools/arduino-cli; scripts/check-firmware.mjs uses it) and for your Arduino IDE 2 (docs/IDE-Settings.md). Versions read from the official GitHub release pages on 2026-11-29. The installer checks the SHA-256 against both the release checksums file and the pinned digest, and writes nothing to AppData.",
+    "boards": "One core covers both boards: the brain (the ESP32-S3-DevKitC-1, design.firmware.board.fqbn) and the camera add-on (AI-Thinker ESP32-CAM, design.firmware.camera.fqbn)."
+  },
+  "arduinoCli": {
+    "version": "1.6.0",
+    "published": "2026-11-10",
+    "asset": "arduino-cli_1.6.0_Windows_64bit.zip",
+    "url": "https://github.com/arduino/arduino-cli/releases/download/v1.6.0/arduino-cli_1.6.0_Windows_64bit.zip",
+    "checksumsUrl": "https://github.com/arduino/arduino-cli/releases/download/v1.6.0/1.6.0-checksums.txt",
+    "sha256": "2769b9b282ce597db9679d8ec14d726d57004ca4205ef4d7a795bf36b6cdc9d8",
+    "sha256Source": "GitHub release asset digest (API); the installer also checks it against 1.6.0-checksums.txt",
+    "sizeBytes": 20404890,
+    "downloadDir": "tools/downloads/arduino-cli-1.6.0",
+    "installDir": "tools/arduino-cli",
+    "configFile": "tools/arduino-cli/arduino-cli.yaml"
+  },
+  "core": {
+    "package": "esp32:esp32",
+    "version": "3.3.13",
+    "published": "2026-11-17",
+    "idf": "5.5.6",
+    "indexUrl": "https://espressif.github.io/arduino-esp32/package_esp32_index.json",
+    "why": "Latest stable 3.x (the newer 4.0.0 is a major on ESP-IDF 6.1 and is not used)."
+  },
+  "libraries": [
+    { "name": "Adafruit BusIO", "version": "1.17.4", "for": "Adafruit GFX dependency" },
+    { "name": "Adafruit GFX Library", "version": "1.12.6", "for": "drawing the face", "why": "2.0.0 (2026-11-23) is a new major with breaking changes; 1.12.6 is the proven line" },
+    { "name": "Adafruit SSD1306", "version": "2.5.17", "for": "OLED driver", "why": "2.5.18 only adds Arduino UNO Q support" },
+    { "name": "VL53L0X", "author": "Pololu", "version": "1.3.1", "for": "ToF distance sensor" }
+  ],
+  "builtIn": ["WiFi", "Wire", "Preferences", "esp_camera (esp32-camera, bundled; camera add-on only)", "esp_http_server (ESP-IDF, WebSocket support on)"],
+  "minFreeGB": 5
+}

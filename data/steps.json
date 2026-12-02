@@ -1,0 +1,1062 @@
+{
+  "schema": "pip-steps/1",
+  "meta": {
+    "name": "Pip",
+    "rev": "C",
+    "runDate": "2026-11-29",
+    "revDate": "2026-11-30",
+    "generatedBy": "maintained by hand (Design Rev C)",
+    "tokens": "{{file.path}} resolved against data/*.json (see docs/CONTRACTS-DATA.md 0.1)",
+    "totalTimeMin": 1280
+  },
+  "stages": [
+    {
+      "n": 0,
+      "id": "solder-bank-bench",
+      "title": "Solder practice, measure the bank, bench-check the brain",
+      "goal": "You can solder, your bank fits, and your DevKitC-1 works with the OLED and the ToF (distance sensor) before you cut anything.",
+      "timeMin": 180,
+      "tools": [
+        "meter",
+        "steel-ruler",
+        "soldering-kit",
+        "side-cutters",
+        "wire-strippers",
+        "safety-glasses",
+        "home-pc",
+        "usb-c-cable"
+      ],
+      "before": [
+        "Nothing bought yet for part A."
+      ],
+      "steps": [
+        "A. Before you order: measure the bank (length, width, thickness) and weigh it if you can.",
+        "Read its label and look at its sockets: the output types (USB-A or USB-C) and whether 2 A is per port or a total (STOP box). Mark the rover port 1 and the camera port 2 with tape.",
+        "Flash (upload the code) pip-bench to your DevKitC-1. First make its secrets.h with a Pip password you choose ({{design.firmware.secrets.minLength}} to {{design.firmware.secrets.maxLength}} characters; firmware backup page, \"Make secrets.h\"). Erase All Flash ON: it clears any old home Wi-Fi. Power it from port 1 only for {{design.checks.bank-stays-on.min}} minutes.",
+        "Order the core list (at most £{{design.checks.basket-core.max}} with delivery) and the tools; keep at least one tool on the Kitronik order. The camera add-on is a separate list: add it if you want video.",
+        "B. When the iron comes: glasses on, heat it 3 minutes, then tin the tip (coat it with solder).",
+        "Cut the round barrel plug off the far end of the power lead. Cut the lead {{design.build.leadCutMm}} mm from the USB plug; keep both pieces. Slit the black outer jacket with the craft knife: peel it off the long piece, and back {{design.build.jacketSlitMm}} mm on the short piece, to free the red and black cores.",
+        "Practise 6 joints on the spare driver header and 2 splices (wires soldered together) at one end of the long cores, then cut the practice off (keep at least {{design.build.spareCoreUseMm.red}} mm of each core).",
+        "Solder two headers. Driver: N1, N2, N3, N4 and EEP (driver sleep pin) only (two 2-pin pieces and one single pin cut from a strip), long pins up on the chip side. ToF: long pins out of the BACK (the side without the sensor chip): plastic strip on the back, solder on the chip side.",
+        "C. When the parcels come: tick every part. Read the printed pin names on the OLED, the driver (both rows), the ToF, one edge sensor and the breadboard rails against the pin chart.",
+        "Read the marking on your DevKitC-1's 3.3 V regulator (the small chip near the 5V pin) and photo it.",
+        "Bench check: DevKitC-1 beside the MB-102 breadboard, wired with M-F jumpers (bench sheet); OLED + ToF on GPIO {{design.i2c.sdaGpio}} (SDA) and {{design.i2c.sclGpio}} (SCL). Plug in the PC and watch the serial monitor.",
+        "Run it 10 minutes on bank port 1 with your phone on its page: join Wi-Fi \"{{design.firmware.ap.ssidDefault}}\" with your Pip password and open http://{{design.firmware.ap.ip}}/ (phone tips: backup page). Then meter 3V3 and touch the regulator."
+      ],
+      "stop": [
+        {
+          "id": "s0-bank-fit",
+          "check": "Bank size",
+          "how": "Steel ruler",
+          "pass": "At most {{design.checks.bank-length.max}} x {{design.checks.bank-width.max}} x {{design.checks.bank-thickness.max}} mm",
+          "fail": "STOP. Do not cut: use a bank that fits the drawer.",
+          "limitRef": "bank-thickness",
+          "afterStep": 1
+        },
+        {
+          "id": "s0-ports",
+          "check": "Bank ports",
+          "how": "Read the label; look at the sockets",
+          "pass": "Two USB-A outputs, 2 A per port: order the lists as they are",
+          "fail": "One USB-A + one USB-C: the core list is fine; for the camera add-on use a USB-C to micro-USB lead instead of the camera lead (backup page f4). No USB-A: backup page f4 before you order. 2 A is a total for both ports: use a bank with 2 A per port.",
+          "limitRef": null,
+          "afterStep": 2
+        },
+        {
+          "id": "s0-bank-on",
+          "check": "Bank stays on",
+          "how": "DevKitC-1 running pip-bench (Wi-Fi on) alone on port 1",
+          "pass": "Still on after {{design.checks.bank-stays-on.min}} minutes",
+          "fail": "Try port 2. If it stays on there, swap your tape labels (that port is now port 1, the rover). If both switch off, try its low-current mode or another bank before you order.",
+          "limitRef": "bank-stays-on",
+          "afterStep": 3
+        },
+        {
+          "id": "s0-basket",
+          "check": "Basket check",
+          "how": "All three baskets before you pay, delivery included",
+          "pass": "Core parts at most £{{design.checks.basket-core.max}}",
+          "fail": "Over: leave out the spare plywood sheet (buy 2) and check again. Still over: STOP, do not pay; re-check prices or swap parts. The sale has probably ended: at pre-sale prices the core is about £{{parts.totals.scenarios[id=sale-ends].coreGBP}} (£{{parts.totals.scenarios[id=sale-ends-plan-b].coreGBP}} without the spare sheet). Also check a tool is on the Kitronik order. The camera add-on never counts in this total.",
+          "limitRef": "basket-core",
+          "afterStep": 4
+        },
+        {
+          "id": "s0-pins",
+          "check": "Printed pin names",
+          "how": "Labels against the pin chart (zoom in with your phone camera)",
+          "pass": "{{design.checks.printed-pins.min}} of {{design.checks.printed-pins.max}} names match, and the breadboard's right-hand + rail is the inner one",
+          "fail": "STOP. Do not wire by the map: use a board whose label matches.",
+          "limitRef": "printed-pins",
+          "afterStep": 9
+        },
+        {
+          "id": "s0-reg",
+          "check": "Regulator rating",
+          "how": "Photo the marking and look it up (an {{design.powerBudget.regulator3v3.knownParts[0].marking}} is rated {{design.powerBudget.regulator3v3.knownParts[0].ratingA}} A)",
+          "pass": "At least {{design.checks.regulator-rating.min}} A",
+          "fail": "STOP. Too small or unreadable: backup page f2 (do not start Stage 3).",
+          "limitRef": "regulator-rating",
+          "afterStep": 10
+        },
+        {
+          "id": "s0-bus",
+          "check": "Bench bus test",
+          "how": "Serial monitor",
+          "pass": "Lists 0x3C and 0x29, shows a test pattern on the OLED and ToF readings, and 0 bus errors",
+          "fail": "STOP. Note the error words. Check the 4 jumpers of the missing device and its printed VCC/GND order. Nothing on the monitor: flash pip-bench again.",
+          "limitRef": null,
+          "afterStep": 11
+        },
+        {
+          "id": "s0-3v3",
+          "check": "3V3 after 10 min with Wi-Fi on",
+          "how": "Meter 20 V DC, 3V3 pin to GND",
+          "pass": "{{design.checks.brain-3v3.min}} to {{design.checks.brain-3v3.max}} V and you can hold the regulator {{design.checks.regulator-touch.min}} s",
+          "fail": "STOP. Backup page f2 (do not start Stage 3).",
+          "limitRef": "brain-3v3",
+          "afterStep": 12
+        }
+      ],
+      "view": {
+        "position": [
+          340,
+          240,
+          340
+        ],
+        "target": [
+          0,
+          50,
+          -40
+        ]
+      },
+      "partsAdded": [],
+      "wiresAdded": []
+    },
+    {
+      "n": 1,
+      "id": "cut-chassis",
+      "title": "Cut the chassis",
+      "goal": "Base, lid, head and drawer stand square with your bank inside.",
+      "timeMin": 200,
+      "tools": [
+        "hand-saw",
+        "craft-knife",
+        "steel-ruler",
+        "drill",
+        "screwdriver-small"
+      ],
+      "steps": [
+        "Print the template at 100% (no \"fit to page\"). Measure the test bar: {{design.chassis.templateScaleBarMm}} mm.",
+        "Tape page 1 of the template to one plywood sheet and page 2 to another; keep the third sheet as a spare for a re-cut. Saw each outline just outside the line with the small hand saw, then sand or file to the line.",
+        "Cut the base plate, lid, head, two gussets, two bed rails, the pillar foot and pad, and the bumper flap.",
+        "Caster: hold your caster on its mark on the base plate and pencil inside its two end slots. Drill every hole marked M3 at {{design.build.drillMm}} mm (caster: at the round end of each slot). For each slot, pocket and notch: drill inside it, then cut and file to the line with the knife.",
+        "Push the head tabs down through the base slots. Under the plate, push an M3 screw through each tab hole and fit its nut finger-tight.",
+        "Foam-tape the two gussets behind the head.",
+        "Foam-tape the two bed rails on the base plate, on their marks.",
+        "Build 4 drawer columns (the drawer is the bank's slot) from M3 standoffs: rail {{design.build.bedMm}} mm + your bank thickness + {{design.build.padMm}} mm ({{design.build.stackMm}} mm for the design bank).",
+        "Slide the bank in from the rear onto the rails, ports facing out. Shorter than the drawer? Fill the gap at the FRONT with offcut strips (the front spacer) so it sits against the rear stops. Fit the two rear stops. Screw the lid on."
+      ],
+      "stop": [
+        {
+          "id": "s1-scale",
+          "check": "Template scale",
+          "how": "Steel ruler on the test bar",
+          "pass": "{{design.checks.template-scale.min}} to {{design.checks.template-scale.max}} mm",
+          "fail": "STOP. Reprint at 100%.",
+          "limitRef": "template-scale",
+          "afterStep": 1
+        },
+        {
+          "id": "s1-square",
+          "check": "Head square",
+          "how": "Steel ruler against the head and base",
+          "pass": "Head upright; gap at each tab at most {{design.checks.head-tab-gap.max}} mm",
+          "fail": "File the slot; tighten the lock screw; add foam tape.",
+          "limitRef": "head-tab-gap",
+          "afterStep": 6
+        },
+        {
+          "id": "s1-bank",
+          "check": "Bank held",
+          "how": "Shake Pip gently",
+          "pass": "Bank moves at most {{design.checks.bank-play.max}} mm; it slides out by hand with one rear stop removed",
+          "fail": "Change the stack height or add foam pad; a short bank needs the front spacer.",
+          "limitRef": "bank-play",
+          "afterStep": 9
+        }
+      ],
+      "view": {
+        "position": [
+          230,
+          200,
+          190
+        ],
+        "target": [
+          0,
+          45,
+          -35
+        ]
+      },
+      "partsAdded": [
+        "base",
+        "lid",
+        "head",
+        "gusset-l",
+        "gusset-r",
+        "bed-l",
+        "bed-r",
+        "col-fl",
+        "col-fr",
+        "col-rl",
+        "col-rr",
+        "rear-stops",
+        "bank"
+      ],
+      "wiresAdded": []
+    },
+    {
+      "n": 2,
+      "id": "motors-wheels",
+      "title": "Motors, wheels and driver",
+      "goal": "Pip stands level on two wheels and the caster, motors wired to the driver.",
+      "timeMin": 110,
+      "tools": [
+        "soldering-kit",
+        "side-cutters",
+        "wire-strippers",
+        "safety-glasses",
+        "drill",
+        "screwdriver-small",
+        "meter",
+        "steel-ruler"
+      ],
+      "steps": [
+        "From the spare lead cores, cut 2 leads of {{design.build.motorLeadMm.left}} mm (left motor) and 2 of {{design.build.motorLeadMm.right}} mm (right). Strip {{design.build.stripMm}} mm.",
+        "Solder a 100 nF capacitor across each motor's two tabs, then one lead to each tab.",
+        "Drill the bracket ears to {{design.build.drillMm}} mm if needed. Screw the brackets under the base plate with M3 nylon screws and nuts (if a nut will not start, use a kit standoff as the nut on top).",
+        "Clip the motors in, shafts outward. Push the wheels on.",
+        "Fit the caster: two M3 screws through its two open end slots, with {{design.build.casterSpacerMm}} mm of M3 spacers, so the plate bottom is {{design.geometry.plateBottomMm}} mm above the desk at the rear too.",
+        "Run all four motor leads up through the front-left slot. Twist each pair.",
+        "Foam-tape the driver on the lid front-left, chip side up, its N1-N4 row toward the breadboard. Solder the left motor leads to OUT1 and OUT2, the right ones to OUT3 and OUT4."
+      ],
+      "stop": [
+        {
+          "id": "s2-level",
+          "check": "Level",
+          "how": "Steel ruler, front and rear",
+          "pass": "{{design.checks.plate-height.min}} to {{design.checks.plate-height.max}} mm",
+          "fail": "Change the caster spacers.",
+          "limitRef": "plate-height",
+          "afterStep": 5
+        },
+        {
+          "id": "s2-motor",
+          "check": "Motor joints",
+          "how": "Meter 200 ohm across OUT1-OUT2, then OUT3-OUT4, on the driver",
+          "pass": "{{design.checks.motor-ohms.min}} to {{design.checks.motor-ohms.max}} ohm",
+          "fail": "Near 0: a solder bridge (solder joining the tabs) or a wrong capacitor. Open (the meter shows 1): a dry joint (a dull, loose joint). Redo it.",
+          "limitRef": "motor-ohms",
+          "afterStep": 7
+        },
+        {
+          "id": "s2-spin",
+          "check": "Free wheels",
+          "how": "Turn each wheel by hand; ruler between tyre and plate",
+          "pass": "Tyre at least {{design.checks.tyre-gap.min}} mm from the plate all round; turns freely",
+          "fail": "Move the wheel out on its shaft, or the bracket outward.",
+          "limitRef": "tyre-gap",
+          "afterStep": 4
+        }
+      ],
+      "view": {
+        "position": [
+          -250,
+          -150,
+          220
+        ],
+        "target": [
+          0,
+          42,
+          -25
+        ]
+      },
+      "partsAdded": [
+        "wheel-l",
+        "motor-l",
+        "bracket-l",
+        "c-mot-l",
+        "wheel-r",
+        "motor-r",
+        "bracket-r",
+        "c-mot-r",
+        "caster",
+        "driver"
+      ],
+      "wiresAdded": [
+        "w-ml-1",
+        "w-ml-2",
+        "w-mr-1",
+        "w-mr-2",
+        "w-cmot-l-1",
+        "w-cmot-l-2",
+        "w-cmot-r-1",
+        "w-cmot-r-2"
+      ]
+    },
+    {
+      "n": 3,
+      "id": "power-first-motor",
+      "title": "Power and first motor test",
+      "goal": "A safe star, a powered brain and wheels that turn on command.",
+      "timeMin": 180,
+      "tools": [
+        "soldering-kit",
+        "side-cutters",
+        "wire-strippers",
+        "safety-glasses",
+        "meter",
+        "screwdriver-small"
+      ],
+      "steps": [
+        "Stick the breadboard on the lid, row 1 at the front.",
+        "Strip {{design.build.stripMm}} mm of each core on the short (USB plug) piece and keep the bare ends apart. Plug it into bank port 1, meter red to black (STOP box), then UNPLUG it.",
+        "Never solder anything plugged into the bank. Switch: cut the red core at the switch; solder the plug end into COM and the other end (to the star) into ON. Foam-tape the switch on its side at the lid rear-right, slider facing out, pins inward.",
+        "Star splices (wires soldered together), 3 wires each. Red: the wire from the switch ON pin + the red motor branch ({{design.build.branchMm}} mm) + the 5 V pigtail. Black: the black core + the black motor branch + the GND pigtail. A pigtail is half of one of your male-male jumpers (about {{design.build.pigtailMm}} mm): strip {{design.build.stripMm}} mm of the cut end and solder it in; its pin goes in the breadboard. Tag the 5 V pigtail \"5V\". Heat-shrink the splices red and black.",
+        "Solder the other ends of the motor branch and a 1000 uF cap (stripe to GND) to driver VCC and GND.",
+        "Breadboard: the two rail links (jumpers joining the rails) and the 1000 uF on the 5 V row (stripe to minus). Use the rails as printed: + is 3V3, - is GND, on both sides. Only pins and legs go in holes, never bare wire.",
+        "Fit the four 10k pull-downs (resistors to minus) and the ARM wire (motor on/off jumper) on SAFE (minus). The 5V pigtail goes in the 5 V row only, never a + rail.",
+        "Pillar: foot screws up into the standoffs (heads in the lid pockets), foot and pad foam-taped. Foam-tape your DevKitC-1 on the pad, pins down, antenna end forward; hold it down while you push jumpers on from below.",
+        "Push on both GND jumpers (to the minus rails) only. The LINK (the red 5V jumper) and 3V3-2 stay OUT.",
+        "Plug the power lead into bank port 1. Switch ON. Meter the 5 V row and both + rails (STOP box); write your 5 V reading here: ____ V. Switch OFF. Fit 3V3-2 and the LINK. Switch ON: the brain LED lights.",
+        "Put Pip on a mug, wheels in the air. Move the ARM wire to plus (ARMED). Touch a jumper from the plus rail to the N1 row for 1 s: the left wheel turns. Then N2, N3, N4.",
+        "Stall test (STOP box): push the meter probes into the sockets of two unused M-F jumpers, their pins in the 5 V row and a minus rail. Plug jumpers from the plus rail into the N1 and N3 rows, hold both wheels for 2 s and read the meter. Repeat with the red probe jumper in a + rail (3V3). ARM wire back to SAFE."
+      ],
+      "stop": [
+        {
+          "id": "s3-polarity",
+          "check": "Lead polarity",
+          "how": "Meter 20 V DC, red probe on the red core",
+          "pass": "+{{design.checks.lead-polarity.min}} to +{{design.checks.lead-polarity.max}} V",
+          "fail": "Minus sign: the cores are swapped: STOP and mark them before soldering. 0 V: is the lead in port 1 and the bank awake (press its button)?",
+          "limitRef": "lead-polarity",
+          "afterStep": 2
+        },
+        {
+          "id": "s3-caps",
+          "check": "Capacitors",
+          "how": "Look at both 1000 uF caps",
+          "pass": "{{design.checks.caps-stripe.min}} of {{design.checks.caps-stripe.max}} stripes on GND / minus",
+          "fail": "Turn it round before any power.",
+          "limitRef": "caps-stripe",
+          "afterStep": 7
+        },
+        {
+          "id": "s3-short",
+          "check": "No short",
+          "how": "Unplugged, switch ON, meter 5 V row to minus",
+          "pass": "Above {{design.checks.no-short.min}} ohm (climbs)",
+          "fail": "STOP. Find the solder bridge (solder joining two pins) or the misplaced jumper before plugging in.",
+          "limitRef": "no-short",
+          "afterStep": 9
+        },
+        {
+          "id": "s3-rails",
+          "check": "Rail continuity",
+          "how": "Meter each rail hole 1 to hole 25",
+          "pass": "Below {{design.checks.rail-continuity.max}} ohm",
+          "fail": "Split rail: add a link across the gap.",
+          "limitRef": "rail-continuity",
+          "afterStep": 1
+        },
+        {
+          "id": "s3-5v",
+          "check": "5 V row before LINK",
+          "how": "Switch ON, LINK and 3V3-2 out: meter the 5 V row, then each + rail, to a minus rail",
+          "pass": "5 V row {{design.checks.rail-no-load.min}} to {{design.checks.rail-no-load.max}} V (plus on the 5 V row); each + rail below {{design.checks.plus-rails-off.max}} V",
+          "fail": "STOP. Do not fit the LINK or 3V3-2. 0 V: is the lead in port 1 and the bank awake? A + rail reads 5 V: switch OFF and move the 5V pigtail to the 5 V row. Check the star splices. The bank switches off at switch-on: backup page f5.",
+          "limitRef": "rail-no-load",
+          "afterStep": 10
+        },
+        {
+          "id": "s3-3v3",
+          "check": "3V3 rail",
+          "how": "Brain running",
+          "pass": "{{design.checks.rail-3v3.min}} to {{design.checks.rail-3v3.max}} V",
+          "fail": "STOP. Switch off; check the brain jumpers.",
+          "limitRef": "rail-3v3",
+          "afterStep": 10
+        },
+        {
+          "id": "s3-eep",
+          "check": "Driver asleep on SAFE",
+          "how": "Meter EEP row to minus",
+          "pass": "Below {{design.checks.eep-safe.max}} V",
+          "fail": "Keep the ARM wire on minus and stop: the module pulls EEP up. Try the spare driver.",
+          "limitRef": "eep-safe",
+          "afterStep": 10
+        },
+        {
+          "id": "s3-stall",
+          "check": "Star and 3V3 under stall",
+          "how": "Probes in the jumper sockets; both wheels held; N1 + N3 rows on the plus rail for 2 s, twice",
+          "pass": "5 V row at least {{design.checks.stall-star.min}} V and no more than {{design.checks.stall-drop.max}} V below your step 10 reading; 3V3 rail at least {{design.checks.stall-3v3.min}} V",
+          "fail": "Re-make the switch and star joints, then shorten the plug-end piece (backup page f3). 3V3 low: STOP (backup page f2).",
+          "limitRef": "stall-star",
+          "afterStep": 12
+        }
+      ],
+      "view": {
+        "position": [
+          -260,
+          260,
+          120
+        ],
+        "target": [
+          -10,
+          60,
+          -40
+        ]
+      },
+      "partsAdded": [
+        "pillar-foot",
+        "pillar-pad",
+        "pillar",
+        "brain",
+        "cap-drv",
+        "cap-5v",
+        "lead",
+        "switch",
+        "star-pos",
+        "star-neg",
+        "bb",
+        "r-pd-ain1",
+        "r-pd-ain2",
+        "r-pd-bin1",
+        "r-pd-bin2"
+      ],
+      "wiresAdded": [
+        "w-lead-vbus",
+        "w-sw-star",
+        "w-lead-gnd",
+        "w-branch-vm",
+        "w-branch-gnd",
+        "w-capdrv-p",
+        "w-capdrv-n",
+        "w-pig-5v",
+        "w-pig-gnd",
+        "w-cap5v-p",
+        "w-cap5v-n",
+        "w-link-3v3",
+        "w-link-gnd",
+        "w-link-5v",
+        "w-brain-gnd",
+        "w-brain-gnd2",
+        "w-brain-3v3s",
+        "w-drv-in1",
+        "w-drv-in2",
+        "w-drv-in3",
+        "w-drv-in4",
+        "w-r-pd-ain1-1",
+        "w-r-pd-ain1-2",
+        "w-r-pd-ain2-1",
+        "w-r-pd-ain2-2",
+        "w-r-pd-bin1-1",
+        "w-r-pd-bin1-2",
+        "w-r-pd-bin2-1",
+        "w-r-pd-bin2-2",
+        "w-drv-eep",
+        "w-arm"
+      ]
+    },
+    {
+      "n": 4,
+      "id": "flash-body",
+      "title": "Flash the body",
+      "goal": "Pip's firmware runs, its own Wi-Fi is up and the page shows live numbers.",
+      "timeMin": 90,
+      "tools": [
+        "home-pc",
+        "usb-c-cable",
+        "phone",
+        "meter"
+      ],
+      "steps": [
+        "Switch OFF and unplug the power lead from the bank. Fit the motor jumpers (GPIO {{design.pinMap[signal=MOTOR_AIN1].gpio}}, {{design.pinMap[signal=MOTOR_AIN2].gpio}}, {{design.pinMap[signal=MOTOR_BIN1].gpio}}, {{design.pinMap[signal=MOTOR_BIN2].gpio}}) and the rail monitor (GPIO {{design.pinMap[signal=RAILMON].gpio}}, 10k/10k, 100 nF, pat button, the link from left row 24 to left row 5).",
+        "Tag every jumper at both ends with its GPIO number.",
+        "Pull the LINK socket off the brain 5V pin. Plug the power lead into bank port 1, switch ON and meter the brain 5V pin (STOP box). Switch OFF and unplug the lead. Only then plug in the PC cable.",
+        "Arduino IDE 2: board ESP32S3 Dev Module, PSRAM OPI, Flash 16 MB, USB CDC On Boot Enabled.",
+        "Erase All Flash Before Sketch Upload = Enabled (it clears the bench settings).",
+        "In the pip-body folder make secrets.h with your Pip password ({{design.firmware.secrets.minLength}} to {{design.firmware.secrets.maxLength}} characters; firmware backup page, \"Make secrets.h\"). Never share it.",
+        "Upload pip-body. Then set Erase All Flash back to Disabled.",
+        "Unplug the PC. Refit the LINK. Plug the power lead into bank port 1. Switch ON. Join Wi-Fi \"{{design.firmware.ap.ssidDefault}}\" and open http://{{design.firmware.ap.ip}}/",
+        "Android: if it says \"no internet\", choose Stay connected. iPhone: stay on the network and use Safari.",
+        "Tap SERVICE at the top of Pip's page (the service page). Type your meter reading of the 5 V row and Save (rail calibration).",
+        "Press the pat button: the page shows PAT."
+      ],
+      "stop": [
+        {
+          "id": "s4-link",
+          "check": "LINK out",
+          "how": "Switch ON with the LINK socket off: meter the brain 5V pin to GND",
+          "pass": "At most {{design.checks.link-off.max}} V (a LINK left on reads about 5 V)",
+          "fail": "Pull the LINK socket off the 5V pin and meter again.",
+          "limitRef": "link-off",
+          "afterStep": 3
+        },
+        {
+          "id": "s4-banner",
+          "check": "Safety banner",
+          "how": "Serial monitor at boot",
+          "pass": "Shows \"brownout ON\" and \"watchdog 300 ms\"",
+          "fail": "STOP. Wrong sketch or settings: check the step 4 settings and upload again.",
+          "limitRef": null,
+          "afterStep": 7
+        },
+        {
+          "id": "s4-rail",
+          "check": "Rail reading",
+          "how": "Page vs your meter on the 5 V row",
+          "pass": "Within {{design.checks.rail-page-error.max}} V before calibration; within {{design.checks.rail-cal-error.max}} V after",
+          "fail": "Check the divider resistors (10k each), then redo the calibration.",
+          "limitRef": "rail-page-error",
+          "afterStep": 10
+        },
+        {
+          "id": "s4-locked",
+          "check": "Motors locked",
+          "how": "No edge sensors fitted yet",
+          "pass": "{{design.checks.locked-cliffs.min}} of {{design.checks.locked-cliffs.max}} edges show CLIFF, and MOTORS LOCKED",
+          "fail": "STOP. The fail-safe is not working: do not continue.",
+          "limitRef": "locked-cliffs",
+          "afterStep": 8
+        },
+        {
+          "id": "s4-reset",
+          "check": "Coast when locked",
+          "how": "Black probe in a jumper socket on a minus rail; meter each N1-N4 row while LOCKED, then again holding the brain RST button",
+          "pass": "Every N row below {{design.checks.in-reset-low.max}} V, both times",
+          "fail": "STOP. A pull-down is missing or in the wrong row, or the board runs old firmware (upload the Rev C pip-body).",
+          "limitRef": "in-reset-low",
+          "afterStep": 11
+        }
+      ],
+      "view": {
+        "position": [
+          200,
+          300,
+          140
+        ],
+        "target": [
+          0,
+          80,
+          -10
+        ]
+      },
+      "partsAdded": [
+        "r-div-bot",
+        "r-div-top",
+        "c-rail",
+        "btn"
+      ],
+      "wiresAdded": [
+        "w-brain-gpio14",
+        "w-brain-gpio21",
+        "w-brain-gpio47",
+        "w-brain-gpio42",
+        "w-brain-gpio1",
+        "w-r-div-bot-1",
+        "w-r-div-bot-2",
+        "w-r-div-top-1",
+        "w-r-div-top-2",
+        "w-c-rail-1",
+        "w-c-rail-2",
+        "w-railmon-link",
+        "w-btn-1",
+        "w-btn-2",
+        "w-btn-3",
+        "w-btn-4",
+        "w-btn-gnd"
+      ]
+    },
+    {
+      "n": 5,
+      "id": "cliff-sensors",
+      "title": "Cliff sensors",
+      "goal": "Pip feels every edge, a broken wire always reads CLIFF, and a loose motor jumper can never drive a wheel.",
+      "timeMin": 165,
+      "tools": [
+        "soldering-kit",
+        "screwdriver-small",
+        "steel-ruler",
+        "meter",
+        "phone"
+      ],
+      "steps": [
+        "Cut three {{design.build.shroudLengthMm}} mm pieces of the {{design.build.shroudMm}} mm black heat-shrink; shrink one round each IR head (iron barrel, gently).",
+        "Bend each sensor's pins flat, pointing inward.",
+        "Mount the three sensors with M3 screws and standoffs: face {{design.safety.edge.heightMm}} mm above the desk.",
+        "Fit the three 1k pull-ups, three 100 nF caps (bend their legs out to the rail holes), the 3V3 link at the rear right and the 3V3-1 jumper (pull-up feed).",
+        "Fit the 9 sensor jumpers and the brain jumpers GPIO {{design.pinMap[signal=CLIFF_FL].gpio}}, {{design.pinMap[signal=CLIFF_FR].gpio}}, {{design.pinMap[signal=CLIFF_R].gpio}}.",
+        "Calibrate each trimpot (tiny adjusting screw): LED just ON at {{design.safety.edge.heightMm}} mm over your desk, then a quarter-turn more.",
+        "Lift Pip {{design.build.liftTestMm}} mm: all three read CLIFF and the page says LIFTED.",
+        "Wire-pull test, Pip on the desk with all three reading floor (ARM wire on SAFE): pull each of the 9 sensor wires in turn, then the 3V3-2 jumper (sensor rail), then each brain GND jumper. Refit each one.",
+        "Motor-jumper pull test: still on the mug, move the ARM wire to plus (ARMED). Pull each of the 8 motor-input jumpers (the N1-N4 rows) off at one end in turn: the wheels stay still. Refit each. ARM wire back to SAFE.",
+        "Put Pip on the floor, all three sensors over the floor. ARM wire to plus. Check the wheel directions (STOP box).",
+        "Put Pip on a big hardback book lying on the floor. Tap SERVICE, then hold HOLD: creep forward (Nudge) toward the book edge.",
+        "Torch test: prop your phone torch on a book, shining at a sensor from {{design.build.torchTestMm}} mm over the book edge; meter its D0 row. ARM wire back to SAFE."
+      ],
+      "stop": [
+        {
+          "id": "s5-height",
+          "check": "Sensor height",
+          "how": "Steel ruler",
+          "pass": "{{design.checks.edge-height.min}} to {{design.checks.edge-height.max}} mm",
+          "fail": "Adjust the standoff nut.",
+          "limitRef": "edge-height",
+          "afterStep": 3
+        },
+        {
+          "id": "s5-outboard",
+          "check": "Outside the tyres",
+          "how": "Steel ruler, front sensors",
+          "pass": "At least {{design.checks.edge-outboard.min}} mm outside the tyre",
+          "fail": "Move the sensor out on its slot.",
+          "limitRef": "edge-outboard",
+          "afterStep": 3
+        },
+        {
+          "id": "s5-d0",
+          "check": "D0 levels",
+          "how": "Meter each D0 row",
+          "pass": "Desk below {{design.checks.d0-floor.max}} V; {{design.build.liftTestMm}} mm up above {{design.checks.d0-cliff.min}} V",
+          "fail": "Re-do the trimpot. A module that reads HIGH over the desk is inverted: use the spare.",
+          "limitRef": "d0-cliff",
+          "afterStep": 6
+        },
+        {
+          "id": "s5-pull",
+          "check": "Wire-pull test",
+          "how": "Page while pulling each wire",
+          "pass": "CLIFF for each of the 9 sensor wires; with 3V3-2 out: CLIFF on both front edges and a sensor fault; with one GND jumper out: still running, 0 faults",
+          "fail": "STOP. That fail-safe is missing: check the pull-up, its feed and both GND jumpers.",
+          "limitRef": null,
+          "afterStep": 8
+        },
+        {
+          "id": "s5-motorpull",
+          "check": "Motor-input pull test",
+          "how": "Pip on the mug, ARMED, the page says LIFTED: pull each motor-input jumper in turn",
+          "pass": "The wheels stay still for all 8",
+          "fail": "STOP. Do not drive: the board runs old firmware that brakes when locked. Upload the Rev C pip-body and repeat.",
+          "limitRef": null,
+          "afterStep": 9
+        },
+        {
+          "id": "s5-dirs",
+          "check": "Wheel directions",
+          "how": "On the floor, ARMED. DRIVE tab: tap forward, then back, then right, then left",
+          "pass": "{{design.checks.wheel-directions.min}} of {{design.checks.wheel-directions.max}} taps move the right way: forward creeps nose-first and straight, back reverses, right turns right, left turns left",
+          "fail": "Tap SERVICE: tick Flip left wheel or Flip right wheel (a wheel runs backwards), or Swap left and right (Pip turns the wrong way); Save wheels and repeat. Do this again after any motor re-wire.",
+          "limitRef": "wheel-directions",
+          "afterStep": 10
+        },
+        {
+          "id": "s5-book",
+          "check": "Book edge",
+          "how": "Ruler after the stop",
+          "pass": "Tyre contact at least {{design.checks.book-stop-gap.min}} mm from the edge",
+          "fail": "STOP. Is the ARM wire on plus? Then recheck height and calibration. Never test on the desk.",
+          "limitRef": "book-stop-gap",
+          "afterStep": 11
+        },
+        {
+          "id": "s5-torch",
+          "check": "Torch test",
+          "how": "Black probe in a jumper socket on a minus rail, red on the D0 row; torch propped on a book",
+          "pass": "D0 still above {{design.checks.d0-cliff.min}} V (CLIFF)",
+          "fail": "Use a longer shroud piece; re-calibrate.",
+          "limitRef": "d0-cliff",
+          "afterStep": 12
+        }
+      ],
+      "view": {
+        "position": [
+          235,
+          35,
+          245
+        ],
+        "target": [
+          0,
+          48,
+          -25
+        ]
+      },
+      "partsAdded": [
+        "cliff-fl",
+        "cliff-fr",
+        "cliff-r",
+        "r-pu-fl",
+        "r-pu-fr",
+        "c-cl-fl",
+        "c-cl-fr",
+        "r-pu-r",
+        "c-cl-r"
+      ],
+      "wiresAdded": [
+        "w-brain-3v3p",
+        "w-cliff-fl-vcc",
+        "w-cliff-fl-gnd",
+        "w-cliff-fl-d0",
+        "w-brain-gpio39",
+        "w-cliff-fr-vcc",
+        "w-cliff-fr-gnd",
+        "w-cliff-fr-d0",
+        "w-brain-gpio40",
+        "w-cliff-r-vcc",
+        "w-cliff-r-gnd",
+        "w-cliff-r-d0",
+        "w-brain-gpio41",
+        "w-r-pu-fl-1",
+        "w-r-pu-fl-2",
+        "w-r-pu-fr-1",
+        "w-r-pu-fr-2",
+        "w-r-pu-r-1",
+        "w-r-pu-r-2",
+        "w-c-cl-fl-1",
+        "w-c-cl-fl-2",
+        "w-c-cl-fr-1",
+        "w-c-cl-fr-2",
+        "w-c-cl-r-1",
+        "w-c-cl-r-2",
+        "w-r3v3-link"
+      ]
+    },
+    {
+      "n": 6,
+      "id": "face-buzzer",
+      "title": "Face, beeper and bumper",
+      "goal": "Pip blinks, beeps, sees what is in front of it and feels a bump on its nose.",
+      "timeMin": 120,
+      "tools": [
+        "soldering-kit",
+        "side-cutters",
+        "wire-strippers",
+        "safety-glasses",
+        "screwdriver-small",
+        "meter",
+        "steel-ruler",
+        "phone"
+      ],
+      "steps": [
+        "Mount the OLED on the head UPSIDE DOWN (header at the bottom), pins through the slot. From behind, its pins read VCC GND SCL SDA, left to right: push the four jumper sockets on before you stick it down.",
+        "Mount the ToF below it: foam tape on its back, plus about {{design.build.tofTiltExtraMm}} mm of extra tape under its BOTTOM edge only (1 layer if your measured layer is {{design.build.tofTiltLayerSwitchMm}} mm or more, 2 layers if thinner): the beam tilts up.",
+        "Cut the piezo beeper off its paper tape and trim its legs to about {{design.build.piezoLegMm}} mm. Either leg in the BUZZ row, the other in the row linked to the minus rail (see the map). Fit that link.",
+        "Jumpers: OLED and ToF power and SDA/SCL rows; brain GPIO {{design.i2c.sdaGpio}} to SDA, {{design.i2c.sclGpio}} to SCL, {{design.pinMap[signal=BUZZER].gpio}} to the BUZZ row.",
+        "Bumper leads: two of your male-male jumpers with one pin cut off (about {{design.build.bumpLeadMm}} mm). Strip {{design.build.stripMm}} mm of each cut end and solder one to a leg on each side of your second 6x6 button (meter it: joined only when pressed). Heat-shrink both joints.",
+        "Foam-tape the button low on the head front, plunger forward, leads through the small slot. Plug the leads into the two button rows on the map.",
+        "Fit the two bumper guide standoffs through the head. Screw the flap on; turn each screw in until the button clicks, then back it out half a turn.",
+        "Switch ON: Pip blinks and gives one short beep. With nothing in front of Pip, read the distance on the page (STOP box).",
+        "Hold a book {{design.build.tofFarTestMm}}, {{design.safety.obstacle.slowMm}} and {{design.safety.obstacle.stopMm}} mm in front: below {{design.safety.obstacle.stopMm}} mm the page says STOP.",
+        "Unplug the ToF SDA jumper: 2 short beeps and the sad (fault) face. Refit it."
+      ],
+      "stop": [
+        {
+          "id": "s6-i2c",
+          "check": "Bus scan",
+          "how": "Page device list",
+          "pass": "OLED 0x3C and ToF 0x29",
+          "fail": "Count the beeps: 2 = ToF, 3 = OLED. Check that device's 4 jumpers.",
+          "limitRef": null,
+          "afterStep": 8
+        },
+        {
+          "id": "s6-clear",
+          "check": "Beam clears the desk",
+          "how": "Pip on the desk or floor, nothing in front for a metre",
+          "pass": "Page distance over {{design.checks.tof-clear.min}} mm (or no target)",
+          "fail": "The beam sees the desk: put the extra tape under the BOTTOM edge (or add a layer there), then check again.",
+          "limitRef": "tof-clear",
+          "afterStep": 8
+        },
+        {
+          "id": "s6-tof",
+          "check": "Distance",
+          "how": "Book at {{design.safety.obstacle.slowMm}} mm",
+          "pass": "{{design.checks.tof-150.min}} to {{design.checks.tof-150.max}} mm",
+          "fail": "Check the tilt (extra tape under the bottom edge) and the slot.",
+          "limitRef": "tof-150",
+          "afterStep": 9
+        },
+        {
+          "id": "s6-bump",
+          "check": "Bumper",
+          "how": "Press the flap at 5 points: centre, both ends, top, bottom",
+          "pass": "{{design.checks.bump-press.min}} of {{design.checks.bump-press.max}} presses show PAT (the bumper and the pat button share one input); released, it clears",
+          "fail": "Never clears: back the screws out a little. Some missed: turn them in a little.",
+          "limitRef": "bump-press",
+          "afterStep": 8
+        }
+      ],
+      "view": {
+        "position": [
+          120,
+          120,
+          320
+        ],
+        "target": [
+          0,
+          65,
+          40
+        ]
+      },
+      "partsAdded": [
+        "bumper",
+        "tof",
+        "oled",
+        "bump-btn",
+        "bump-guide-l",
+        "bump-guide-r",
+        "buzzer"
+      ],
+      "wiresAdded": [
+        "w-oled-vcc",
+        "w-oled-gnd",
+        "w-oled-sda",
+        "w-oled-scl",
+        "w-tof-vcc",
+        "w-tof-gnd",
+        "w-tof-sda",
+        "w-tof-scl",
+        "w-brain-gpio4",
+        "w-brain-gpio5",
+        "w-buzzer-1",
+        "w-buzzer-2",
+        "w-buz-gnd",
+        "w-brain-gpio2",
+        "w-bump-sig",
+        "w-bump-gnd"
+      ]
+    },
+    {
+      "n": 7,
+      "id": "explore",
+      "title": "Explore mode",
+      "goal": "Pip wanders on its own and turns away from edges, objects and bumps.",
+      "timeMin": 85,
+      "tools": [
+        "steel-ruler",
+        "phone"
+      ],
+      "steps": [
+        "On the floor, mark {{design.build.testLineM}} m with masking tape. Move the ARM wire to plus (ARMED). Tap SERVICE, hold HOLD: explore speed along the tape and time it with your phone stopwatch.",
+        "Type the seconds and tap Save speeds (speed calibration). Repeat with HOLD: top speed.",
+        "Place books as walls: Pip slows, stops and turns away.",
+        "Know Pip's limits: its nose sees things taller than about {{design.safety.obstacle.seesTallerThanMm}} mm in the middle {{design.safety.obstacle.seesMiddleWidthMm}} mm; the bumper catches things from {{design.safety.obstacle.bumper.bottomMm}} mm up across {{design.safety.obstacle.bumper.widthMm}} mm.",
+        "Lower or off-centre things (a pen, a cable, a phone lying flat) it may touch or push: keep them off its desk. With the camera add-on, keep low overhangs away too.",
+        "Lay a small box (matchbox size) in its path: the bumper stops it and it backs off.",
+        "Put Pip on a large hardback book on the floor: watch 10 edge turn-aways. Head-on, it often backs up twice: that is normal.",
+        "Each turn-away: stop, back up at most {{design.safety.escape.reverseMaxMm}} mm, turn up to {{design.safety.escape.turnMaxDeg}} deg.",
+        "When Pip spins, its rear plugs swing round up to {{design.safety.spinSweep.plugRadiusMm}} mm from the axle: keep that space clear.",
+        "ARM wire back to SAFE when you finish. Pip's first desk run comes in Stage 9, after the safety checklist."
+      ],
+      "stop": [
+        {
+          "id": "s7-speed",
+          "check": "Speeds",
+          "how": "{{design.build.testLineM}} m timed with the HOLD buttons",
+          "pass": "Explore speed {{design.checks.explore-time.min}} to {{design.checks.explore-time.max}} s; top speed {{design.checks.manual-time.min}} to {{design.checks.manual-time.max}} s",
+          "fail": "Type the seconds again, Save speeds and time it again.",
+          "limitRef": "explore-time",
+          "afterStep": 2
+        },
+        {
+          "id": "s7-edges",
+          "check": "Edge turn-aways",
+          "how": "10 tries on the book",
+          "pass": "10 of 10, no wheel over the edge",
+          "fail": "STOP. Back to Stage 5 checks.",
+          "limitRef": null,
+          "afterStep": 7
+        },
+        {
+          "id": "s7-objects",
+          "check": "Obstacles",
+          "how": "10 approaches to a book wall, 5 to the small box",
+          "pass": "Stops before touching the wall 10 of 10; backs off the box 5 of 5",
+          "fail": "Check the ToF tilt and the bumper screws.",
+          "limitRef": null,
+          "afterStep": 6
+        }
+      ],
+      "view": {
+        "position": [
+          304,
+          248,
+          -164
+        ],
+        "target": [
+          0,
+          40,
+          -25
+        ]
+      },
+      "partsAdded": [],
+      "wiresAdded": []
+    },
+    {
+      "n": 8,
+      "id": "camera-phone",
+      "title": "Camera add-on and phone control",
+      "goal": "Drive Pip from your phone; with the camera add-on, watch its video too.",
+      "timeMin": 80,
+      "tools": [
+        "phone",
+        "steel-ruler",
+        "home-pc"
+      ],
+      "steps": [
+        "No camera add-on? Skip to step 7: the page says \"no camera\" and Pip works the same.",
+        "Plug the ESP32-CAM onto its MB board (all 16 pins fully in): the USB socket is at the end away from the camera. Arduino IDE 2: board AI Thinker ESP32-CAM.",
+        "In the pip-cam-planc folder make secrets.h with the same Pip password (firmware backup page, \"Make secrets.h\").",
+        "Plug the camera lead into the MB board and your PC. Upload pip-cam-planc (Erase All Flash ON the first time). Unplug.",
+        "Stick {{design.build.camTapeLayers}} layers of foam tape on the back of the MB board. Press the stack on the face on Pip's left of the eyes (your right as you face Pip), camera end up, outer edge in line with the head edge, bottom edge {{design.build.camBottomAbovePlateMm}} mm above the base plate. If it touches the OLED, slide it out to the head edge.",
+        "Run the lead down to the notch in the head's left edge, through it, up over the lid front and along the lid's left edge to bank port 2. Tape the spare length flat on the lid.",
+        "Switch ON. Open the drive page: the video appears above the drive pad.",
+        "On the floor, ARM wire to plus. Drive forward, turn, then try reverse: Pip backs up only along the line it just drove (at most {{design.safety.reverseRetrace.maxMm}} mm), and not at all just after a turn (STOP box).",
+        "Turn Slow on (explore speed). Drive forward and lock the phone screen; measure how far Pip went.",
+        "Do it again, but turn the phone's Wi-Fi off instead of locking the screen.",
+        "Try to join and drive from a second phone or tablet. ARM wire back to SAFE when you finish."
+      ],
+      "stop": [
+        {
+          "id": "s8-video",
+          "check": "Video (camera add-on)",
+          "how": "Page frame counter",
+          "pass": "At least {{design.checks.video-fps.min}} fps",
+          "fail": "Check the lead is in bank port 2 and the page lists the camera; use the flip switch if the picture is upside down; move closer.",
+          "limitRef": "video-fps",
+          "afterStep": 7
+        },
+        {
+          "id": "s8-reverse",
+          "check": "Reverse only retraces",
+          "how": "On the floor: turn on the spot, then hold reverse; then drive forward about a hand's width and hold reverse",
+          "pass": "{{design.checks.reverse-after-turn.max}} mm of back-up just after the turn; after the short forward run Pip backs up no further than it drove",
+          "fail": "STOP. Do not drive on the desk. Upload the Rev C pip-body again; still wrong: keep Pip off the desk until it passes.",
+          "limitRef": "reverse-after-turn",
+          "afterStep": 8
+        },
+        {
+          "id": "s8-hidden",
+          "check": "Hidden page stops Pip",
+          "how": "Ruler from where you locked the screen",
+          "pass": "At most {{design.checks.stop-on-hidden.max}} mm travel",
+          "fail": "STOP. Do not drive on the desk. Upload the Rev C pip-body again and repeat the test on the floor; Pip stays off the desk until it passes.",
+          "limitRef": "stop-on-hidden",
+          "afterStep": 9
+        },
+        {
+          "id": "s8-wifi",
+          "check": "Wi-Fi off stops Pip",
+          "how": "Ruler from where you turned Wi-Fi off",
+          "pass": "At most {{design.checks.stop-on-hidden.max}} mm travel",
+          "fail": "STOP. Do not drive on the desk. Upload the Rev C pip-body again and repeat the test on the floor; Pip stays off the desk until it passes.",
+          "limitRef": "stop-on-hidden",
+          "afterStep": 10
+        },
+        {
+          "id": "s8-one",
+          "check": "One driver",
+          "how": "Second device",
+          "pass": "{{design.checks.second-driver.max}} drive commands from it (it cannot join, or joins view-only)",
+          "fail": "STOP. Do not drive with two phones on. Upload the Rev C pip-body again and repeat the test; until it passes, keep one phone only on Pip's Wi-Fi.",
+          "limitRef": "second-driver",
+          "afterStep": 11
+        }
+      ],
+      "view": {
+        "position": [
+          -330,
+          270,
+          -45
+        ],
+        "target": [
+          -10,
+          60,
+          -38
+        ]
+      },
+      "partsAdded": [
+        "cam-mb",
+        "cam-board",
+        "cam-lead"
+      ],
+      "wiresAdded": [
+        "w-cam-usb"
+      ]
+    },
+    {
+      "n": 9,
+      "id": "final-checks",
+      "title": "Final checks",
+      "goal": "Pip passes every safety test, then has its first run on the desk.",
+      "timeMin": 70,
+      "tools": [
+        "steel-ruler",
+        "phone",
+        "meter"
+      ],
+      "steps": [
+        "Balance: lift Pip about {{design.build.liftTestMm}} mm by pinching both wheel hubs: it must hang caster-end down. With a kitchen scale: weigh Pip, then stand the caster on the scale with both wheels on books at the scale's height (STOP box).",
+        "Bundle the jumpers with masking tape; nothing hangs low except sensors and caster.",
+        "On the floor, ARM wire to plus: drive at top speed and press STOP: Pip stops and the caster stays down.",
+        "Run the safety checklist on the backup page: lifted, each edge, wheel directions, reverse after a turn, obstacle, bumper, page hidden, Wi-Fi off, pat button, LINK, ARM.",
+        "Charge the bank fully. Run explore 30 minutes on the floor and read the rail.",
+        "First desk run (only after the checklist passes): 5 minutes on your desk with your hand near. Press the pat button to stop. ARM wire back to SAFE when you finish."
+      ],
+      "stop": [
+        {
+          "id": "s9-balance",
+          "check": "Balance",
+          "how": "Pinch test (and the kitchen scale if you have one)",
+          "pass": "Hangs caster-end down; on the scale the caster end carries at least {{design.checks.balance-caster-share.min}} x Pip's weight",
+          "fail": "Shorter bank: slide it out (leads unplugged, one rear stop off) and fill the gap at the FRONT with offcut strips (the front spacer) so it sits against the rear stops. Still nose-heavy: keep Pip off the desk and check the bank and head parts against the build steps, then repeat the test.",
+          "limitRef": "balance-caster-share",
+          "afterStep": 1
+        },
+        {
+          "id": "s9-rail",
+          "check": "Battery health",
+          "how": "Page after 30 min",
+          "pass": "At least {{design.checks.runtime-rail.min}} V",
+          "fail": "Charge or replace the bank.",
+          "limitRef": "runtime-rail",
+          "afterStep": 5
+        },
+        {
+          "id": "s9-checklist",
+          "check": "Safety checklist",
+          "how": "Every line",
+          "pass": "{{design.checks.final-checklist.min}} of {{design.checks.final-checklist.max}} lines pass",
+          "fail": "STOP. No desk use until every line passes; if one will not, go back to the stage that line names and redo its checks.",
+          "limitRef": "final-checklist",
+          "afterStep": 4
+        }
+      ],
+      "view": {
+        "position": [
+          240,
+          186,
+          250
+        ],
+        "target": [
+          0,
+          50,
+          -30
+        ]
+      },
+      "partsAdded": [],
+      "wiresAdded": []
+    }
+  ]
+}

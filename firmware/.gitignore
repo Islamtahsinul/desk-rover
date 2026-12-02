@@ -1,0 +1,8 @@
+# Pip firmware: never commit the Wi-Fi password.
+secrets.h
+**/secrets.h
+# build output from arduino-cli / Arduino IDE
+build/
+*.bin
+*.elf
+*.map

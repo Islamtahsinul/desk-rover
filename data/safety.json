@@ -1,0 +1,1006 @@
+{
+  "schema": "pip-safety/1",
+  "meta": {
+    "name": "Pip",
+    "rev": "C",
+    "runDate": "2026-11-29",
+    "revDate": "2026-11-30",
+    "revNote": "Rev C: the DevKitC-1 (not included in the price) is the brain and runs no camera (the camera add-on is a separate ESP32-CAM that only streams video). Fault 'camera' removed; 'pwm-clash' now guards the motor timer against the beeper timer; the I2C stop item follows design.safety.stopOn ('I2C fault (OLED or ToF)'). Rev C safety fixes: r03b and r21b added; every stop coasts (fixLog ELEC-01 to ELEC-03).",
+    "fixLog": [
+      {
+        "id": "ELEC-02",
+        "date": "2026-11-30",
+        "change": "New rule r03b-edge-front-backing (condition edge-front-backing, action edge-brake) above r04: a front edge that appears while Pip is backing (manual reverse, or an edge, bump or stall escape reverse) stops Pip with a full brake and the sad face for the whole episode, until it is lifted or both front sensors read floor for floorSettleMs; no escape reverse and no turn in that episode. New param edgeNewMs; the sensor that started an edge escape is not a new edge while that escape brakes and backs away. Terminal actions now say whether they reverse (field reverses). New invariant I24 and the edge scenario sweep I25 in scripts/test-safety.mjs."
+      },
+      {
+        "id": "ELEC-01",
+        "date": "2026-11-30",
+        "by": "Firmware follow-up of the Rev C safety fixes",
+        "change": "Every stop coasts and drive is fast decay (design.safety.lockedState, brakeMode, decay): lock, hold, edge-brake, edge-escape and the edge fast path write IN1 = IN2 = LOW; soft stops ramp the drive down to 0 over softBrakeMs, then coast. No state drives both inputs. Action texts, params softBrakeMs / brakeHoldMs bases, I4 and I24 wording updated; new invariant I26 (test-safety mirrors writeChannel and softStopOut; check-firmware A17 pins the C)."
+      },
+      {
+        "id": "ELEC-03",
+        "date": "2026-11-30",
+        "by": "Firmware follow-up of the Rev C safety fixes",
+        "change": "New numbers retraceMaxMm / retraceBudgetFactor (design.safety.reverseRetrace), condition retrace-empty, modifier action no-retrace and rule r21b-retrace-empty (manual only): a straight reverse needs budget for one more ramp step and its ramp down; in manual this also limits the edge, bump and stall escape reverses. New invariant I27 and new I25 sweeps (from rest, after a turn, after straight runs of several lengths, 0-89 deg)."
+      }
+    ],
+    "generatedBy": "maintained by hand (decision table); numbers are references into data/design.json",
+    "designBasis": "docs/Design-Basis.md Rev C, section 6 (safety logic)",
+    "consumers": [
+      "scripts/gen-safety.mjs -> firmware/common/pip_safety_table.h (+ copies in the sketch folders)",
+      "scripts/test-safety.mjs (invariants, run by scripts/check-firmware.mjs)"
+    ]
+  },
+  "about": "The pip-body safety task runs every rule below, top to bottom, on every 200 Hz tick. The first TERMINAL rule whose condition is true decides the motors for that tick and ends the scan. If no terminal rule is true, every true MODIFIER rule limits the motion the driver (phone) or explore asked for. Phone commands never bypass this table. Numbers are resolved from data/design.json by scripts/gen-safety.mjs; params are firmware numbers that the design does not hold, each with its basis.",
+  "numbers": {
+    "loopHz": "design.safety.loopHz",
+    "loopCore": "design.safety.loopCore",
+    "watchdogMs": "design.safety.watchdogMs",
+    "watchdogPanic": "design.safety.watchdogPanic",
+    "commandTimeoutMs": "design.safety.commandTimeoutMs",
+    "rampMs": "design.safety.rampMs",
+    "capManualMps": "design.safety.speedCapsMps.manual",
+    "capExploreMps": "design.safety.speedCapsMps.explore",
+    "capReverseMps": "design.safety.speedCapsMps.reverse",
+    "dutyCap": "design.safety.dutyCap",
+    "dutyPerMps": "design.safety.dutyPerMpsEstimate",
+    "edgeClearSamples": "design.safety.edge.clearSamples",
+    "tofSlowMm": "design.safety.obstacle.slowMm",
+    "tofStopMm": "design.safety.obstacle.stopMm",
+    "tofStaleMs": "design.safety.obstacle.staleMs",
+    "tofMissingMs": "design.safety.obstacle.missingMs",
+    "railDividerRatio": "design.safety.rail.dividerRatio",
+    "railFilterMs": "design.safety.rail.filterMs",
+    "railHalfV": "design.safety.rail.halveSpeedBelowV",
+    "railStopV": "design.safety.rail.stopBelowV",
+    "railBootMinV": "design.safety.rail.bootMinV",
+    "railBootMaxV": "design.safety.rail.bootMaxV",
+    "buttonBelowNodeV": "design.safety.rail.buttonBelowNodeV",
+    "buttonSamples": "design.safety.rail.buttonSamples",
+    "escapeReverseMm": "design.safety.escape.reverseMaxMm",
+    "escapeReverseMps": "design.safety.escape.reverseMps",
+    "escapeTurnMaxDeg": "design.safety.escape.turnMaxDeg",
+    "escapeTries": "design.safety.escape.tries",
+    "exploreCruiseMps": "design.firmware.explore.cruiseMps",
+    "wanderEveryMinS": "design.firmware.explore.wanderTurnEveryS[0]",
+    "wanderEveryMaxS": "design.firmware.explore.wanderTurnEveryS[1]",
+    "maxStraightS": "design.firmware.explore.maxStraightS",
+    "wanderTurnMinDeg": "design.firmware.explore.wanderTurnDeg[0]",
+    "wanderTurnMaxDeg": "design.firmware.explore.wanderTurnDeg[1]",
+    "obstacleTurnMinDeg": "design.firmware.explore.obstacleTurnDeg[0]",
+    "obstacleTurnMaxDeg": "design.firmware.explore.obstacleTurnDeg[1]",
+    "turnSpinMps": "design.firmware.explore.turnSpinMps",
+    "trackHalfMm": "design.geometry.trackHalfMm",
+    "driveHz": "design.firmware.protocol.driveHz",
+    "telemetryHz": "design.firmware.protocol.telemetryHz",
+    "faceFps": "design.firmware.face.frameRateFps",
+    "faceRotate180": "design.firmware.face.rotate180",
+    "retraceMaxMm": "design.safety.reverseRetrace.maxMm",
+    "retraceBudgetFactor": "design.safety.reverseRetrace.budgetFactor"
+  },
+  "params": {
+    "floorSettleMs": {
+      "value": 1000,
+      "unit": "ms",
+      "basis": "design.safety.motorsOffUntil[1] text 'all three edges read floor for 1000 ms'",
+      "mustAppearIn": "design.safety.motorsOffUntil[1]",
+      "token": "1000 ms"
+    },
+    "softBrakeMs": {
+      "value": 100,
+      "unit": "ms",
+      "basis": "design.safety.brakeMode text 'soft stop = drive duty ramped down to 0 over 100 ms, then coast' (the name is kept from Rev B: it is no longer a brake)",
+      "mustAppearIn": "design.safety.brakeMode",
+      "token": "100 ms"
+    },
+    "brakeHoldMs": {
+      "value": 150,
+      "unit": "ms",
+      "basis": "Coast hold before an edge escape reverse (the name is kept from Rev B: Pip coasts, it does not brake). Coasting from 0.2 m/s at the design stop case (design.safety.edge.stopFrom0p2Mps, 0.15 g Estimate) takes about 136 ms, so Pip is still, or nearly still, after 150 ms. If it still rolls forward when the reverse starts, the reverse drive (ramped from 0) only slows it further: it never pushes Pip toward the edge."
+    },
+    "edgeTurnMinDeg": {
+      "value": 90,
+      "unit": "deg",
+      "basis": "Lower bound of the random edge turn-away; the upper bound is design.safety.escape.turnMaxDeg. 90 deg points the nose along a straight edge."
+    },
+    "edgeEpisodeMs": {
+      "value": 2000,
+      "unit": "ms",
+      "basis": "An edge seen within 2 s of the last escape (or during its turn) counts as the same head-on edge, so its escape tries add up to design.safety.escape.tries; then the face turns sad and Pip stops."
+    },
+    "edgeNewMs": {
+      "value": 150,
+      "unit": "ms",
+      "basis": "Rule r03b: a front sensor counts a NEW edge only after it has read floor for 150 ms (12 mm at the 0.08 m/s reverse cap, 6 mm at half speed), so a TCRT5000 that flickers while its spot crosses a lip (a few mm) is the same edge. The sensor that started an edge escape is ignored while that escape brakes and backs away (its own lip), so the designed head-on escape reverse still runs at any angle. A sensor that has been on the desk and then sees an edge while Pip is backing always counts."
+    },
+    "stallMinMps": {
+      "value": 0.05,
+      "unit": "m/s",
+      "basis": "design.safety.stall.rule 'Driving forward >= 0.05 m/s'",
+      "mustAppearIn": "design.safety.stall.rule",
+      "token": "0.05 m/s"
+    },
+    "stallMaxRangeMm": {
+      "value": 1200,
+      "unit": "mm",
+      "basis": "design.safety.stall.rule 'any valid ToF reading up to 1200 mm'",
+      "mustAppearIn": "design.safety.stall.rule",
+      "token": "1200 mm"
+    },
+    "stallMinChangeMm": {
+      "value": 5,
+      "unit": "mm",
+      "basis": "design.safety.stall.rule 'max(5 mm, 2 % of range)'",
+      "mustAppearIn": "design.safety.stall.rule",
+      "token": "5 mm"
+    },
+    "stallMinChangePct": {
+      "value": 2,
+      "unit": "%",
+      "basis": "design.safety.stall.rule 'max(5 mm, 2 % of range)'",
+      "mustAppearIn": "design.safety.stall.rule",
+      "token": "2 %"
+    },
+    "stallWindowMs": {
+      "value": 1500,
+      "unit": "ms",
+      "basis": "design.safety.stall.rule 'in 1.5 s'",
+      "mustAppearIn": "design.safety.stall.rule",
+      "token": "1.5 s"
+    },
+    "tofNoTargetMm": {
+      "value": 8000,
+      "unit": "mm",
+      "basis": "Sensor fact: the VL53L0X reports 8190/8191 mm when no target is in range. Any reading below this counts as an obstacle distance (conservative), only a range-valid reading feeds the stall rule."
+    },
+    "tofPollMs": {
+      "value": 10,
+      "unit": "ms",
+      "basis": "ToF task poll period (non-blocking data-ready check, one short I2C read under the bus lock). The sensor delivers about 30 samples/s in back-to-back mode, so a sample is never more than about 43 ms old: inside design.safety.obstacle.staleMs."
+    },
+    "tofRetryMs": {
+      "value": 1000,
+      "unit": "ms",
+      "basis": "Re-initialise a missing ToF once a second (Stage 6 unplug/refit test)."
+    },
+    "railHysteresisV": {
+      "value": 0.1,
+      "unit": "V",
+      "basis": "Recover from half speed or rail stop only 0.1 V above the threshold (2 x the post-calibration error limit design.checks.rail-cal-error.max)."
+    },
+    "railRecoverMs": {
+      "value": 1000,
+      "unit": "ms",
+      "basis": "The filtered rail must stay above threshold + hysteresis for 1 s before the limit lifts."
+    },
+    "railCalMin": {
+      "value": 0.9,
+      "unit": "factor",
+      "basis": "Accepted rail-calibration factor window: 5 % divider resistors give about 2.5 % ratio error plus ADC error; +/-10 % catches a mistyped meter reading."
+    },
+    "railCalMax": {
+      "value": 1.1,
+      "unit": "factor",
+      "basis": "See railCalMin."
+    },
+    "speedCalKMin": {
+      "value": 1,
+      "unit": "duty per m/s",
+      "basis": "Accepted speed-calibration slope window around design.safety.dutyPerMpsEstimate (2.92): a 200 RPM N20 on a 43 mm wheel cannot be 3x faster or slower than the estimate."
+    },
+    "speedCalKMax": {
+      "value": 8,
+      "unit": "duty per m/s",
+      "basis": "See speedCalKMin."
+    },
+    "speedCalOffsetMax": {
+      "value": 0.4,
+      "unit": "duty",
+      "basis": "Largest accepted zero-speed duty offset (gearbox friction) from the two-point calibration."
+    },
+    "speedCalMinS": {
+      "value": 2,
+      "unit": "s for 1 m",
+      "basis": "A 1 m run faster than 2 s (0.5 m/s) is a typo: above every speed cap."
+    },
+    "speedCalMaxS": {
+      "value": 30,
+      "unit": "s for 1 m",
+      "basis": "A 1 m run slower than 30 s (0.033 m/s) is a typo or a stall."
+    },
+    "minDriveMps": {
+      "value": 0.01,
+      "unit": "m/s",
+      "basis": "Wheel setpoints below this are treated as zero (brake), so a calibration offset never creeps the motors."
+    },
+    "driverTakeoverMs": {
+      "value": 1000,
+      "unit": "ms",
+      "basis": "A second socket may become the driver only after the current driver has sent nothing for 1 s (more than 3 x commandTimeoutMs), so a phone that reconnects can drive again; one driver at a time (design.firmware.protocol.rule)."
+    },
+    "sleepyAfterS": {
+      "value": 60,
+      "unit": "s",
+      "basis": "design.firmware.face.states[state=sleepy].after 'no command for 60 s'",
+      "mustAppearIn": "design.firmware.face.states[state=sleepy].after",
+      "token": "60 s"
+    },
+    "toneHz": {
+      "value": 4000,
+      "unit": "Hz",
+      "basis": "design.firmware.buzzer.drive 'LEDC square wave about 4 kHz'",
+      "mustAppearIn": "design.firmware.buzzer.drive",
+      "token": "4 kHz"
+    },
+    "beepShortMs": {
+      "value": 90,
+      "unit": "ms",
+      "basis": "Beep-code timing (not in the design): short = 90 ms."
+    },
+    "beepLongMs": {
+      "value": 450,
+      "unit": "ms",
+      "basis": "Beep-code timing: long = 450 ms (5 x short, easy to tell apart by ear)."
+    },
+    "beepGapMs": {
+      "value": 150,
+      "unit": "ms",
+      "basis": "Beep-code timing: silence between beeps."
+    },
+    "beepFastMs": {
+      "value": 50,
+      "unit": "ms",
+      "basis": "Beep-code timing: 'fast triple' = 3 beeps of 50 ms with 50 ms gaps."
+    },
+    "faultRepeatS": {
+      "value": 30,
+      "unit": "s",
+      "basis": "A fault beep code repeats every 30 s while the fault is active (once at onset, then a reminder)."
+    },
+    "logPeriodMs": {
+      "value": 1000,
+      "unit": "ms",
+      "basis": "Serial status line period (low-priority task; the safety task never prints)."
+    }
+  },
+  "conditions": [
+    {
+      "id": "fault-latched",
+      "c": "COND_FAULT_LATCHED",
+      "means": "A latched fault: the boot PWM check found a motor channel off the motor frequency (design.firmware.ledc.motors.freqHz) or sharing the beeper's timer (firmware/core mismatch). Cleared only by a reset."
+    },
+    {
+      "id": "boot-pending",
+      "c": "COND_BOOT_PENDING",
+      "means": "The boot self-test has not passed yet (I2C devices, rail window, buttons released, PWM plan)."
+    },
+    {
+      "id": "lifted",
+      "c": "COND_LIFTED",
+      "means": "All three edge sensors read CLIFF (Pip is lifted, or the sensor rail is dead)."
+    },
+    {
+      "id": "edge-front-backing",
+      "c": "COND_EDGE_FRONT_BACKING",
+      "means": "Not lifted, and inside an episode that began when a front sensor (front-left or front-right) saw a new edge while Pip was backing: its last move was backward (a stop keeps it; a forward move or a turn on the spot clears it), or an edge, bump or stall escape reverse was running. The edge is then beside or behind Pip, so any reverse goes toward it. New = that sensor had read floor for edgeNewMs, and it is not a sensor that started the edge escape now braking or backing away (that is the lip of the same edge). The episode lasts until both front sensors have read floor for floorSettleMs, or Pip is lifted, so a sensor that flickers to floor at the lip cannot let a reverse through."
+    },
+    {
+      "id": "edge-front",
+      "c": "COND_EDGE_FRONT",
+      "means": "Front-left or front-right reads CLIFF (not all three), Pip is not already braking or backing away from that edge, and it is not STUCK (escape tries used up)."
+    },
+    {
+      "id": "edge-rear-backing",
+      "c": "COND_EDGE_REAR_BACKING",
+      "means": "The rear sensor reads CLIFF while Pip is reversing (or an escape reverse is running)."
+    },
+    {
+      "id": "floor-unsettled",
+      "c": "COND_FLOOR_UNSETTLED",
+      "means": "Since boot or the last LIFTED, all three sensors have not read floor together for floorSettleMs."
+    },
+    {
+      "id": "rail-stop",
+      "c": "COND_RAIL_STOP",
+      "means": "Filtered rail below railStopV (until it recovers above railStopV + railHysteresisV for railRecoverMs)."
+    },
+    {
+      "id": "tof-missing",
+      "c": "COND_TOF_MISSING",
+      "means": "No ToF sample for tofMissingMs (sensor or bus gone)."
+    },
+    {
+      "id": "i2c-fault",
+      "c": "COND_I2C_FAULT",
+      "means": "The OLED stopped answering (shared bus trouble)."
+    },
+    {
+      "id": "button-bump",
+      "c": "COND_BUTTON_BUMP",
+      "means": "A NEW press of the pat/bump node while a forward command is active and no manoeuvre runs."
+    },
+    {
+      "id": "button-pat",
+      "c": "COND_BUTTON_PAT",
+      "means": "A NEW press at any other time (stopped, turning, reversing, or during a manoeuvre)."
+    },
+    {
+      "id": "button-held-idle",
+      "c": "COND_BUTTON_HELD_IDLE",
+      "means": "The button node is held and no manoeuvre runs: no new motion may start."
+    },
+    {
+      "id": "link-lost",
+      "c": "COND_LINK_LOST",
+      "means": "The driving WebSocket closed, or its phone left the access point."
+    },
+    {
+      "id": "cmd-stale",
+      "c": "COND_CMD_STALE",
+      "means": "No new drive sequence number for commandTimeoutMs (also what a hidden page or a phone with Wi-Fi off causes)."
+    },
+    {
+      "id": "cmd-stop",
+      "c": "COND_CMD_STOP",
+      "means": "The driver asked for mode stop (idle, STOP button, or the page reported itself hidden)."
+    },
+    {
+      "id": "not-rearmed",
+      "c": "COND_NOT_REARMED",
+      "means": "After any stop, manual waits for a neutral command (l = r = 0) and explore waits for a fresh explore start."
+    },
+    {
+      "id": "stall",
+      "c": "COND_STALL",
+      "means": "Stall detector fired: driving forward >= stallMinMps and a valid ToF reading up to stallMaxRangeMm changed by less than max(stallMinChangeMm, stallMinChangePct % of range) in stallWindowMs."
+    },
+    {
+      "id": "obstacle-stop-explore",
+      "c": "COND_OBSTACLE_STOP_EXPLORE",
+      "means": "Explore cruising and the ToF sees something nearer than tofStopMm (no manoeuvre running)."
+    },
+    {
+      "id": "obstacle-stop",
+      "c": "COND_OBSTACLE_STOP",
+      "means": "The ToF sees something nearer than tofStopMm."
+    },
+    {
+      "id": "tof-stale",
+      "c": "COND_TOF_STALE",
+      "means": "The newest ToF sample is older than tofStaleMs."
+    },
+    {
+      "id": "edge-rear",
+      "c": "COND_EDGE_REAR",
+      "means": "The rear sensor reads CLIFF (not all three)."
+    },
+    {
+      "id": "retrace-empty",
+      "c": "COND_RETRACE_EMPTY",
+      "means": "Manual mode, and the manual reverse budget (design.safety.reverseRetrace) cannot cover one more reverse ramp step and the ramp down to 0 from it. The budget is retraceBudgetFactor x the straight forward travel since the last turn (from the ramped, calibrated wheel speeds and the tick time), at most retraceMaxMm; reversing spends it; a turn or curve (wheels at different speeds), a lift, a boot or an explore start sets it to 0."
+    },
+    {
+      "id": "obstacle-slow",
+      "c": "COND_OBSTACLE_SLOW",
+      "means": "The ToF sees something nearer than tofSlowMm."
+    },
+    {
+      "id": "rail-half",
+      "c": "COND_RAIL_HALF",
+      "means": "Filtered rail below railHalfV (with the same hysteresis)."
+    },
+    {
+      "id": "always",
+      "c": "COND_ALWAYS",
+      "means": "Always true: the speed caps, duty cap and ramp apply to every tick."
+    }
+  ],
+  "actions": [
+    {
+      "id": "lock",
+      "c": "ACT_LOCK",
+      "kind": "terminal",
+      "motors": "coast now: IN1 = IN2 = LOW on both channels (the locked state; the same level a loose motor-input jumper or a reset gives, so a lost input cannot drive a wheel)",
+      "endsExplore": true,
+      "needsRearm": true,
+      "reverses": false
+    },
+    {
+      "id": "edge-escape",
+      "c": "ACT_EDGE_ESCAPE",
+      "kind": "terminal",
+      "motors": "coast now (no ramp, IN1 = IN2 = LOW); hold brakeHoldMs while Pip coasts to a stop; then reverse straight up to escapeReverseMm at escapeReverseMps only if the rear reads floor (in manual only as far as the reverse budget allows, rule r21b); explore then turns away from the triggered side by edgeTurnMinDeg..escapeTurnMaxDeg (all sensors watching) and carries on; manual holds until a neutral command. A new front edge during the turn restarts the escape; after escapeTries the face turns sad and Pip stops. A front edge that appears while Pip is backing is rule r03b (edge-brake), never this escape.",
+      "endsExplore": false,
+      "needsRearm": false,
+      "reverses": true
+    },
+    {
+      "id": "edge-brake",
+      "c": "ACT_EDGE_BRAKE",
+      "kind": "terminal",
+      "motors": "coast now (no ramp, IN1 = IN2 = LOW; the id is kept from Rev B) for a rear edge while reversing, or a front edge that appeared while Pip was backing; Pip stops, with no reverse and no turn: an edge behind or beside Pip means a tight spot, so the human decides (explore ends; manual waits for a neutral pad; r03b holds the stop until Pip is lifted or both front sensors read floor).",
+      "endsExplore": true,
+      "needsRearm": true,
+      "reverses": false
+    },
+    {
+      "id": "soft-stop",
+      "c": "ACT_SOFT_STOP",
+      "kind": "terminal",
+      "motors": "soft stop: the drive the wheels had ramps down to 0 over softBrakeMs (fast decay, so the off part is coast), then the locked state (coast)",
+      "endsExplore": true,
+      "needsRearm": true,
+      "reverses": false
+    },
+    {
+      "id": "bump",
+      "c": "ACT_BUMP",
+      "kind": "terminal",
+      "motors": "soft stop over softBrakeMs, reverse straight up to escapeReverseMm (rear watching; in manual only as far as the reverse budget allows), explore turns obstacleTurnMinDeg..obstacleTurnMaxDeg; then Pip stops (explore ends): the pat button and the bumper are the same input, so any press stops Pip. A new front edge during the reverse is rule r03b (coast, stop).",
+      "endsExplore": true,
+      "needsRearm": true,
+      "reverses": true
+    },
+    {
+      "id": "stall-escape",
+      "c": "ACT_STALL_ESCAPE",
+      "kind": "terminal",
+      "motors": "soft stop, worried face, reverse straight up to escapeReverseMm (rear watching; in manual only as far as the reverse budget allows); explore turns obstacleTurnMinDeg..obstacleTurnMaxDeg and carries on; manual holds until neutral. A new front edge during the reverse is rule r03b (coast, stop).",
+      "endsExplore": false,
+      "needsRearm": false,
+      "reverses": true
+    },
+    {
+      "id": "obstacle-turn",
+      "c": "ACT_OBSTACLE_TURN",
+      "kind": "terminal",
+      "motors": "soft stop, then spin obstacleTurnMinDeg..obstacleTurnMaxDeg in a random direction at turnSpinMps, then carry on exploring",
+      "endsExplore": false,
+      "needsRearm": false,
+      "reverses": false
+    },
+    {
+      "id": "hold",
+      "c": "ACT_HOLD",
+      "kind": "terminal",
+      "motors": "stay in (or go to) the locked state (coast); nothing new starts",
+      "endsExplore": false,
+      "needsRearm": false,
+      "reverses": false
+    },
+    {
+      "id": "no-forward",
+      "c": "ACT_NO_FORWARD",
+      "kind": "modifier",
+      "motors": "remove any forward component: turning on the spot and reversing stay allowed"
+    },
+    {
+      "id": "no-reverse",
+      "c": "ACT_NO_REVERSE",
+      "kind": "modifier",
+      "motors": "each wheel >= 0: no reverse and no spin while the rear reads CLIFF; forward only. With no-forward at the same time: no motion at all (found by scripts/test-safety.mjs, invariant I6)."
+    },
+    {
+      "id": "no-retrace",
+      "c": "ACT_NO_RETRACE",
+      "kind": "modifier",
+      "motors": "a straight reverse (mean wheel target below 0) becomes 0 on both wheels, and a running escape reverse ends at once: manual reverse only backs Pip along the straight path it has just driven forward. Turning on the spot and driving forward stay allowed. The page says \"drive forward first\"."
+    },
+    {
+      "id": "slow-zone",
+      "c": "ACT_SLOW_ZONE",
+      "kind": "modifier",
+      "motors": "forward cap falls linearly from the mode cap at tofSlowMm to capReverseMps at tofStopMm"
+    },
+    {
+      "id": "half-speed",
+      "c": "ACT_HALF_SPEED",
+      "kind": "modifier",
+      "motors": "every cap x 0.5"
+    },
+    {
+      "id": "caps",
+      "c": "ACT_CAPS",
+      "kind": "modifier",
+      "motors": "manual capManualMps (Slow: capExploreMps; Nudge: capReverseMps), explore capExploreMps; reverse straight only and <= capReverseMps; counter-rotating wheel <= turnSpinMps; drive duty <= dutyCap; every change ramped so 0 to capManualMps takes rampMs; fast decay (one input PWM, the other LOW)"
+    }
+  ],
+  "rules": [
+    {
+      "id": "r01-fault-latched",
+      "when": "fault-latched",
+      "do": "lock",
+      "modes": [
+        "idle",
+        "manual",
+        "explore"
+      ],
+      "face": "fault",
+      "why": "A latched fault means the brain cannot trust its bus or its PWM; stay braked until reset."
+    },
+    {
+      "id": "r02-boot",
+      "when": "boot-pending",
+      "do": "lock",
+      "modes": [
+        "idle",
+        "manual",
+        "explore"
+      ],
+      "face": "fault",
+      "why": "Motors off until the boot self-test has passed (design.safety.motorsOffUntil[0])."
+    },
+    {
+      "id": "r03-lifted",
+      "when": "lifted",
+      "do": "lock",
+      "modes": [
+        "idle",
+        "manual",
+        "explore"
+      ],
+      "face": "lifted",
+      "why": "All three edges CLIFF = lifted (design.safety.edge.allCliff)."
+    },
+    {
+      "id": "r03b-edge-front-backing",
+      "when": "edge-front-backing",
+      "do": "edge-brake",
+      "modes": [
+        "idle",
+        "manual",
+        "explore"
+      ],
+      "face": "fault",
+      "why": "A front edge that appears while Pip is backing is beside or behind it, so the r04 escape reverse would back further over it. Coast at once and the sad face, no reverse and no turn for the whole episode, until Pip is lifted or both front sensors have seen the desk for floorSettleMs; then a fresh command."
+    },
+    {
+      "id": "r04-edge-front",
+      "when": "edge-front",
+      "do": "edge-escape",
+      "modes": [
+        "idle",
+        "manual",
+        "explore"
+      ],
+      "face": "edge",
+      "why": "Any front edge = full brake at once, then back off (design.safety.escape)."
+    },
+    {
+      "id": "r05-edge-rear-backing",
+      "when": "edge-rear-backing",
+      "do": "edge-brake",
+      "modes": [
+        "idle",
+        "manual",
+        "explore"
+      ],
+      "face": "edge",
+      "why": "The rear sensor guards reversing."
+    },
+    {
+      "id": "r06-floor-unsettled",
+      "when": "floor-unsettled",
+      "do": "lock",
+      "modes": [
+        "idle",
+        "manual",
+        "explore"
+      ],
+      "face": "lifted",
+      "why": "Motors off until all three edges read floor for 1000 ms (design.safety.motorsOffUntil[1])."
+    },
+    {
+      "id": "r07-rail-stop",
+      "when": "rail-stop",
+      "do": "soft-stop",
+      "modes": [
+        "idle",
+        "manual",
+        "explore"
+      ],
+      "face": "fault",
+      "why": "Rail below 4.3 V: the brain regulator is near drop-out (design.safety.rail)."
+    },
+    {
+      "id": "r08-tof-missing",
+      "when": "tof-missing",
+      "do": "soft-stop",
+      "modes": [
+        "idle",
+        "manual",
+        "explore"
+      ],
+      "face": "fault",
+      "why": "ToF missing = full stop + fault face (design.safety.obstacle.note)."
+    },
+    {
+      "id": "r09-i2c-fault",
+      "when": "i2c-fault",
+      "do": "soft-stop",
+      "modes": [
+        "idle",
+        "manual",
+        "explore"
+      ],
+      "face": "fault",
+      "why": "I2C fault: the OLED stopped answering (design.safety.stopOn 'I2C fault (OLED or ToF)'; a silent ToF is rule r08)."
+    },
+    {
+      "id": "r10-bump",
+      "when": "button-bump",
+      "do": "bump",
+      "modes": [
+        "manual",
+        "explore"
+      ],
+      "face": "bump",
+      "why": "Press while driving forward = bump (design.firmware.bumper.action)."
+    },
+    {
+      "id": "r11-pat",
+      "when": "button-pat",
+      "do": "soft-stop",
+      "modes": [
+        "idle",
+        "manual",
+        "explore"
+      ],
+      "face": "pat",
+      "why": "Pat button pressed = stop (design.safety.stopOn); happy squint and a chirp."
+    },
+    {
+      "id": "r12-button-held",
+      "when": "button-held-idle",
+      "do": "hold",
+      "modes": [
+        "idle",
+        "manual",
+        "explore"
+      ],
+      "face": "pat",
+      "why": "Nothing starts while the button node is held."
+    },
+    {
+      "id": "r13-link-lost",
+      "when": "link-lost",
+      "do": "soft-stop",
+      "modes": [
+        "manual",
+        "explore"
+      ],
+      "face": "idle",
+      "why": "WebSocket disconnect (design.safety.stopOn)."
+    },
+    {
+      "id": "r14-cmd-stale",
+      "when": "cmd-stale",
+      "do": "soft-stop",
+      "modes": [
+        "manual",
+        "explore"
+      ],
+      "face": "idle",
+      "why": "No new drive sequence number for 300 ms; a hidden page stops sending (design.safety.stopOn)."
+    },
+    {
+      "id": "r15-cmd-stop",
+      "when": "cmd-stop",
+      "do": "soft-stop",
+      "modes": [
+        "idle"
+      ],
+      "face": "idle",
+      "why": "Idle / STOP from the phone."
+    },
+    {
+      "id": "r16-not-rearmed",
+      "when": "not-rearmed",
+      "do": "hold",
+      "modes": [
+        "manual",
+        "explore"
+      ],
+      "face": "idle",
+      "why": "A fresh drive command or explore start is needed after any stop (design.safety.motorsOffUntil[2])."
+    },
+    {
+      "id": "r17-stall",
+      "when": "stall",
+      "do": "stall-escape",
+      "modes": [
+        "manual",
+        "explore"
+      ],
+      "face": "edge",
+      "why": "design.safety.stall."
+    },
+    {
+      "id": "r18-obstacle-explore",
+      "when": "obstacle-stop-explore",
+      "do": "obstacle-turn",
+      "modes": [
+        "explore"
+      ],
+      "face": "driving",
+      "why": "Explore: stop before the object and turn away (design.firmware.explore.obstacleTurnDeg)."
+    },
+    {
+      "id": "r19-obstacle-manual",
+      "when": "obstacle-stop",
+      "do": "no-forward",
+      "modes": [
+        "manual",
+        "explore"
+      ],
+      "face": "driving",
+      "why": "Stop before obstacles: no forward motion nearer than 90 mm."
+    },
+    {
+      "id": "r20-tof-stale",
+      "when": "tof-stale",
+      "do": "no-forward",
+      "modes": [
+        "manual",
+        "explore"
+      ],
+      "face": "driving",
+      "why": "Stale ToF = no forward motion (design.safety.stopOn)."
+    },
+    {
+      "id": "r21-edge-rear",
+      "when": "edge-rear",
+      "do": "no-reverse",
+      "modes": [
+        "manual",
+        "explore"
+      ],
+      "face": "edge",
+      "why": "No reversing over a rear edge."
+    },
+    {
+      "id": "r21b-retrace-empty",
+      "when": "retrace-empty",
+      "do": "no-retrace",
+      "modes": [
+        "manual"
+      ],
+      "face": "driving",
+      "why": "Reversing 63-77 deg from the normal of an edge behind Pip, a wheel reaches the edge before any edge sensor sees it (pure geometry). Retracing the straight path just driven forward keeps both wheels and the caster on ground they stood on moments ago, whatever the heading. Explore escapes keep the rear-sensor rule (design.safety.escape.note)."
+    },
+    {
+      "id": "r22-slow-zone",
+      "when": "obstacle-slow",
+      "do": "slow-zone",
+      "modes": [
+        "manual",
+        "explore"
+      ],
+      "face": "driving",
+      "why": "Slow below 150 mm (design.safety.obstacle.slowMm)."
+    },
+    {
+      "id": "r23-rail-half",
+      "when": "rail-half",
+      "do": "half-speed",
+      "modes": [
+        "manual",
+        "explore"
+      ],
+      "face": "driving",
+      "why": "Below 4.5 V halve speed (design.safety.rail.halveSpeedBelowV)."
+    },
+    {
+      "id": "r24-caps",
+      "when": "always",
+      "do": "caps",
+      "modes": [
+        "idle",
+        "manual",
+        "explore"
+      ],
+      "face": "driving",
+      "why": "Speed caps, duty cap and ramp (design.safety.speedCapsMps, dutyCap, rampMs)."
+    }
+  ],
+  "system": {
+    "watchdog": "Task watchdog on the safety task: design.safety.watchdogMs with panic reset (esp_task_wdt_reconfigure, idle tasks not watched). A reset drops IN1-IN4 to LOW through the 10k pull-downs (coast), then rule r02 keeps the motors locked (coast) until the self-test passes.",
+    "brownout": "The brownout detector stays ON (CONFIG_ESP_BROWNOUT_DET must be 1; the sketch has an #error otherwise). No code writes the brownout register.",
+    "edgeInterrupts": "One-shot rising-edge interrupt per edge pin: it wakes the safety task at once and disarms itself; the next tick reads the pin and re-arms it (design.safety.edge.interrupt).",
+    "faultsStayInSafetyTask": "Every stop decision is made in the safety task (core design.safety.loopCore). The web, face and ToF tasks only post data."
+  },
+  "stopOnCoverage": [
+    {
+      "item": "any edge = cliff (stop)",
+      "rules": [
+        "r03b-edge-front-backing",
+        "r04-edge-front",
+        "r05-edge-rear-backing",
+        "r21-edge-rear"
+      ]
+    },
+    {
+      "item": "all edges = cliff (lifted)",
+      "rules": [
+        "r03-lifted",
+        "r06-floor-unsettled"
+      ]
+    },
+    {
+      "item": "no new drive sequence number for 300 ms",
+      "rules": [
+        "r14-cmd-stale"
+      ]
+    },
+    {
+      "item": "WebSocket disconnect",
+      "rules": [
+        "r13-link-lost"
+      ]
+    },
+    {
+      "item": "phone page hidden (Page Visibility API)",
+      "rules": [
+        "r15-cmd-stop",
+        "r14-cmd-stale"
+      ]
+    },
+    {
+      "item": "pat button pressed",
+      "rules": [
+        "r11-pat",
+        "r12-button-held"
+      ]
+    },
+    {
+      "item": "bumper pressed (bump: back off and turn in explore)",
+      "rules": [
+        "r10-bump"
+      ]
+    },
+    {
+      "item": "stall (see safety.stall)",
+      "rules": [
+        "r17-stall"
+      ]
+    },
+    {
+      "item": "ToF stale/missing (forward motion / everything)",
+      "rules": [
+        "r20-tof-stale",
+        "r08-tof-missing"
+      ]
+    },
+    {
+      "item": "rail < 4.3 V",
+      "rules": [
+        "r07-rail-stop"
+      ]
+    },
+    {
+      "item": "I2C fault (OLED or ToF)",
+      "rules": [
+        "r09-i2c-fault",
+        "r08-tof-missing"
+      ]
+    },
+    {
+      "item": "watchdog reset",
+      "rules": [
+        "r02-boot"
+      ],
+      "system": "watchdog"
+    }
+  ],
+  "motorsOffUntilCoverage": [
+    {
+      "item": "boot self-test passed",
+      "rules": [
+        "r02-boot"
+      ]
+    },
+    {
+      "item": "all three edges read floor for 1000 ms",
+      "rules": [
+        "r06-floor-unsettled"
+      ]
+    },
+    {
+      "item": "a fresh drive command or explore start (new sequence number)",
+      "rules": [
+        "r16-not-rearmed",
+        "r14-cmd-stale"
+      ]
+    }
+  ],
+  "faults": [
+    {
+      "id": "tof-missing",
+      "bit": 0,
+      "c": "FAULT_TOF",
+      "beep": "2 short",
+      "latched": false,
+      "text": "ToF (0x29) missing"
+    },
+    {
+      "id": "oled-missing",
+      "bit": 1,
+      "c": "FAULT_OLED",
+      "beep": "3 short",
+      "latched": false,
+      "text": "OLED (0x3C) missing"
+    },
+    {
+      "id": "pwm-clash",
+      "bit": 2,
+      "c": "FAULT_PWM_CLASH",
+      "beep": null,
+      "latched": true,
+      "text": "motor PWM not on a timer of its own at the motor frequency (firmware/core mismatch: use the esp32 core in docs/IDE-Settings.md)",
+      "beepNote": "design.safety.beepCodes has no code for this (Rev B used '4 short' for camera faults): the sad face shows 'pwm-clash', the page lists it and the serial monitor prints it; the boot beep never sounds."
+    },
+    {
+      "id": "rail-window",
+      "bit": 3,
+      "c": "FAULT_RAIL_WINDOW",
+      "beep": "1 long 1 short",
+      "latched": false,
+      "text": "rail outside 4.6-5.4 V"
+    },
+    {
+      "id": "rail-low",
+      "bit": 4,
+      "c": "FAULT_RAIL_LOW",
+      "beep": "1 long 1 short",
+      "latched": false,
+      "text": "rail below 4.3 V"
+    },
+    {
+      "id": "edge-at-boot",
+      "bit": 5,
+      "c": "FAULT_EDGE_BOOT",
+      "beep": "1 long 2 short",
+      "latched": false,
+      "text": "edge sensor reads cliff at boot (motors stay locked until the floor is seen)"
+    },
+    {
+      "id": "button-at-boot",
+      "bit": 6,
+      "c": "FAULT_BUTTON_BOOT",
+      "beep": "1 long 3 short",
+      "latched": false,
+      "text": "button or bumper held at boot"
+    },
+    {
+      "id": "stuck",
+      "bit": 7,
+      "c": "FAULT_STUCK",
+      "beep": null,
+      "latched": false,
+      "text": "edge escape failed 3 times: stopped (sad face)"
+    }
+  ],
+  "beepCodeSource": "design.safety.beepCodes",
+  "invariants": [
+    "I1 every design.safety.stopOn item is covered by at least one rule (stopOnCoverage)",
+    "I2 every design.safety.motorsOffUntil item is covered (motorsOffUntilCoverage)",
+    "I3 any front edge reading CLIFF -> no forward wheel motion on that tick, whatever the phone or explore asks",
+    "I4 all three edges CLIFF -> lock (coast: IN1 = IN2 = LOW), in every mode",
+    "I5 a stale, missing or stopped command -> no motion in manual and explore",
+    "I6 ToF missing -> stop; ToF stale or obstacle nearer than stopMm -> no forward motion",
+    "I7 rail below stopV -> stop; below halfV -> every wheel speed <= half its cap",
+    "I8 explore never exceeds capExploreMps; manual never exceeds capManualMps; reverse is straight and <= capReverseMps",
+    "I9 the ramp needs >= rampMs to go from 0 to capManualMps and reversing passes through zero",
+    "I10 drive duty never exceeds dutyCap",
+    "I11 boot-pending or a latched fault -> lock",
+    "I12 the rule order puts every terminal stop above every modifier",
+    "I13 commandTimeoutMs <= 500 and watchdogMs <= 300 with panic; loopHz >= 200",
+    "I14 every design.safety.beepCodes code parses to a beep pattern and every fault beep exists in the design list",
+    "I15 the generated header equals what gen-safety.mjs builds from this file and design.json",
+    "I24 a front edge reached while backing (episode edge-front-backing) -> a stop (coast) on that tick and never an action that reverses (edge-escape, bump, stall-escape), in every mode",
+    "I25 edge scenario sweep (a tick-by-tick model of this table on a two-wheel rover with the design sensor heads): a held manual reverse toward an edge at 0-89 deg never reverses after a front edge appears, and travels no further than its braking distance; a head-on edge still gets the escape reverse; explore on a desk never drops a wheel; with r03b removed the sweep must fail (the test has teeth)",
+    "I26 motor outputs (mirror of body_motors.h writeChannel and body_safety.h softStopOut): no output ever drives both inputs of a channel; every stop, lock, edge and reset state is IN1 = IN2 = LOW (coast); a lost input (read LOW) gives coast or the commanded drive, never more and never the other way; a soft stop never drives harder than at its start, keeps its direction and is coast after softBrakeMs; no action text promises a brake",
+    "I27 manual reverse only retraces the straight path just driven forward (design.safety.reverseRetrace): with the budget empty no reverse target in manual; in the I25 model, from rest or just after a turn on the spot a held reverse moves less than 1 mm, after a straight forward run it travels at most budgetFactor x that run (and at most maxMm), at every heading 0-89 deg to an edge behind, with no fall; without rule r21b the same model drops a wheel (the test has teeth)"
+  ]
+}

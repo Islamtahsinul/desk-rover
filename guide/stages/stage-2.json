@@ -1,0 +1,29 @@
+{
+  "n": 2,
+  "id": "motors-wheels",
+  "about": "Authored extras for the Stage 2 page. Numbers only through {{placeholders}}. STOP boxes sit where steps.json puts them (stop[].afterStep); stopAfter here is only a fallback. Notes sit before or after the first step whose text contains beforeText / afterText (or a step number: before / after).",
+  "uses": [
+    "line:power-lead:the spare cores",
+    "line:m3-kit:screws and spacers",
+    "line:foam-tape"
+  ],
+  "stopAfter": {},
+  "notes": [
+    {
+      "beforeText": "Solder a 100 nF capacitor across each motor",
+      "kind": "tip",
+      "title": "Motor tabs",
+      "text": "Tin the wire end and the tab first; then one short touch joins them. The tabs are delicate: do not bend them back and forth."
+    },
+    {
+      "afterText": "Twist each pair",
+      "kind": "tip",
+      "title": "Why twist?",
+      "text": "A twisted pair keeps motor noise away from the sensor wires. About one twist per finger width is plenty."
+    }
+  ],
+  "figure": {
+    "kind": "render",
+    "caption": "Seen from below: the motors in their brackets, the wheels and the caster."
+  }
+}

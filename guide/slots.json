@@ -1,0 +1,341 @@
+{
+  "schema": "pip-guide-slots/1",
+  "meta": {
+    "name": "Pip",
+    "rev": "C",
+    "runDate": "2026-11-29",
+    "revDate": "2026-11-30",
+    "generatedBy": "guide/build-guide.mjs"
+  },
+  "howTo": [
+    "For each slot render a PNG at the size given (px = 200 dpi), save it as \"file\", then run node guide/build-guide.mjs and print Build-Guide.html to Build-Guide.pdf.",
+    "Stage figures: open Rover-3D.html, then window.__deskRover.setStep(step); setView(\"stage\"); await settle(); screenshot() (the steps.json view). Hero: setStep(last stage); setView(\"home\").",
+    "PDF: A4, preferCSSPageSize true, printBackground true, margins 0, scale 1 (the two template pages must print at 1:1)."
+  ],
+  "pdf": {
+    "format": "A4",
+    "preferCSSPageSize": true,
+    "printBackground": true,
+    "marginMm": 0,
+    "scale": 1,
+    "pages": 35,
+    "templatePages": [
+      34,
+      35
+    ]
+  },
+  "fitCheck": "After load (screen media), evaluate this in the page; it must return []: (() => { const px = 96 / 25.4; return [...document.querySelectorAll(\"section.page\")].filter((s) => s.getBoundingClientRect().height > 297 * px + 1).map((s) => s.id); })()",
+  "slots": [
+    {
+      "id": "hero",
+      "pageId": "overview",
+      "file": "guide/figures/hero.png",
+      "status": "filled",
+      "needsRender": false,
+      "widthMm": 104,
+      "heightMm": 82,
+      "px": [
+        819,
+        646
+      ],
+      "step": 9,
+      "view": {
+        "preset": "home",
+        "step": 9
+      },
+      "caption": "Pip finished, with the camera add-on: the 3D model (sizes are Estimates).",
+      "note": "Hero render of the finished Pip (camera add-on fitted). Until it exists the page shows a front view drawn from design.json.",
+      "page": 1
+    },
+    {
+      "id": "stage-0",
+      "pageId": "stage-0",
+      "file": "guide/figures/stage-0.png",
+      "status": "drawn",
+      "needsRender": false,
+      "widthMm": 40,
+      "heightMm": 38.97,
+      "px": [
+        315,
+        307
+      ],
+      "step": 0,
+      "view": {
+        "position": [
+          340,
+          240,
+          340
+        ],
+        "target": [
+          0,
+          50,
+          -40
+        ]
+      },
+      "caption": "Your bank must fit this box. Measure it before you order.",
+      "note": "Stage 0 has no 3D parts yet: the page draws the bank size limits from design.checks (no render needed).",
+      "page": 6
+    },
+    {
+      "id": "stage-1",
+      "pageId": "stage-1",
+      "file": "guide/figures/stage-1.png",
+      "status": "filled",
+      "needsRender": false,
+      "widthMm": 76,
+      "heightMm": 66,
+      "px": [
+        598,
+        520
+      ],
+      "step": 1,
+      "view": {
+        "position": [
+          230,
+          200,
+          190
+        ],
+        "target": [
+          0,
+          45,
+          -35
+        ]
+      },
+      "caption": "The plywood body with the bank in its drawer.",
+      "note": "Rover-3D at step 1, the steps.json view",
+      "page": 8
+    },
+    {
+      "id": "stage-2",
+      "pageId": "stage-2",
+      "file": "guide/figures/stage-2.png",
+      "status": "filled",
+      "needsRender": false,
+      "widthMm": 76,
+      "heightMm": 66,
+      "px": [
+        598,
+        520
+      ],
+      "step": 2,
+      "view": {
+        "position": [
+          -250,
+          -150,
+          220
+        ],
+        "target": [
+          0,
+          42,
+          -25
+        ]
+      },
+      "caption": "Seen from below: the motors in their brackets, the wheels and the caster.",
+      "note": "Rover-3D at step 2, the steps.json view",
+      "page": 9
+    },
+    {
+      "id": "stage-3",
+      "pageId": "stage-3",
+      "file": "guide/figures/stage-3.png",
+      "status": "filled",
+      "needsRender": false,
+      "widthMm": 40,
+      "heightMm": 41.44,
+      "px": [
+        315,
+        326
+      ],
+      "step": 3,
+      "view": {
+        "position": [
+          -260,
+          260,
+          120
+        ],
+        "target": [
+          -10,
+          60,
+          -40
+        ]
+      },
+      "caption": "Power: lead, switch, star splices, breadboard and the brain on its pillar.",
+      "note": "Rover-3D at step 3, the steps.json view",
+      "page": 11
+    },
+    {
+      "id": "stage-4",
+      "pageId": "stage-4",
+      "file": "guide/figures/stage-4.png",
+      "status": "filled",
+      "needsRender": false,
+      "widthMm": 76,
+      "heightMm": 48.79,
+      "px": [
+        598,
+        384
+      ],
+      "step": 4,
+      "view": {
+        "position": [
+          200,
+          300,
+          140
+        ],
+        "target": [
+          0,
+          80,
+          -10
+        ]
+      },
+      "caption": "Motor and rail-monitor jumpers, the pat button and the red LINK.",
+      "note": "Rover-3D at step 4, the steps.json view",
+      "page": 13
+    },
+    {
+      "id": "stage-5",
+      "pageId": "stage-5",
+      "file": "guide/figures/stage-5.png",
+      "status": "filled",
+      "needsRender": false,
+      "widthMm": 44,
+      "heightMm": 40.97,
+      "px": [
+        346,
+        323
+      ],
+      "step": 5,
+      "view": {
+        "position": [
+          235,
+          35,
+          245
+        ],
+        "target": [
+          0,
+          48,
+          -25
+        ]
+      },
+      "caption": "Two front edge sensors outside the wheels, one at the rear.",
+      "note": "Rover-3D at step 5, the steps.json view",
+      "page": 15
+    },
+    {
+      "id": "stage-6",
+      "pageId": "stage-6",
+      "file": "guide/figures/stage-6.png",
+      "status": "filled",
+      "needsRender": false,
+      "widthMm": 76,
+      "heightMm": 56.79,
+      "px": [
+        598,
+        447
+      ],
+      "step": 6,
+      "view": {
+        "position": [
+          120,
+          120,
+          320
+        ],
+        "target": [
+          0,
+          65,
+          40
+        ]
+      },
+      "caption": "The face: OLED eyes, ToF nose and the bumper flap.",
+      "note": "Rover-3D at step 6, the steps.json view",
+      "page": 17
+    },
+    {
+      "id": "stage-7",
+      "pageId": "stage-7",
+      "file": "guide/figures/stage-7.png",
+      "status": "filled",
+      "needsRender": false,
+      "widthMm": 76,
+      "heightMm": 66,
+      "px": [
+        598,
+        520
+      ],
+      "step": 7,
+      "view": {
+        "position": [
+          304,
+          248,
+          -164
+        ],
+        "target": [
+          0,
+          40,
+          -25
+        ]
+      },
+      "caption": "Pip complete: explore runs on the floor first.",
+      "note": "Rover-3D at step 7, the steps.json view",
+      "page": 19
+    },
+    {
+      "id": "stage-8",
+      "pageId": "stage-8",
+      "file": "guide/figures/stage-8.png",
+      "status": "filled",
+      "needsRender": false,
+      "widthMm": 76,
+      "heightMm": 48.69,
+      "px": [
+        598,
+        383
+      ],
+      "step": 8,
+      "view": {
+        "position": [
+          -330,
+          270,
+          -45
+        ],
+        "target": [
+          -10,
+          60,
+          -38
+        ]
+      },
+      "caption": "The camera add-on on the face, its lead to the second bank output.",
+      "note": "Rover-3D at step 8, the steps.json view",
+      "page": 20
+    },
+    {
+      "id": "stage-9",
+      "pageId": "stage-9",
+      "file": "guide/figures/stage-9.png",
+      "status": "filled",
+      "needsRender": false,
+      "widthMm": 76,
+      "heightMm": 66,
+      "px": [
+        598,
+        520
+      ],
+      "step": 9,
+      "view": {
+        "position": [
+          240,
+          186,
+          250
+        ],
+        "target": [
+          0,
+          50,
+          -30
+        ]
+      },
+      "caption": "Ready for the desk.",
+      "note": "Rover-3D at step 9, the steps.json view",
+      "page": 22
+    }
+  ]
+}

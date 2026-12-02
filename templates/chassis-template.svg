@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297" font-family="'Segoe UI', Arial, Helvetica, sans-serif" data-generator="scripts/gen-template.mjs" data-page="1" data-pages="2" data-sheet="1" data-scale="1:1" data-plates="base lid">
+<title>Pip (DR-1) chassis template, page 1 of 2 (1:1, A4)</title>
+<desc>Pip (DR-1) desk rover. True-size cutting template for 3 mm poplar plywood (Kitronik laser ply, tkr-222). Print at 100% / Actual size. Plates: base, lid.</desc>
+<defs>
+  <pattern id="hatch" patternUnits="userSpaceOnUse" width="1.6" height="1.6" patternTransform="rotate(45)"><rect width="1.6" height="1.6" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="1.6" stroke="#9A9A9A" stroke-width="0.35"/></pattern>
+  <marker id="arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#FF6B35"/></marker>
+</defs>
+<rect x="0" y="0" width="210" height="297" fill="#FFFFFF"/>
+<g class="align-mark" data-align="tl" data-x-mm="6" data-y-mm="6"><circle cx="6" cy="6" r="1.3" fill="none" stroke="#1A1A1A" stroke-width="0.25"/><path d="M3.6 6 H8.4 M6 3.6 V8.4" stroke="#1A1A1A" stroke-width="0.25"/></g>
+<g class="align-mark" data-align="tr" data-x-mm="204" data-y-mm="6"><circle cx="204" cy="6" r="1.3" fill="none" stroke="#1A1A1A" stroke-width="0.25"/><path d="M201.6 6 H206.4 M204 3.6 V8.4" stroke="#1A1A1A" stroke-width="0.25"/></g>
+<g class="align-mark" data-align="bl" data-x-mm="6" data-y-mm="291"><circle cx="6" cy="291" r="1.3" fill="none" stroke="#1A1A1A" stroke-width="0.25"/><path d="M3.6 291 H8.4 M6 288.6 V293.4" stroke="#1A1A1A" stroke-width="0.25"/></g>
+<g class="align-mark" data-align="br" data-x-mm="204" data-y-mm="291"><circle cx="204" cy="291" r="1.3" fill="none" stroke="#1A1A1A" stroke-width="0.25"/><path d="M201.6 291 H206.4 M204 288.6 V293.4" stroke="#1A1A1A" stroke-width="0.25"/></g>
+<g class="plate" data-plate-id="base" data-part-id="base" data-rotate-deg="0" data-sheet="1" data-bbox-mm="10 12 132 176">
+<rect class="mark mark-under" data-mark-part="head" data-rel="through" x="34" y="16" width="84" height="3" fill="none" stroke="#6F6F6F" stroke-width="0.3" stroke-dasharray="0.6 0.8"/>
+<rect class="mark mark-on" data-mark-part="gusset-l" data-rel="on" x="42.5" y="19" width="3" height="14" fill="#DCEBFA" stroke="#2B6CB0" stroke-width="0.3" stroke-dasharray="2 1"/>
+<rect class="mark mark-on" data-mark-part="gusset-r" data-rel="on" x="106.5" y="19" width="3" height="14" fill="#DCEBFA" stroke="#2B6CB0" stroke-width="0.3" stroke-dasharray="2 1"/>
+<rect class="mark mark-on" data-mark-part="bed-l" data-rel="on" x="40.5" y="36.5" width="6.5" height="144" fill="#DCEBFA" stroke="#2B6CB0" stroke-width="0.3" stroke-dasharray="2 1"/>
+<rect class="mark mark-on" data-mark-part="bed-r" data-rel="on" x="105" y="36.5" width="6.5" height="144" fill="#DCEBFA" stroke="#2B6CB0" stroke-width="0.3" stroke-dasharray="2 1"/>
+<rect class="mark mark-on" data-mark-part="bank" data-rel="on" x="40" y="36" width="72" height="145" fill="none" stroke="#2B6CB0" stroke-width="0.25" stroke-dasharray="4 1.2 1 1.2"/>
+<rect class="mark mark-under" data-mark-part="wheel-l" data-rel="through" x="19" y="42.5" width="18" height="43" fill="none" stroke="#6F6F6F" stroke-width="0.3" stroke-dasharray="0.6 0.8"/>
+<rect class="mark mark-under" data-mark-part="bracket-l" data-rel="under" x="41" y="57" width="20" height="14" fill="none" stroke="#6F6F6F" stroke-width="0.3" stroke-dasharray="0.6 0.8"/>
+<rect class="mark mark-under" data-mark-part="wheel-r" data-rel="through" x="115" y="42.5" width="18" height="43" fill="none" stroke="#6F6F6F" stroke-width="0.3" stroke-dasharray="0.6 0.8"/>
+<rect class="mark mark-under" data-mark-part="bracket-r" data-rel="under" x="91" y="57" width="20" height="14" fill="none" stroke="#6F6F6F" stroke-width="0.3" stroke-dasharray="0.6 0.8"/>
+<rect class="mark mark-under" data-mark-part="caster" data-rel="under" x="64" y="131" width="24" height="16" fill="none" stroke="#6F6F6F" stroke-width="0.3" stroke-dasharray="0.6 0.8"/>
+<rect class="mark mark-under" data-mark-part="cliff-fl" data-rel="under" x="10" y="17" width="31" height="14" fill="none" stroke="#6F6F6F" stroke-width="0.3" stroke-dasharray="0.6 0.8"/>
+<rect class="mark mark-under" data-mark-part="cliff-fr" data-rel="under" x="111" y="17" width="31" height="14" fill="none" stroke="#6F6F6F" stroke-width="0.3" stroke-dasharray="0.6 0.8"/>
+<rect class="mark mark-under" data-mark-part="cliff-r" data-rel="under" x="72" y="167" width="31" height="14" fill="none" stroke="#6F6F6F" stroke-width="0.3" stroke-dasharray="0.6 0.8"/>
+<path class="cutout" data-cutout-id="tab-slot-l" d="M45.8 19.1 L56.2 19.1 L56.2 15.9 L45.8 15.9 Z" fill="url(#hatch)" stroke="#1A1A1A" stroke-width="0.35"/>
+<path class="cutout" data-cutout-id="tab-slot-r" d="M95.8 19.1 L106.2 19.1 L106.2 15.9 L95.8 15.9 Z" fill="url(#hatch)" stroke="#1A1A1A" stroke-width="0.35"/>
+<path class="cutout" data-cutout-id="wire-slot-fl" d="M32 28.5 L42 28.5 L42 23.5 L32 23.5 Z" fill="url(#hatch)" stroke="#1A1A1A" stroke-width="0.35"/>
+<path class="cutout" data-cutout-id="wire-slot-fr" d="M110 28.5 L120 28.5 L120 23.5 L110 23.5 Z" fill="url(#hatch)" stroke="#1A1A1A" stroke-width="0.35"/>
+<path class="cutout" data-cutout-id="wire-notch-r" d="M114 166.5 L121 166.5 L121 161.5 L114 161.5 Z" fill="url(#hatch)" stroke="#1A1A1A" stroke-width="0.35"/>
+<path class="cutout" data-cutout-id="window-bank" d="M54 124 L98 124 L98 79 L54 79 Z" fill="url(#hatch)" stroke="#1A1A1A" stroke-width="0.35"/>
+<path class="cut" d="M142 12 L10 12 L10 39 L39 39 L39 89 L31 89 L31 188 L121 188 L121 89 L113 89 L113 39 L142 39 Z" fill="none" stroke="#1A1A1A" stroke-width="0.5" stroke-linejoin="round"/>
+<g class="hole" data-hole-id="bracket-l-1" data-dia-mm="3.2"><circle cx="51" cy="54.5" r="1.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="0.35"/><path d="M48.6 54.5 H53.4 M51 52.1 V56.9" stroke="#1A1A1A" stroke-width="0.18"/></g>
+<g class="hole" data-hole-id="bracket-l-2" data-dia-mm="3.2"><circle cx="51" cy="73.5" r="1.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="0.35"/><path d="M48.6 73.5 H53.4 M51 71.1 V75.9" stroke="#1A1A1A" stroke-width="0.18"/></g>
+<g class="hole" data-hole-id="bracket-r-1" data-dia-mm="3.2"><circle cx="101" cy="54.5" r="1.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="0.35"/><path d="M98.6 54.5 H103.4 M101 52.1 V56.9" stroke="#1A1A1A" stroke-width="0.18"/></g>
+<g class="hole" data-hole-id="bracket-r-2" data-dia-mm="3.2"><circle cx="101" cy="73.5" r="1.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="0.35"/><path d="M98.6 73.5 H103.4 M101 71.1 V75.9" stroke="#1A1A1A" stroke-width="0.18"/></g>
+<g class="hole" data-hole-id="caster-1" data-dia-mm="3.2"><circle cx="68" cy="139" r="1.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="0.35"/><path d="M65.6 139 H70.4 M68 136.6 V141.4" stroke="#1A1A1A" stroke-width="0.18"/></g>
+<g class="hole" data-hole-id="caster-2" data-dia-mm="3.2"><circle cx="84" cy="139" r="1.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="0.35"/><path d="M81.6 139 H86.4 M84 136.6 V141.4" stroke="#1A1A1A" stroke-width="0.18"/></g>
+<g class="hole" data-hole-id="cliff-fl" data-dia-mm="3.2"><circle cx="25.5" cy="24" r="1.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="0.35"/><path d="M23.1 24 H27.9 M25.5 21.6 V26.4" stroke="#1A1A1A" stroke-width="0.18"/></g>
+<g class="hole" data-hole-id="cliff-fr" data-dia-mm="3.2"><circle cx="126.5" cy="24" r="1.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="0.35"/><path d="M124.1 24 H128.9 M126.5 21.6 V26.4" stroke="#1A1A1A" stroke-width="0.18"/></g>
+<g class="hole" data-hole-id="cliff-r" data-dia-mm="3.2"><circle cx="87.5" cy="174" r="1.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="0.35"/><path d="M85.1 174 H89.9 M87.5 171.6 V176.4" stroke="#1A1A1A" stroke-width="0.18"/></g>
+<g class="hole" data-hole-id="col-fl" data-dia-mm="3.2"><circle cx="36" cy="34.5" r="1.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="0.35"/><path d="M33.6 34.5 H38.4 M36 32.1 V36.9" stroke="#1A1A1A" stroke-width="0.18"/></g>
+<g class="hole" data-hole-id="col-fr" data-dia-mm="3.2"><circle cx="116" cy="34.5" r="1.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="0.35"/><path d="M113.6 34.5 H118.4 M116 32.1 V36.9" stroke="#1A1A1A" stroke-width="0.18"/></g>
+<g class="hole" data-hole-id="col-rl" data-dia-mm="3.2"><circle cx="36" cy="170" r="1.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="0.35"/><path d="M33.6 170 H38.4 M36 167.6 V172.4" stroke="#1A1A1A" stroke-width="0.18"/></g>
+<g class="hole" data-hole-id="col-rr" data-dia-mm="3.2"><circle cx="116" cy="170" r="1.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="0.35"/><path d="M113.6 170 H118.4 M116 167.6 V172.4" stroke="#1A1A1A" stroke-width="0.18"/></g>
+<g class="hole" data-hole-id="stop-l" data-dia-mm="3.2"><circle cx="43" cy="184" r="1.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="0.35"/><path d="M40.6 184 H45.4 M43 181.6 V186.4" stroke="#1A1A1A" stroke-width="0.18"/></g>
+<g class="hole" data-hole-id="stop-r" data-dia-mm="3.2"><circle cx="109" cy="184" r="1.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="0.35"/><path d="M106.6 184 H111.4 M109 181.6 V186.4" stroke="#1A1A1A" stroke-width="0.18"/></g>
+</g>
+<g class="plate" data-plate-id="lid" data-part-id="lid" data-rotate-deg="-90" data-sheet="1" data-bbox-mm="10 194 145 89">
+<rect class="mark mark-on" data-mark-part="pillar-foot" data-rel="on" x="109.5" y="230.5" width="40" height="16" fill="#DCEBFA" stroke="#2B6CB0" stroke-width="0.3" stroke-dasharray="2 1"/>
+<rect class="mark mark-on" data-mark-part="driver" data-rel="on" x="118" y="195.5" width="18" height="16" fill="none" stroke="#2B6CB0" stroke-width="0.3" stroke-dasharray="2 1"/>
+<rect class="mark mark-on" data-mark-part="cap-drv" data-rel="on" x="90" y="195.5" width="26" height="13" fill="none" stroke="#2B6CB0" stroke-width="0.3" stroke-dasharray="2 1"/>
+<rect class="mark mark-on" data-mark-part="cap-5v" data-rel="on" x="23" y="197" width="26" height="13" fill="none" stroke="#2B6CB0" stroke-width="0.3" stroke-dasharray="2 1"/>
+<rect class="mark mark-on" data-mark-part="switch" data-rel="on" x="22" y="270.5" width="12" height="6" fill="none" stroke="#2B6CB0" stroke-width="0.3" stroke-dasharray="2 1"/>
+<rect class="mark mark-on" data-mark-part="bb" data-rel="on" x="13" y="211.5" width="82" height="54" fill="none" stroke="#2B6CB0" stroke-width="0.3" stroke-dasharray="2 1"/>
+<path class="cutout" data-cutout-id="window-bb" d="M29 223.5 L29 253.5 L79 253.5 L79 223.5 Z" fill="url(#hatch)" stroke="#1A1A1A" stroke-width="0.35"/>
+<path class="cutout" data-cutout-id="pocket-pf" d="M138 235 L138 242 L145 242 L145 235 Z" fill="url(#hatch)" stroke="#1A1A1A" stroke-width="0.35"/>
+<path class="cutout" data-cutout-id="pocket-pr" d="M114 235 L114 242 L121 242 L121 235 Z" fill="url(#hatch)" stroke="#1A1A1A" stroke-width="0.35"/>
+<path class="cut" d="M155 283 L155 194 L10 194 L10 283 Z" fill="none" stroke="#1A1A1A" stroke-width="0.5" stroke-linejoin="round"/>
+<g class="hole" data-hole-id="col-fl" data-dia-mm="3.2"><circle cx="151.5" cy="198.5" r="1.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="0.35"/><path d="M149.1 198.5 H153.9 M151.5 196.1 V200.9" stroke="#1A1A1A" stroke-width="0.18"/></g>
+<g class="hole" data-hole-id="col-fr" data-dia-mm="3.2"><circle cx="151.5" cy="278.5" r="1.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="0.35"/><path d="M149.1 278.5 H153.9 M151.5 276.1 V280.9" stroke="#1A1A1A" stroke-width="0.18"/></g>
+<g class="hole" data-hole-id="col-rl" data-dia-mm="3.2"><circle cx="16" cy="198.5" r="1.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="0.35"/><path d="M13.6 198.5 H18.4 M16 196.1 V200.9" stroke="#1A1A1A" stroke-width="0.18"/></g>
+<g class="hole" data-hole-id="col-rr" data-dia-mm="3.2"><circle cx="16" cy="278.5" r="1.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="0.35"/><path d="M13.6 278.5 H18.4 M16 276.1 V280.9" stroke="#1A1A1A" stroke-width="0.18"/></g>
+</g>
+<text x="55.1" y="55.22" font-size="2" text-anchor="middle" class="hole-label" data-plate-id="base" data-hole-id="bracket-l-1" data-dia-mm="3.2">M3</text>
+<text x="55.1" y="74.22" font-size="2" text-anchor="middle" class="hole-label" data-plate-id="base" data-hole-id="bracket-l-2" data-dia-mm="3.2">M3</text>
+<text x="96.9" y="55.22" font-size="2" text-anchor="middle" class="hole-label" data-plate-id="base" data-hole-id="bracket-r-1" data-dia-mm="3.2">M3</text>
+<text x="96.9" y="74.22" font-size="2" text-anchor="middle" class="hole-label" data-plate-id="base" data-hole-id="bracket-r-2" data-dia-mm="3.2">M3</text>
+<text x="72.1" y="139.72" font-size="2" text-anchor="middle" class="hole-label" data-plate-id="base" data-hole-id="caster-1" data-dia-mm="3.2">M3</text>
+<text x="79.9" y="139.72" font-size="2" text-anchor="middle" class="hole-label" data-plate-id="base" data-hole-id="caster-2" data-dia-mm="3.2">M3</text>
+<text x="29.6" y="24.72" font-size="2" text-anchor="middle" class="hole-label" data-plate-id="base" data-hole-id="cliff-fl" data-dia-mm="3.2">M3</text>
+<text x="130.6" y="24.72" font-size="2" text-anchor="middle" class="hole-label" data-plate-id="base" data-hole-id="cliff-fr" data-dia-mm="3.2">M3</text>
+<text x="91.6" y="174.72" font-size="2" text-anchor="middle" class="hole-label" data-plate-id="base" data-hole-id="cliff-r" data-dia-mm="3.2">M3</text>
+<text x="40.1" y="35.22" font-size="2" text-anchor="middle" class="hole-label" data-plate-id="base" data-hole-id="col-fl" data-dia-mm="3.2">M3</text>
+<text x="120.1" y="35.22" font-size="2" text-anchor="middle" class="hole-label" data-plate-id="base" data-hole-id="col-fr" data-dia-mm="3.2">M3</text>
+<text x="36" y="166.97" font-size="2" text-anchor="middle" class="hole-label" data-plate-id="base" data-hole-id="col-rl" data-dia-mm="3.2">M3</text>
+<text x="116" y="174.47" font-size="2" text-anchor="middle" class="hole-label" data-plate-id="base" data-hole-id="col-rr" data-dia-mm="3.2">M3</text>
+<text x="47.1" y="184.72" font-size="2" text-anchor="middle" class="hole-label" data-plate-id="base" data-hole-id="stop-l" data-dia-mm="3.2">M3</text>
+<text x="113.1" y="184.72" font-size="2" text-anchor="middle" class="hole-label" data-plate-id="base" data-hole-id="stop-r" data-dia-mm="3.2">M3</text>
+<text x="66.2" y="21.4" font-size="2" text-anchor="middle" font-weight="700" class="cutout-label" data-cutout-id="tab-slot-l">SLOT 10.4 x 3.2</text><text x="66.2" y="23.7" font-size="1.8" text-anchor="middle" class="cutout-label">head tab</text>
+<path class="leader" d="M56.8 19.7 L56.2 19.1" stroke="#555555" stroke-width="0.15"/>
+<text x="85.8" y="21.4" font-size="2" text-anchor="middle" font-weight="700" class="cutout-label" data-cutout-id="tab-slot-r">SLOT 10.4 x 3.2</text><text x="85.8" y="23.7" font-size="1.8" text-anchor="middle" class="cutout-label">head tab</text>
+<path class="leader" d="M95.2 19.7 L95.8 19.1" stroke="#555555" stroke-width="0.15"/>
+<rect x="42.6" y="29.1" width="19.61" height="7.3" fill="#FFFFFF" opacity="0.92"/><text x="52.41" y="30.8" font-size="2" text-anchor="middle" font-weight="700" class="cutout-label" data-cutout-id="wire-slot-fl">SLOT 10 x 5</text><text x="52.41" y="33.1" font-size="1.8" text-anchor="middle" class="cutout-label">front-left sensor +</text><text x="52.41" y="35.4" font-size="1.8" text-anchor="middle" class="cutout-label">all 4 motor leads</text>
+<path class="leader" d="M42.6 29.1 L42 28.5" stroke="#555555" stroke-width="0.15"/>
+<rect x="90.78" y="29.1" width="18.62" height="7.3" fill="#FFFFFF" opacity="0.92"/><text x="100.09" y="30.8" font-size="2" text-anchor="middle" font-weight="700" class="cutout-label" data-cutout-id="wire-slot-fr">SLOT 10 x 5</text><text x="100.09" y="33.1" font-size="1.8" text-anchor="middle" class="cutout-label">front-right sensor</text><text x="100.09" y="35.4" font-size="1.8" text-anchor="middle" class="cutout-label">wires</text>
+<path class="leader" d="M109.4 29.1 L110 28.5" stroke="#555555" stroke-width="0.15"/>
+<text x="130.42" y="162.05" font-size="2" text-anchor="middle" font-weight="700" class="cutout-label" data-cutout-id="wire-notch-r">NOTCH 7 x 5</text><text x="130.42" y="164.35" font-size="1.8" text-anchor="middle" class="cutout-label">open notch in the</text><text x="130.42" y="166.65" font-size="1.8" text-anchor="middle" class="cutout-label">right edge</text>
+
+<rect x="67.19" y="97.85" width="17.63" height="7.3" fill="#FFFFFF" opacity="0.92"/><text x="76" y="99.55" font-size="2" text-anchor="middle" font-weight="700" class="cutout-label" data-cutout-id="window-bank">WINDOW 44 x 45</text><text x="76" y="101.85" font-size="1.8" text-anchor="middle" class="cutout-label">lightening window</text><text x="76" y="104.15" font-size="1.8" text-anchor="middle" class="cutout-label">under the bank</text>
+<text x="76" y="71.86" font-size="3.6" text-anchor="middle" font-weight="700" class="plate-title" data-plate-id="base">BASE PLATE</text>
+<text x="76" y="74.99" font-size="2.3" text-anchor="middle" class="plate-sub">cut 1 · 132 x 176 mm</text>
+<text x="76" y="77.7" font-size="2.3" text-anchor="middle" font-style="italic" class="plate-sub">top face up</text>
+<text x="76" y="14.36" font-size="1.8" text-anchor="middle" font-style="italic" fill="#6F6F6F" class="mark-label" data-mark-part="head">Head plate</text>
+<path class="leader" d="M76 15.2 L76 16" stroke="#555555" stroke-width="0.15"/>
+<text x="59.32" y="39.78" font-size="1.8" text-anchor="middle" font-style="italic" fill="#2B6CB0" class="mark-label" data-mark-part="gusset-l">Head gusset, left</text>
+<path class="leader" d="M50.5 38 L45.5 33" stroke="#555555" stroke-width="0.15"/>
+<text x="92.19" y="39.78" font-size="1.8" text-anchor="middle" font-style="italic" fill="#2B6CB0" class="mark-label" data-mark-part="gusset-r">Head gusset, right</text>
+<path class="leader" d="M101.5 38 L106.5 33" stroke="#555555" stroke-width="0.15"/>
+<text x="44.47" y="108.5" font-size="2" text-anchor="middle" font-style="italic" fill="#2B6CB0" transform="rotate(-90 44.47 108.5)" class="mark-label" data-mark-part="bed-l">Bed rail, left</text>
+<text x="108.97" y="108.5" font-size="2" text-anchor="middle" font-style="italic" fill="#2B6CB0" transform="rotate(-90 108.97 108.5)" class="mark-label" data-mark-part="bed-r">Bed rail, right</text>
+<text x="76" y="179.5" font-size="2" text-anchor="middle" font-style="italic" fill="#2B6CB0" class="mark-label" data-mark-part="bank">USB power bank</text>
+<text x="28" y="64.52" font-size="2" text-anchor="middle" font-style="italic" fill="#6F6F6F" class="mark-label" data-mark-part="wheel-l">Wheel, left</text>
+<text x="51" y="63.4" font-size="2" text-anchor="middle" font-style="italic" fill="#6F6F6F" class="mark-label" data-mark-part="bracket-l">under: Motor</text><text x="51" y="65.64" font-size="2" text-anchor="middle" font-style="italic" fill="#6F6F6F" class="mark-label" data-mark-part="bracket-l">bracket, left</text>
+<text x="124" y="64.52" font-size="2" text-anchor="middle" font-style="italic" fill="#6F6F6F" class="mark-label" data-mark-part="wheel-r">Wheel, right</text>
+<text x="101" y="63.4" font-size="2" text-anchor="middle" font-style="italic" fill="#6F6F6F" class="mark-label" data-mark-part="bracket-r">under: Motor</text><text x="101" y="65.64" font-size="2" text-anchor="middle" font-style="italic" fill="#6F6F6F" class="mark-label" data-mark-part="bracket-r">bracket, right</text>
+<text x="76" y="133.54" font-size="2" text-anchor="middle" font-style="italic" fill="#6F6F6F" class="mark-label" data-mark-part="caster">under: Ball caster</text>
+<text x="25.5" y="19.29" font-size="1.7" text-anchor="middle" font-style="italic" fill="#6F6F6F" class="mark-label" data-mark-part="cliff-fl">under: Edge sensor, front-left</text>
+<text x="126.5" y="19.29" font-size="1.7" text-anchor="middle" font-style="italic" fill="#6F6F6F" class="mark-label" data-mark-part="cliff-fr">under: Edge sensor, front-right</text>
+<text x="87.5" y="169.54" font-size="2" text-anchor="middle" font-style="italic" fill="#6F6F6F" class="mark-label" data-mark-part="cliff-r">under: Edge sensor, rear</text>
+<g class="dir-arrow" data-plate-id="base"><path d="M76 54.22 L76 47.22" stroke="#FF6B35" stroke-width="0.7" marker-end="url(#arrow)"/><text x="72.7" y="57.22" font-size="2.2" font-weight="700" fill="#FF6B35">FRONT</text></g>
+<text x="147.4" y="199.22" font-size="2" text-anchor="middle" class="hole-label" data-plate-id="lid" data-hole-id="col-fl" data-dia-mm="3.2">M3</text>
+<text x="147.4" y="279.22" font-size="2" text-anchor="middle" class="hole-label" data-plate-id="lid" data-hole-id="col-fr" data-dia-mm="3.2">M3</text>
+<text x="20.1" y="199.22" font-size="2" text-anchor="middle" class="hole-label" data-plate-id="lid" data-hole-id="col-rl" data-dia-mm="3.2">M3</text>
+<text x="20.1" y="279.22" font-size="2" text-anchor="middle" class="hole-label" data-plate-id="lid" data-hole-id="col-rr" data-dia-mm="3.2">M3</text>
+<rect x="43.7" y="234.85" width="20.6" height="7.3" fill="#FFFFFF" opacity="0.92"/><text x="54" y="236.55" font-size="2" text-anchor="middle" font-weight="700" class="cutout-label" data-cutout-id="window-bb">WINDOW 30 x 50</text><text x="54" y="238.85" font-size="1.8" text-anchor="middle" class="cutout-label">lightening window</text><text x="54" y="241.15" font-size="1.8" text-anchor="middle" class="cutout-label">under the breadboard</text>
+<text x="129.8" y="237.7" font-size="2" text-anchor="middle" font-weight="700" class="cutout-label" data-cutout-id="pocket-pf">POCKET 7 x 7</text><text x="129.8" y="240" font-size="1.8" text-anchor="middle" class="cutout-label">square pocket</text>
+
+<text x="117.5" y="222.4" font-size="2" text-anchor="middle" font-weight="700" class="cutout-label" data-cutout-id="pocket-pr">POCKET 7 x 7</text><text x="117.5" y="224.7" font-size="1.8" text-anchor="middle" class="cutout-label">square pocket for the</text><text x="117.5" y="227" font-size="1.8" text-anchor="middle" class="cutout-label">other pillar foot</text>
+<path class="leader" d="M117.5 228 L117.5 235" stroke="#555555" stroke-width="0.15"/>
+<text x="82.5" y="272.36" font-size="3.6" text-anchor="middle" font-weight="700" class="plate-title" data-plate-id="lid">LID DECK</text>
+<text x="82.5" y="275.49" font-size="2.3" text-anchor="middle" class="plate-sub">cut 1 · 89 x 145 mm</text>
+<text x="82.5" y="278.2" font-size="2.3" text-anchor="middle" font-style="italic" class="plate-sub">top face up</text>
+<text x="129.5" y="233.04" font-size="2" text-anchor="middle" font-style="italic" fill="#2B6CB0" class="mark-label" data-mark-part="pillar-foot">Brain pillar foot</text>
+<text x="127" y="202.9" font-size="2" text-anchor="middle" font-style="italic" fill="#2B6CB0" class="mark-label" data-mark-part="driver">DRV8833</text><text x="127" y="205.14" font-size="2" text-anchor="middle" font-style="italic" fill="#2B6CB0" class="mark-label" data-mark-part="driver">motor driver</text>
+<text x="103" y="201.4" font-size="2" text-anchor="middle" font-style="italic" fill="#2B6CB0" class="mark-label" data-mark-part="cap-drv">1000 uF at the</text><text x="103" y="203.64" font-size="2" text-anchor="middle" font-style="italic" fill="#2B6CB0" class="mark-label" data-mark-part="cap-drv">driver supply</text>
+<text x="36" y="202.9" font-size="2" text-anchor="middle" font-style="italic" fill="#2B6CB0" class="mark-label" data-mark-part="cap-5v">1000 uF on the</text><text x="36" y="205.14" font-size="2" text-anchor="middle" font-style="italic" fill="#2B6CB0" class="mark-label" data-mark-part="cap-5v">brain 5 V row</text>
+<text x="28" y="272.99" font-size="1.7" text-anchor="middle" font-style="italic" fill="#2B6CB0" class="mark-label" data-mark-part="switch">Power</text><text x="28" y="274.89" font-size="1.7" text-anchor="middle" font-style="italic" fill="#2B6CB0" class="mark-label" data-mark-part="switch">switch</text>
+<text x="54" y="214.04" font-size="2" text-anchor="middle" font-style="italic" fill="#2B6CB0" class="mark-label" data-mark-part="bb">400-point breadboard</text>
+<g class="dir-arrow" data-plate-id="lid"><path d="M137 216.25 L144 216.25" stroke="#FF6B35" stroke-width="0.7" marker-end="url(#arrow)"/><text x="129.4" y="217.02" font-size="2.2" font-weight="700" fill="#FF6B35">FRONT</text></g>
+<g class="title-block" data-page="1" data-pages="2" data-material="3 mm poplar plywood (Kitronik laser ply, tkr-222)">
+<rect x="150" y="12" width="52" height="40" rx="1.5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="0.6"/>
+<rect x="150" y="12" width="4" height="40" fill="#FF6B35"/>
+<text x="156.5" y="19.2" font-size="5.4" font-weight="700">PIP · DR-1</text>
+<text x="156.5" y="24.6" font-size="3.4" font-weight="700" fill="#FF6B35">CHASSIS TEMPLATE</text>
+<text x="156.5" y="30" font-size="2.6" font-weight="700" class="sheet-line">Page 1 of 2 · plywood sheet 1</text>
+<text x="156.5" y="34" font-size="2.2" class="material-line">3 mm poplar plywood · 2 parts</text>
+<text x="156.5" y="38" font-size="2">True size 1:1: print at 100% / Actual size</text>
+<text x="156.5" y="42" font-size="2" fill="#555555">Design Rev C · 2026-11-30</text>
+<text x="156.5" y="47" font-size="2.2" font-weight="700" class="drill-line">M3 holes: use the 3 mm bit</text>
+<!-- Made by scripts/gen-template.mjs from data/design.json: do not edit by hand, regenerate. -->
+</g>
+<g id="scale-square" class="scale-square" data-size-mm="50">
+<rect x="151" y="56" width="50" height="50" fill="none" stroke="#1A1A1A" stroke-width="0.4"/>
+<rect x="151.7" y="56.7" width="48.6" height="48.6" fill="none" stroke="#FF6B35" stroke-width="0.25" stroke-dasharray="1 1"/>
+<text x="176" y="66" font-size="3.6" text-anchor="middle" font-weight="700">MEASURE ME</text>
+<text x="176" y="72" font-size="3" text-anchor="middle" font-weight="700" fill="#FF6B35">50 mm square</text>
+<text x="176" y="78" font-size="2.3" text-anchor="middle">Measure both sides</text>
+<text x="176" y="82" font-size="2.3" text-anchor="middle">with the steel ruler.</text>
+<text x="176" y="87" font-size="2.3" text-anchor="middle" font-weight="700">Pass: 49.5 to 50.5 mm</text>
+<text x="176" y="93" font-size="2.3" text-anchor="middle">If this is not exactly</text>
+<text x="176" y="96.6" font-size="2.3" text-anchor="middle">50 mm, print again at</text>
+<text x="176" y="100.2" font-size="2.3" text-anchor="middle" font-weight="700">100% / Actual size</text>
+<text x="176" y="103.6" font-size="2.3" text-anchor="middle">(not &quot;Fit to page&quot;).</text>
+</g>
+<g id="scale-bar" class="scale-bar" data-length-mm="100" data-orientation="vertical">
+<rect x="197" y="114" width="4" height="10" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="0.2"/>
+<rect x="197" y="124" width="4" height="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="0.2"/>
+<rect x="197" y="134" width="4" height="10" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="0.2"/>
+<rect x="197" y="144" width="4" height="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="0.2"/>
+<rect x="197" y="154" width="4" height="10" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="0.2"/>
+<rect x="197" y="164" width="4" height="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="0.2"/>
+<rect x="197" y="174" width="4" height="10" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="0.2"/>
+<rect x="197" y="184" width="4" height="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="0.2"/>
+<rect x="197" y="194" width="4" height="10" fill="#1A1A1A" stroke="#1A1A1A" stroke-width="0.2"/>
+<rect x="197" y="204" width="4" height="10" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="0.2"/>
+<path class="bar-ends" d="M194 114 H203 M194 214 H203" stroke="#FF6B35" stroke-width="0.35"/>
+<text x="193.2" y="114.9" font-size="2.4" text-anchor="end">0</text>
+<text x="193.2" y="164.9" font-size="2.4" text-anchor="end">50</text>
+<text x="193.2" y="214.9" font-size="2.4" text-anchor="end" font-weight="700">100</text>
+</g>
+<text x="167.4" y="118" font-size="3" font-weight="700" fill="#FF6B35">TEST BAR</text>
+<text x="167.4" y="121.6" font-size="2.3" font-weight="700">measure me -</text>
+<text x="167.4" y="125.2" font-size="2.3">if this is not</text>
+<text x="167.4" y="128.8" font-size="2.3">exactly 100 mm,</text>
+<text x="167.4" y="132.4" font-size="2.3" font-weight="700">print at 100% /</text>
+<text x="167.4" y="136" font-size="2.3" font-weight="700">Actual size.</text>
+<text x="167.4" y="139.6" font-size="2.1">Never &quot;Fit to page&quot;.</text>
+<text x="167.4" y="143.2" font-size="2.3" font-weight="700">Pass: 99-101 mm</text>
+<text x="167.4" y="146.8" font-size="2.1">Measure between</text>
+<text x="167.4" y="150.4" font-size="2.1">the orange lines.</text>
+<g class="legend">
+<text x="164.13" y="225" font-size="3" font-weight="700">KEY</text>
+<path d="M164.13 228.1 h7" stroke="#1A1A1A" stroke-width="0.5"/>
+<text x="173.13" y="228.9" font-size="2.1">Cut line: saw outside it,</text>
+<text x="173.13" y="231.9" font-size="2.1" fill="#555555">then sand or file to it</text>
+<rect x="164.13" y="233.5" width="7" height="3.6" fill="url(#hatch)" stroke="#1A1A1A" stroke-width="0.35"/>
+<text x="173.13" y="236.1" font-size="2.1">Cut out: drill inside,</text>
+<text x="173.13" y="239.1" font-size="2.1" fill="#555555">then knife and file</text>
+<circle cx="167.63" cy="242.5" r="1.6" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="0.35"/><path d="M165.23 242.5 h4.8 M167.63 240.1 v4.8" stroke="#1A1A1A" stroke-width="0.18"/>
+<text x="173.13" y="243.3" font-size="2.1">Drill. M3 = screw hole:</text>
+<text x="173.13" y="246.3" font-size="2.1" fill="#555555">use the 3 mm drill bit</text>
+<rect x="164.13" y="248.1" width="7" height="3.2" fill="#DCEBFA" stroke="#2B6CB0" stroke-width="0.3" stroke-dasharray="2 1"/>
+<text x="173.13" y="250.5" font-size="2.1">Mark only: a part</text>
+<text x="173.13" y="253.5" font-size="2.1" fill="#555555">sits here (no cut)</text>
+<rect x="164.13" y="255.3" width="7" height="3.2" fill="none" stroke="#6F6F6F" stroke-width="0.3" stroke-dasharray="0.6 0.8"/>
+<text x="173.13" y="257.7" font-size="2.1">Part under or behind</text>
+<text x="173.13" y="260.7" font-size="2.1" fill="#555555">this face (no cut)</text>
+<text x="167.63" y="264.8" font-size="1.9" text-anchor="middle" font-weight="700" font-style="italic" fill="#2B6CB0">side</text>
+<text x="173.13" y="264.9" font-size="2.1">Edge that meets</text>
+<text x="173.13" y="267.9" font-size="2.1" fill="#555555">another part</text>
+<path d="M164.13 271.3 h6" stroke="#FF6B35" stroke-width="0.7" marker-end="url(#arrow)"/>
+<text x="173.13" y="272.1" font-size="2.1">Points to the front</text>
+<text x="173.13" y="275.1" font-size="2.1" fill="#555555">(or to the top)</text>
+<circle cx="167.63" cy="278.5" r="1.3" fill="none" stroke="#1A1A1A" stroke-width="0.25"/><path d="M165.23 278.5 h4.8 M167.63 276.1 v4.8" stroke="#1A1A1A" stroke-width="0.25"/>
+<text x="173.13" y="279.3" font-size="2.1">Crosses: 198 mm across,</text>
+<text x="173.13" y="282.3" font-size="2.1" fill="#555555">285 mm down</text>
+</g>
+
+</svg>
